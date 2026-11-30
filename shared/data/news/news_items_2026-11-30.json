@@ -1,9 +1,9 @@
 {
   "day_iso": "2026-11-30",
-  "generated_at_utc": "2026-11-30 16:30:08 UTC",
-  "generated_at_local": "2026-11-30 17:30:02 Europe/Berlin",
+  "generated_at_utc": "2026-11-30 17:30:05 UTC",
+  "generated_at_local": "2026-11-30 18:30:00 Europe/Berlin",
   "mode": "source_adapter_mvp",
-  "count": 57,
+  "count": 58,
   "items": [
     {
       "item_id": "stadt-kassel-aktuelles-ausstellung-demensch",
@@ -719,6 +719,25 @@
       "topic": "Police",
       "published_date": "2026-11-27",
       "summary_status": "rss_adapter_minimal",
+      "image_rights_status": "placeholder_default",
+      "media_type": "placeholder",
+      "media_url": null,
+      "media_source": "local_placeholder",
+      "media_rights_status": "placeholder_default",
+      "image_download_allowed": false,
+      "youtube_embed_allowed": true
+    },
+    {
+      "item_id": "stadt-darmstadt-presse-kagel-spendet-spielzeug-fuer-die-darmstaedter-kinderkliniken",
+      "title": "KAGEL spendet Spielzeug für die Darmstädter Kinderkliniken",
+      "summary": "Das Secondhand-Kaufhaus unterstützt die Kinderkliniken Prinzessin Margaret mit Spielzeugspenden",
+      "source_name": "Wissenschaftsstadt Darmstadt Presse",
+      "source_url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kagel-spendet-spielzeug-fuer-die-darmstaedter-kinderkliniken",
+      "source_family": "official_city",
+      "city": "Darmstadt",
+      "topic": "Politics",
+      "published_date": "2026-11-30",
+      "summary_status": "html_adapter_minimal",
       "image_rights_status": "placeholder_default",
       "media_type": "placeholder",
       "media_url": null,
