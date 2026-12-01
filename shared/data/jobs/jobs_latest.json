@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-01 08:30:09 UTC",
-  "generated_at_local": "2026-12-01 09:30:07 Europe/Berlin",
+  "generated_at_utc": "2026-12-01 16:30:10 UTC",
+  "generated_at_local": "2026-12-01 17:30:08 Europe/Berlin",
   "mode": "official_source_adapters",
   "count": 134,
   "source_counts": {
@@ -342,21 +342,6 @@
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Mitarbeiterin-Mitarbeiter-im-Bereich-Erinnerungskultur-w-m-d-41-.php",
       "source_id": "stadt-kassel-jobs"
-    },
-    {
-      "item_id": "stadt-frankfurt-jobs-1b268e04fd9562",
-      "title": "Sozialarbeiter :in / Sozialpädagogin:Sozialpädagoge (w/m/d) Kinder- und Jugendhaus Fechenheim",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Kommunale Kinder-, Jugend- und Familienhilfe",
-      "deadline": "06.12.2026",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Sozialarbeiter-in-SozialpaedagoginSozialpaedagoge-wmd-Kind-de-j11553.html",
-      "source_id": "stadt-frankfurt-jobs"
     },
     {
       "item_id": "stadt-kassel-jobs-510cd7451a09bb",
@@ -1212,6 +1197,21 @@
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sozialarbeiterin-bzw.eine-Sozialpaedagogin-fuer-die-Tagesgruppe-Sued-w-51-.php",
       "source_id": "stadt-kassel-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-1b268e04fd9562",
+      "title": "Sozialarbeiter :in / Sozialpädagogin:Sozialpädagoge (w/m/d) Kinder- und Jugendhaus Fechenheim",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Kommunale Kinder-, Jugend- und Familienhilfe",
+      "deadline": "03.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sozialarbeiter-in-SozialpaedagoginSozialpaedagoge-wmd-Kind-de-j11553.html",
+      "source_id": "stadt-frankfurt-jobs"
     },
     {
       "item_id": "stadt-kassel-jobs-a418d3cc055a38",
