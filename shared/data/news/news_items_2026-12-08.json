@@ -1,7 +1,7 @@
 {
   "day_iso": "2026-12-08",
-  "generated_at_utc": "2026-12-08 16:30:09 UTC",
-  "generated_at_local": "2026-12-08 17:30:02 Europe/Berlin",
+  "generated_at_utc": "2026-12-08 17:30:09 UTC",
+  "generated_at_local": "2026-12-08 18:30:02 Europe/Berlin",
   "mode": "source_adapter_mvp",
   "count": 54,
   "items": [
@@ -728,15 +728,15 @@
       "youtube_embed_allowed": true
     },
     {
-      "item_id": "stadt-darmstadt-presse-iris-dassler-und-rainer-bauer-erhalten-ehrenbrief-des-landes-hessen",
-      "title": "Iris Daßler und Rainer Bauer erhalten Ehrenbrief des Landes Hessen",
-      "summary": "Seit 1994 engagieren sich Daßler und Bauer ehrenamtlich für die „Kw8-Werkstatt für Theater und Kultur e.V.“ und prägen mit dem „Just for Fun…",
+      "item_id": "stadt-darmstadt-presse-diese-krise-ist-nicht-in-den-rathaeusern-entstanden-ueberstehen-werden-wir-sie-nur-gemeinsam",
+      "title": "„Diese Krise ist nicht in den Rathäusern entstanden. Überstehen werden wir sie nur gemeinsam.“",
+      "summary": "Oberbürgermeister Hanno Benz nach dem kommunalen Spitzengespräch im Bundeskanzleramt: Aufruf zur Geschlossenheit bei der Aufstellung des Haushalts",
       "source_name": "Wissenschaftsstadt Darmstadt Presse",
-      "source_url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/iris-dassler-und-rainer-bauer-erhalten-ehrenbrief-des-landes-hessen",
+      "source_url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/diese-krise-ist-nicht-in-den-rathaeusern-entstanden-ueberstehen-werden-wir-sie-nur-gemeinsam",
       "source_family": "official_city",
       "city": "Darmstadt",
-      "topic": "Events",
-      "published_date": "2026-12-07",
+      "topic": "Politics",
+      "published_date": "2026-12-08",
       "summary_status": "html_adapter_minimal",
       "image_rights_status": "placeholder_default",
       "media_type": "placeholder",
