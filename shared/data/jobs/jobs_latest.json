@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-08 08:30:25 UTC",
-  "generated_at_local": "2026-12-08 09:30:23 Europe/Berlin",
+  "generated_at_utc": "2026-12-08 16:30:11 UTC",
+  "generated_at_local": "2026-12-08 17:30:10 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 133,
+  "count": 134,
   "source_counts": {
-    "stadt-kassel-jobs": 9,
+    "stadt-kassel-jobs": 8,
     "hessen-mobil-jobs": 0,
-    "stadt-frankfurt-jobs": 65,
+    "stadt-frankfurt-jobs": 66,
     "stadt-wiesbaden-jobs": 20,
-    "stadt-darmstadt-jobs": 24,
-    "stadt-offenbach-jobs": 12,
+    "stadt-darmstadt-jobs": 26,
+    "stadt-offenbach-jobs": 11,
     "stadt-giessen-jobs": 3
   },
   "items": [
@@ -284,21 +284,6 @@
       "source_id": "stadt-offenbach-jobs"
     },
     {
-      "item_id": "stadt-offenbach-jobs-fde5875ed10b0d",
-      "title": "Volljurist*in Rechtsamt (m/w/d)",
-      "employer": "Stadt Offenbach am Main",
-      "location": "Offenbach",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "TVöD 14",
-      "department": "Rechtsamt",
-      "deadline": "13.12.2026",
-      "reference": "",
-      "source_name": "Stadt Offenbach",
-      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2187&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
-    },
-    {
       "item_id": "stadt-wiesbaden-jobs-e9e6dcaa439a1b",
       "title": "Berater/-in für Personal- und Führungskräfteentwicklung (w/m/d)",
       "employer": "Landeshauptstadt Wiesbaden",
@@ -417,6 +402,21 @@
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Hallenwart-in-fuer-die-Sportanlage-in-Wiesbaden-Naurod-wmd-de-j7189.html",
       "source_id": "stadt-wiesbaden-jobs"
+    },
+    {
+      "item_id": "stadt-darmstadt-jobs-ddb22ab3455bc4",
+      "title": "Leitung (w/m/d) der Abteilung Haushalt, Personal und Verwaltung beim Mobilitäts- und Tiefbauamt",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Mobilitäts- und Tiefbauamt",
+      "deadline": "16.12.2026",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Leitung-wmd-der-Abteilung-Haushalt-Personal-und-Verwaltung-de-j3142.html",
+      "source_id": "stadt-darmstadt-jobs"
     },
     {
       "item_id": "stadt-frankfurt-jobs-685fc8949bb4c9",
@@ -551,6 +551,21 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Landschaftsarchitekt-in-Projektentwicklung-und-uebergeordn-de-j11533.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-364039de967aa5",
+      "title": "Personalentwickler: in (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugend- und Sozialamt",
+      "deadline": "20.12.2026",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Personalentwickler-in-wmd-de-j11590.html",
       "source_id": "stadt-frankfurt-jobs"
     },
     {
@@ -1184,6 +1199,21 @@
       "source_id": "stadt-darmstadt-jobs"
     },
     {
+      "item_id": "stadt-darmstadt-jobs-54e7bbbeb89a02",
+      "title": "Sachbearbeiter/in (w/m/d) Bibliothek beim Kulturamt/Akademie für Tonkunst",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Kulturamt/Akademie für Tonkunst",
+      "deadline": "10.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-Bibliothek-beim-KulturamtAkademie-fue-de-j3141.html",
+      "source_id": "stadt-darmstadt-jobs"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-3693d1f290309f",
       "title": "Ingenieur: in Vergabewesen, HOAI-Verträge & Nachtragsprüfung (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1286,6 +1316,21 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2193&site=stellenbeschreibung",
+      "source_id": "stadt-offenbach-jobs"
+    },
+    {
+      "item_id": "stadt-offenbach-jobs-fde5875ed10b0d",
+      "title": "Volljurist*in Rechtsamt (m/w/d)",
+      "employer": "Stadt Offenbach am Main",
+      "location": "Offenbach",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "TVöD 14",
+      "department": "Rechtsamt",
+      "deadline": "10.01.2027",
+      "reference": "",
+      "source_name": "Stadt Offenbach",
+      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2187&site=stellenbeschreibung",
       "source_id": "stadt-offenbach-jobs"
     },
     {
@@ -1872,36 +1917,6 @@
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/staedtische-Verkehrspolizistinnen-wmd-de-j742.html",
       "source_id": "stadt-frankfurt-jobs"
-    },
-    {
-      "item_id": "stadt-kassel-jobs-acd552d6717940",
-      "title": "Pädagogische Fachkräfte stationäre Jugendhilfe (w/m/d)",
-      "employer": "Stadt Kassel",
-      "location": "Kassel",
-      "employment_type": "Vollzeit/Teilzeit",
-      "contract_type": "befristet bis 31. Dezember 2026",
-      "pay_grade": "",
-      "department": "Jugendamt",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Kassel",
-      "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Paedagogische-Fachkraefte-fuer-den-Bereich-stationaere-Jugendhilfeeinrichtungen-w-m-d-51-.php",
-      "source_id": "stadt-kassel-jobs"
-    },
-    {
-      "item_id": "stadt-offenbach-jobs-8e31c07fe5e220",
-      "title": "Arzt / Ärztin Abteilungsleitung ärztliche Dienstleistungen (m/w/d)",
-      "employer": "Stadt Offenbach am Main",
-      "location": "Offenbach",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "TVöD 14, A 15 HBesO",
-      "department": "Stadtgesundheitsamt",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Offenbach",
-      "source_url": "https://karriere.offenbach.de/index.php?stellenid=1894&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
     },
     {
       "item_id": "stadt-offenbach-jobs-ad5557de94d60e",
