@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-09 08:30:12 UTC",
-  "generated_at_local": "2026-12-09 09:30:09 Europe/Berlin",
+  "generated_at_utc": "2026-12-09 16:30:12 UTC",
+  "generated_at_local": "2026-12-09 17:30:09 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 133,
+  "count": 138,
   "source_counts": {
     "stadt-kassel-jobs": 8,
     "hessen-mobil-jobs": 0,
-    "stadt-frankfurt-jobs": 66,
+    "stadt-frankfurt-jobs": 71,
     "stadt-wiesbaden-jobs": 20,
     "stadt-darmstadt-jobs": 25,
     "stadt-offenbach-jobs": 11,
@@ -372,21 +372,6 @@
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Leitung-wmd-der-Abteilung-Haushalt-Personal-und-Verwaltung-de-j3142.html",
       "source_id": "stadt-darmstadt-jobs"
-    },
-    {
-      "item_id": "stadt-frankfurt-jobs-685fc8949bb4c9",
-      "title": "Teamleiter:in Finanzen (Amtsrätin:Amtsrat) (w/m/d)",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Berufserfahrene:r, Führungskraft",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Jugend- und Sozialamt",
-      "deadline": "16.12.2026",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Teamleiterin-Finanzen-AmtsraetinAmtsrat-wmd-de-j11599.html",
-      "source_id": "stadt-frankfurt-jobs"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-36079652f480c5",
@@ -869,6 +854,21 @@
       "source_id": "stadt-frankfurt-jobs"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-685fc8949bb4c9",
+      "title": "Teamleiter:in Finanzen (Amtsrätin:Amtsrat) (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r, Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugend- und Sozialamt",
+      "deadline": "31.12.2026",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Teamleiterin-Finanzen-AmtsraetinAmtsrat-wmd-de-j11599.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
       "item_id": "stadt-kassel-jobs-ee3dd71d78319b",
       "title": "Leiter/in Sachgebiet Objektplanung und Innenräume (w/m/d)",
       "employer": "Stadt Kassel",
@@ -1169,6 +1169,36 @@
       "source_id": "stadt-darmstadt-jobs"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-2d1852cba8dbbe",
+      "title": "Technische:n Angestellte:n (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Informations- und Kommunikationstechnik",
+      "deadline": "06.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Technischen-Angestellten-wmd-de-j11608.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-b9be6f1b7d3dc2",
+      "title": "Sachbearbeiter:in Bauunterhaltung/Gebäudemanagement (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Hauptamt",
+      "deadline": "08.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiterin-BauunterhaltungGebaeudemanagement-wmd-de-j11643.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
       "item_id": "stadt-darmstadt-jobs-54e7bbbeb89a02",
       "title": "Sachbearbeiter/in (w/m/d) Bibliothek beim Kulturamt/Akademie für Tonkunst",
       "employer": "Wissenschaftsstadt Darmstadt",
@@ -1332,6 +1362,36 @@
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Stadtplanerin-wmd-beim-Stadtplanungsamt-de-j3134.html",
       "source_id": "stadt-darmstadt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-befa7c3adb7588",
+      "title": "Fachgruppenleiter: innen Haushalt und Finanzcontrolling (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Feuerwehr (Branddirektion)",
+      "deadline": "17.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Fachgruppenleiter-innen-Haushalt-und-Finanzcontrolling-wmd-de-j11650.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-bc320bdd8b4d5b",
+      "title": "Sachbearbeiter :in Finanzcontrolling und Einnahmenmanagement (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Feuerwehr (Branddirektion)",
+      "deadline": "17.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Finanzcontrolling-und-Einnahmenmanagemen-de-j11661.html",
+      "source_id": "stadt-frankfurt-jobs"
     },
     {
       "item_id": "stadt-frankfurt-jobs-0ec1b5f7db7953",
@@ -1781,6 +1841,21 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Pflasterbauerinnen-Strassenbauerinnen-wmd-de-j10701.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-5dc4558de85857",
+      "title": "Sachbearbeiter:in (w/m/d) Veranstaltungs- und Vermietungsmanagement",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Hauptamt",
+      "deadline": "",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiterin-wmd-Veranstaltungs-und-Vermietungsmanagem-de-j11512.html",
       "source_id": "stadt-frankfurt-jobs"
     },
     {
