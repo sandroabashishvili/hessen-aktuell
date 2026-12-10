@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-09 17:30:13 UTC",
-  "generated_at_local": "2026-12-09 18:30:11 Europe/Berlin",
+  "generated_at_utc": "2026-12-10 08:30:12 UTC",
+  "generated_at_local": "2026-12-10 09:30:10 Europe/Berlin",
   "mode": "official_source_adapters",
   "count": 138,
   "source_counts": {
@@ -13,21 +13,6 @@
     "stadt-giessen-jobs": 3
   },
   "items": [
-    {
-      "item_id": "stadt-darmstadt-jobs-660c00b6ae90ac",
-      "title": "Fahrer/in (w/m/d) mit Hausmeistertätigkeiten beim Eigenbetrieb Darmstädter Werkstätten und Wohneinrichtungen",
-      "employer": "Wissenschaftsstadt Darmstadt",
-      "location": "Darmstadt",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Eigenbetrieb Darmstädter Werkstätten und Wohneinrichtungen",
-      "deadline": "09.12.2026",
-      "reference": "",
-      "source_name": "Stadt Darmstadt",
-      "source_url": "https://karriere.darmstadt.de/Fahrerin-wmd-mit-Hausmeistertaetigkeiten-beim-Eigenbetrieb-de-j3132.html",
-      "source_id": "stadt-darmstadt-jobs"
-    },
     {
       "item_id": "stadt-darmstadt-jobs-60b1c8f6dc64ac",
       "title": "Sachbearbeiter/in (w/m/d) Service beim Kulturamt, Akademie für Tonkunst",
@@ -777,6 +762,21 @@
       "source_name": "Stadt Gießen",
       "source_url": "https://karriere.giessen.de/jobposting/a5008e2fcbca6d6711cdef83b6bca9ca68aa44c60?ref=Homepage",
       "source_id": "stadt-giessen-jobs"
+    },
+    {
+      "item_id": "stadt-darmstadt-jobs-4405dc7296fec8",
+      "title": "Sachbearbeiter/in (w/m/d) operatives Fachcontrolling Kinderbetreuung beim Jugendamt",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugendamt",
+      "deadline": "28.12.2026",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-operatives-Fachcontrolling-Kinderbetr-de-j3144.html",
+      "source_id": "stadt-darmstadt-jobs"
     },
     {
       "item_id": "stadt-frankfurt-jobs-3d0ceb910fab21",
