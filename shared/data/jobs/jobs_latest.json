@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-10 08:30:12 UTC",
-  "generated_at_local": "2026-12-10 09:30:10 Europe/Berlin",
+  "generated_at_utc": "2026-12-10 16:30:10 UTC",
+  "generated_at_local": "2026-12-10 17:30:09 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 138,
+  "count": 141,
   "source_counts": {
     "stadt-kassel-jobs": 8,
     "hessen-mobil-jobs": 0,
     "stadt-frankfurt-jobs": 71,
     "stadt-wiesbaden-jobs": 20,
-    "stadt-darmstadt-jobs": 25,
-    "stadt-offenbach-jobs": 11,
+    "stadt-darmstadt-jobs": 27,
+    "stadt-offenbach-jobs": 12,
     "stadt-giessen-jobs": 3
   },
   "items": [
@@ -764,21 +764,6 @@
       "source_id": "stadt-giessen-jobs"
     },
     {
-      "item_id": "stadt-darmstadt-jobs-4405dc7296fec8",
-      "title": "Sachbearbeiter/in (w/m/d) operatives Fachcontrolling Kinderbetreuung beim Jugendamt",
-      "employer": "Wissenschaftsstadt Darmstadt",
-      "location": "Darmstadt",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Jugendamt",
-      "deadline": "28.12.2026",
-      "reference": "",
-      "source_name": "Stadt Darmstadt",
-      "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-operatives-Fachcontrolling-Kinderbetr-de-j3144.html",
-      "source_id": "stadt-darmstadt-jobs"
-    },
-    {
       "item_id": "stadt-frankfurt-jobs-3d0ceb910fab21",
       "title": "Ausbildung Forstwirt :in (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1034,6 +1019,21 @@
       "source_id": "stadt-wiesbaden-jobs"
     },
     {
+      "item_id": "stadt-darmstadt-jobs-af20bfc3024ce2",
+      "title": "Fördermittelmanager/in (w/m/d) beim Amt für Klimaschutz und Klimaanpassung",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Klimaschutz und Klimaanpassung",
+      "deadline": "04.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Foerdermittelmanagerin-wmd-beim-Amt-fuer-Klimaschutz-und-K-de-j3145.html",
+      "source_id": "stadt-darmstadt-jobs"
+    },
+    {
       "item_id": "stadt-darmstadt-jobs-5e315446c601f7",
       "title": "Leitung (w/m/d) des Teams Asyl und Humanitär beim Bürger- und Ordnungsamt",
       "employer": "Wissenschaftsstadt Darmstadt",
@@ -1151,6 +1151,21 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeitung-JVA-wmd-beim-Buerger-und-Ordnungsamt-Abtei-de-j3117.html",
+      "source_id": "stadt-darmstadt-jobs"
+    },
+    {
+      "item_id": "stadt-darmstadt-jobs-2b127daf0e6a70",
+      "title": "Sachgebietsleitung (w/m/d) der Kfz-Zulassungsbehörde beim Bürger- und Ordnungsamt",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Bürger- und Ordnungsamt",
+      "deadline": "06.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Sachgebietsleitung-wmd-der-Kfz-Zulassungsbehoerde-beim-Bue-de-j3146.html",
       "source_id": "stadt-darmstadt-jobs"
     },
     {
@@ -1304,6 +1319,21 @@
       "source_id": "stadt-kassel-jobs"
     },
     {
+      "item_id": "stadt-offenbach-jobs-f40bc1789837ee",
+      "title": "Sachbearbeiter*in Innenrevision und Steuerrecht (m/w/d)",
+      "employer": "Stadt Offenbach am Main",
+      "location": "Offenbach",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "TVöD 10, A 11 HBesO",
+      "department": "Kämmerei, Kasse und Steuern",
+      "deadline": "10.01.2027",
+      "reference": "",
+      "source_name": "Stadt Offenbach",
+      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2196&site=stellenbeschreibung",
+      "source_id": "stadt-offenbach-jobs"
+    },
+    {
       "item_id": "stadt-offenbach-jobs-b1f1af88ebb69e",
       "title": "Sachbearbeiter*in Leistungen für Bildung und Teilhabe (m/w/d)",
       "employer": "Stadt Offenbach am Main",
@@ -1346,6 +1376,21 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Reinigungskraft-wmd-auf-dem-Waldfriedhof-beim-Gruenflaeche-de-j3143.html",
+      "source_id": "stadt-darmstadt-jobs"
+    },
+    {
+      "item_id": "stadt-darmstadt-jobs-4405dc7296fec8",
+      "title": "Sachbearbeiter/in (w/m/d) operatives Fachcontrolling Kinderbetreuung beim Jugendamt",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugendamt",
+      "deadline": "11.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-operatives-Fachcontrolling-Kinderbetr-de-j3144.html",
       "source_id": "stadt-darmstadt-jobs"
     },
     {
