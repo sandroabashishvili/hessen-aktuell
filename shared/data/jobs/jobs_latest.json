@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-10 17:30:12 UTC",
-  "generated_at_local": "2026-12-10 18:30:10 Europe/Berlin",
+  "generated_at_utc": "2026-12-11 08:30:09 UTC",
+  "generated_at_local": "2026-12-11 09:30:07 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 141,
+  "count": 142,
   "source_counts": {
     "stadt-kassel-jobs": 8,
     "hessen-mobil-jobs": 0,
     "stadt-frankfurt-jobs": 71,
-    "stadt-wiesbaden-jobs": 20,
+    "stadt-wiesbaden-jobs": 21,
     "stadt-darmstadt-jobs": 27,
     "stadt-offenbach-jobs": 12,
     "stadt-giessen-jobs": 3
@@ -41,21 +41,6 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Qualitaetsmanager-in-Schulverpflegung-wmd-de-j11575.html",
-      "source_id": "stadt-frankfurt-jobs"
-    },
-    {
-      "item_id": "stadt-frankfurt-jobs-90ccbad952e14e",
-      "title": "Leiter:in Kontrolldienst (w/m/d)",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Führungskraft",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Amt für Straßenbau und Erschließung",
-      "deadline": "12.12.2026",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Leiterin-Kontrolldienst-wmd-de-j11213.html",
       "source_id": "stadt-frankfurt-jobs"
     },
     {
@@ -899,6 +884,21 @@
       "source_id": "stadt-kassel-jobs"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-7dcba0092118bc",
+      "title": "Bau- und Umweltingenieur :in mit Schwerpunkt Siedlungswasserwirtschaft (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Stadtentwässerung Frankfurt am Main",
+      "deadline": "03.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Bau-und-Umweltingenieur-in-mit-Schwerpunkt-Siedlungswasser-de-j11578.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-72da56dc7bb39d",
       "title": "Leiter :in des Sachgebiets Bautechnik (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1212,6 +1212,21 @@
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiterin-BauunterhaltungGebaeudemanagement-wmd-de-j11643.html",
       "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-wiesbaden-jobs-2c2238a4ccd727",
+      "title": "Leiter/-in der Abteilung Schulbau (w/m/d)",
+      "employer": "Landeshauptstadt Wiesbaden",
+      "location": "Wiesbaden",
+      "employment_type": "abgeschlossenes Studium",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "",
+      "deadline": "08.01.2027",
+      "reference": "",
+      "source_name": "Stadt Wiesbaden",
+      "source_url": "https://karriere.wiesbaden.de/Leiter-in-der-Abteilung-Schulbau-wmd-de-j7558.html",
+      "source_id": "stadt-wiesbaden-jobs"
     },
     {
       "item_id": "stadt-darmstadt-jobs-54e7bbbeb89a02",
