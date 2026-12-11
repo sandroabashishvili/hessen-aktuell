@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-11 08:30:09 UTC",
-  "generated_at_local": "2026-12-11 09:30:07 Europe/Berlin",
+  "generated_at_utc": "2026-12-11 16:30:09 UTC",
+  "generated_at_local": "2026-12-11 17:30:07 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 142,
+  "count": 151,
   "source_counts": {
     "stadt-kassel-jobs": 8,
-    "hessen-mobil-jobs": 0,
-    "stadt-frankfurt-jobs": 71,
+    "hessen-mobil-jobs": 1,
+    "stadt-frankfurt-jobs": 77,
     "stadt-wiesbaden-jobs": 21,
-    "stadt-darmstadt-jobs": 27,
+    "stadt-darmstadt-jobs": 29,
     "stadt-offenbach-jobs": 12,
     "stadt-giessen-jobs": 3
   },
@@ -734,6 +734,21 @@
       "source_id": "stadt-wiesbaden-jobs"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-dc402aff93882c",
+      "title": "Mitarbeiter :in Literatur und Wissenschaft (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Kulturamt Frankfurt am Main",
+      "deadline": "27.12.2026",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Mitarbeiter-in-Literatur-und-Wissenschaft-wmd-de-j11645.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
       "item_id": "stadt-giessen-jobs-092ef91145d6d8",
       "title": "Sachbearbeiter*in für die Abteilung Verwaltung; Sachgebiet Beistandschaften/Vormundschaften",
       "employer": "Universitätsstadt Gießen",
@@ -926,6 +941,21 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Gebuehren-Oberinspektorin-wmd-de-j11612.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-862fd6ce071ff8",
+      "title": "Sachbearbeiter :in Rechnungsführung und Buchhaltung (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugend- und Sozialamt",
+      "deadline": "03.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Rechnungsfuehrung-und-Buchhaltung-wmd-de-j11351.html",
       "source_id": "stadt-frankfurt-jobs"
     },
     {
@@ -1124,6 +1154,21 @@
       "source_id": "stadt-darmstadt-jobs"
     },
     {
+      "item_id": "stadt-darmstadt-jobs-d9e544256f2c68",
+      "title": "Leitung (w/m/d) der Abteilung Bodenordnung, Bodenverkehr und Geschäftsstelle Gutachterausschuss beim Vermessungsamt",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Vermessungsamt",
+      "deadline": "06.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Leitung-wmd-der-Abteilung-Bodenordnung-Bodenverkehr-und-Ge-de-j3150.html",
+      "source_id": "stadt-darmstadt-jobs"
+    },
+    {
       "item_id": "stadt-darmstadt-jobs-ba6773dd8954ab",
       "title": "Sachbearbeiter/in (w/m/d) im Vorzimmer, Fachbereich kaufmännischer Gebäudebetrieb beim Eigenbetrieb Immobilienmanagement (IDA)",
       "employer": "Wissenschaftsstadt Darmstadt",
@@ -1199,6 +1244,21 @@
       "source_id": "stadt-frankfurt-jobs"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-c81b8dd92b10a7",
+      "title": "Sachbearbeiter: in Veranstaltungsmanagement (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für multikulturelle Angelegenheiten",
+      "deadline": "08.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Veranstaltungsmanagement-wmd-de-j11526.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-b9be6f1b7d3dc2",
       "title": "Sachbearbeiter:in Bauunterhaltung/Gebäudemanagement (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1242,6 +1302,21 @@
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-Bibliothek-beim-KulturamtAkademie-fue-de-j3141.html",
       "source_id": "stadt-darmstadt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-f80e4f561efcbd",
+      "title": "Architekt: in oder Ingenieur :in Energiemanagement - Investive Maßnahmen (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Bau und Immobilien",
+      "deadline": "10.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Architekt-in-oder-Ingenieur-in-Energiemanagement-Investive-de-j11639.html",
+      "source_id": "stadt-frankfurt-jobs"
     },
     {
       "item_id": "stadt-frankfurt-jobs-3693d1f290309f",
@@ -1379,6 +1454,21 @@
       "source_id": "stadt-offenbach-jobs"
     },
     {
+      "item_id": "hessen-mobil-jobs-14fa87ef51124b",
+      "title": "Bauingenieurin / Bauingenieur (w/m/d) für die Realisierung von Straßenbauprojekten",
+      "employer": "Hessen Mobil",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "",
+      "deadline": "11. Januar 2027",
+      "reference": "PB 25/22",
+      "source_name": "Hessen Mobil",
+      "source_url": "https://mobil.hessen.de/sites/mobil.hessen.de/files/2026-12/bauing-streckenbau_darmstadt_pb_25_22.pdf",
+      "source_id": "hessen-mobil-jobs"
+    },
+    {
       "item_id": "stadt-darmstadt-jobs-450939a4aa1eea",
       "title": "Reinigungskraft (w/m/d) auf dem Waldfriedhof beim Grünflächenamt, Abteilung Friedhöfe",
       "employer": "Wissenschaftsstadt Darmstadt",
@@ -1467,6 +1557,36 @@
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Teamleiter-in-wmd-Einnahmenmanagement-de-j11611.html",
       "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-b8d76067245de4",
+      "title": "Leiter: in Haushalt und Controlling (Amtsrat:Amtsrätin) (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r, Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Straßenbau und Erschließung",
+      "deadline": "24.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-Haushalt-und-Controlling-AmtsratAmtsraetin-wmd-de-j11657.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-darmstadt-jobs-2719adbe59ce23",
+      "title": "Berufspraktikum als Sozialarbeiter/In/Sozialpädagoge/In im Anerkennungsjahr (SiA) (w/m/d) im Frauenbüro",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "",
+      "deadline": "31.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Berufspraktikum-als-SozialarbeiterInSozialpaedagogeIn-im-A-de-j3151.html",
+      "source_id": "stadt-darmstadt-jobs"
     },
     {
       "item_id": "stadt-darmstadt-jobs-a5e8e04babc630",
@@ -1799,8 +1919,8 @@
       "source_id": "stadt-frankfurt-jobs"
     },
     {
-      "item_id": "stadt-frankfurt-jobs-1b812bda9475ec",
-      "title": "Ingenieur:innen (w/m/d) Brückenbau",
+      "item_id": "stadt-frankfurt-jobs-1019a0f6c0483e",
+      "title": "Ingenieur :innen Brückenbau (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
       "location": "Frankfurt",
       "employment_type": "Berufserfahrene:r",
@@ -1810,7 +1930,7 @@
       "deadline": "",
       "reference": "",
       "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Ingenieurinnen-wmd-Brueckenbau-de-j10243.html",
+      "source_url": "https://stadtfrankfurtjobs.de/Ingenieur-innen-Brueckenbau-wmd-de-j10243.html",
       "source_id": "stadt-frankfurt-jobs"
     },
     {
@@ -1856,6 +1976,21 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Kanalbetriebsarbeiterin-wmd-de-j11161.html",
+      "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-e9d2cab62a437e",
+      "title": "Leiter: in Allgemeine Verwaltung und Geschäftsstelle (w/m/d) (Amtsrätin:Amtsrat)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r, Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Straßenbau und Erschließung",
+      "deadline": "",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-Allgemeine-Verwaltung-und-Geschaeftsstelle-wmd-A-de-j11666.html",
       "source_id": "stadt-frankfurt-jobs"
     },
     {
