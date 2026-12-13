@@ -3,7 +3,11 @@ from __future__ import annotations
 from dataclasses import asdict
 from datetime import datetime, timezone
 import json
+import os
+from pathlib import Path
 import shutil
+import subprocess
+import tempfile
 from zoneinfo import ZoneInfo
 
 from ..jobs_pipeline import run_jobs_generation
@@ -11,7 +15,8 @@ from .archive_builder import ArchiveBuilder
 from .city_builder import CityPageBuilder
 from .collector import collect_news_items
 from .config import HessenNewsPipelineConfig, load_config
-from .index_builder import HomeIndexBuilder
+from .html import ITEM_IMAGE_DIR, ai_item_image_filename
+from .index_builder import HomeIndexBuilder, _select_home_items
 from .models import NewsItem
 from .service_builder import ServicePageBuilder
 from .sitemap_builder import build_sitemap
@@ -19,6 +24,8 @@ from .sources import NEWS_SOURCES
 from .topic_builder import TopicPageBuilder
 
 ARCHIVE_RETENTION_DAYS = 10
+DEFAULT_ILLUSTRATOR_SCRIPT = Path.home() / "workspace_tools" / "video_studio" / "run_illustrate.sh"
+MAX_DAILY_AI_NEWS_IMAGES = 60
 
 
 def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[str, str | int]:
@@ -46,6 +53,9 @@ def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[
         encoding="utf-8",
     )
     _prune_archive_history(resolved, keep_days=ARCHIVE_RETENTION_DAYS)
+    if items and not os.environ.get("HESSEN_SKIP_AI_IMAGES"):
+        _generate_local_news_illustrations(items, resolved)
+    _prune_unused_item_images(resolved, current_items=items)
 
     archive_builder = ArchiveBuilder()
     daily_archive_path = archive_builder.build_day(resolved.archive_dir, day_iso, items)
@@ -176,6 +186,49 @@ def _prune_archive_history(config: HessenNewsPipelineConfig, *, keep_days: int) 
             continue
         if archive_day_dir.name not in keep_stems:
             shutil.rmtree(archive_day_dir)
+
+
+def _generate_local_news_illustrations(items: list[NewsItem], config: HessenNewsPipelineConfig) -> None:
+    """Invoke Universal Video Studio's local GPU illustrator for priority Hessen stories (fail-open)."""
+    script = DEFAULT_ILLUSTRATOR_SCRIPT
+    if not script.is_file():
+        return
+    priority_items = _select_home_items(items, MAX_DAILY_AI_NEWS_IMAGES)
+    out_dir = config.project_root / "shared" / "assets" / "news" / "items"
+    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
+        json.dump({"items": [asdict(it) for it in priority_items]}, tf, ensure_ascii=False)
+        tmp_path = Path(tf.name)
+    try:
+        subprocess.run(
+            [
+                str(script),
+                "--input", str(tmp_path),
+                "--output-dir", str(out_dir),
+                "--site-type", "hessen_news",
+                "--max-items", str(MAX_DAILY_AI_NEWS_IMAGES),
+                "--non-blocking",
+            ],
+            check=False,
+            timeout=1800,
+        )
+    except Exception:
+        pass
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def _prune_unused_item_images(config: HessenNewsPipelineConfig, *, current_items: list[NewsItem]) -> None:
+    items_dir = config.project_root / "shared" / "assets" / "news" / "items"
+    if not items_dir.is_dir():
+        return
+    retained_items = _load_unique_news_items(config, current_items=current_items)
+    keep_names = {
+        ai_item_image_filename(item.source_url, item.item_id, item.title)
+        for item in retained_items
+    }
+    for img in items_dir.glob("ai_*.webp"):
+        if img.name not in keep_names:
+            img.unlink(missing_ok=True)
 
 
 def _is_archive_day_name(value: str) -> bool:

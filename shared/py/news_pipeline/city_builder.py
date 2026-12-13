@@ -22,10 +22,10 @@ CITY_TOPICS: dict[str, str] = {
 }
 
 CITY_VISUALS: dict[str, tuple[str, str]] = {
-    "Kassel": ("Transport", "transport-03.png"),
-    "Frankfurt": ("Economy", "economy-03.png"),
-    "Darmstadt": ("Politics", "politics-01.png"),
-    "Wiesbaden": ("Events", "events-04.png"),
+    "Kassel": ("Transport", "transport-03.webp"),
+    "Frankfurt": ("Economy", "economy-03.webp"),
+    "Darmstadt": ("Politics", "politics-01.webp"),
+    "Wiesbaden": ("Events", "events-04.webp"),
 }
 
 
@@ -161,7 +161,7 @@ def _render_index(cities: list[str], items: list[NewsItem]) -> str:
 
 def _city_route(city: str, count: int) -> str:
     description = CITY_DESCRIPTIONS.get(city, "Regionale Meldungen.")
-    visual_topic, image_name = CITY_VISUALS.get(city, (CITY_TOPICS.get(city, "Politics"), "politics-01.png"))
+    visual_topic, image_name = CITY_VISUALS.get(city, (CITY_TOPICS.get(city, "Politics"), "politics-01.webp"))
     return (
         f'        <a class="route-card" href="./{escape(city.lower())}/">'
         f'{route_media_asset(visual_topic, "../", city, image_name)}'

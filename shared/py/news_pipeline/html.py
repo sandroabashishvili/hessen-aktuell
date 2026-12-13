@@ -11,7 +11,14 @@ from .models import NewsItem
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 TOPIC_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "topics"
+ITEM_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "items"
 DEFAULT_SOCIAL_IMAGE = "/shared/assets/brand/social-card.png"
+
+
+def ai_item_image_filename(source_url: str, item_id: str = "", title: str = "") -> str:
+    identity = (source_url or "").strip() or (item_id or "").strip() or (title or "").strip()
+    key = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:12]
+    return f"ai_{key}.webp"
 
 
 def head_meta(*, title: str, description: str, prefix: str, canonical_path: str) -> str:
@@ -82,7 +89,7 @@ def site_footer(prefix: str) -> str:
         <div>
           <a href="https://sandro-abashishvili.de/" target="_blank" rel="noopener noreferrer">Portfolio</a>
           <a href="https://github.com/sandroabashishvili" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/aleksandre-abashishvili-03417617a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/sandro-abashishvili/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/sandroabashishvili/hessen-aktuell" target="_blank" rel="noopener noreferrer">Projekt</a>
         </div>
       </div>
@@ -139,8 +146,13 @@ def page_nav(prefix: str) -> str:
     </nav>"""
 
 
-def story_card(item: NewsItem, prefix: str = "./", visual_index: int | None = None) -> str:
-    media_html = _story_media(item, prefix, visual_index)
+def story_card(
+    item: NewsItem,
+    prefix: str = "./",
+    visual_index: int | None = None,
+    used_images: set[str] | None = None,
+) -> str:
+    media_html = _story_media(item, prefix, visual_index, used_images=used_images)
     summary = _public_summary(item)
     title = _public_title(item.title)
     summary_html = f"\n          <p>{escape(summary)}</p>" if summary else ""
@@ -159,12 +171,13 @@ def story_card(item: NewsItem, prefix: str = "./", visual_index: int | None = No
 
 def story_card_list(items: list[NewsItem], prefix: str = "./") -> list[str]:
     topic_counts: dict[str, int] = {}
+    used_images: set[str] = set()
     cards: list[str] = []
     for item in items:
         topic_key = item.topic.strip().lower()
         visual_index = topic_counts.get(topic_key, 0)
         topic_counts[topic_key] = visual_index + 1
-        cards.append(story_card(item, prefix, visual_index))
+        cards.append(story_card(item, prefix, visual_index, used_images=used_images))
     return cards
 
 
@@ -188,12 +201,18 @@ def route_media(topic: str, prefix: str, label: str) -> str:
 
 def route_media_asset(topic: str, prefix: str, label: str, image_name: str) -> str:
     topic_class = _topic_class(topic)
-    image_path = TOPIC_IMAGE_DIR / image_name
-    if image_name and image_path.exists():
-        image_src = f"{prefix}shared/assets/news/topics/{image_name}"
+    resolved_name = image_name
+    image_path = TOPIC_IMAGE_DIR / resolved_name
+    if resolved_name and not image_path.exists() and resolved_name.endswith(".png"):
+        webp_name = resolved_name[:-4] + ".webp"
+        if (TOPIC_IMAGE_DIR / webp_name).exists():
+            resolved_name = webp_name
+            image_path = TOPIC_IMAGE_DIR / resolved_name
+    if resolved_name and image_path.exists():
+        image_src = f"{prefix}shared/assets/news/topics/{resolved_name}"
         return (
             f'<span class="route-card-media story-media-generated {topic_class}">'
-        f'<img src="{escape(image_src, quote=True)}" alt="{escape(label, quote=True)} Bild" loading="lazy" decoding="async" width="1100" height="619" />'
+            f'<img src="{escape(image_src, quote=True)}" alt="{escape(label, quote=True)} Bild" loading="lazy" decoding="async" width="768" height="432" />'
             "</span>"
         )
     return route_media(topic, prefix, label)
@@ -218,7 +237,12 @@ def display_topic(topic: str) -> str:
     }.get(topic.strip().lower(), topic)
 
 
-def _story_media(item: NewsItem, prefix: str, visual_index: int | None = None) -> str:
+def _story_media(
+    item: NewsItem,
+    prefix: str,
+    visual_index: int | None = None,
+    used_images: set[str] | None = None,
+) -> str:
     topic_class = _topic_class(item.topic)
     if item.media_type == "youtube" and item.media_url:
         return (
@@ -232,12 +256,27 @@ def _story_media(item: NewsItem, prefix: str, visual_index: int | None = None) -
             f'<img src="{escape(item.media_url, quote=True)}" alt="{escape(item.title, quote=True)}" loading="lazy" decoding="async" />'
             "</a>"
         )
-    topic_image = _topic_image(item, visual_index)
+    ai_name = ai_item_image_filename(item.source_url, item.item_id, item.title)
+    ai_path = ITEM_IMAGE_DIR / ai_name
+    if ai_path.is_file() and ai_path.stat().st_size > 2048:
+        if used_images is not None:
+            used_images.add(f"items/{ai_name}")
+        image_src = f"{prefix}shared/assets/news/items/{ai_name}"
+        return (
+            f'<a class="story-media story-media-generated {topic_class}" href="{escape(item.source_url, quote=True)}" rel="nofollow noopener" target="_blank">'
+            f'<img src="{escape(image_src, quote=True)}" alt="{escape(item.city)} {escape(display_topic(item.topic))} Symbolbild" loading="lazy" decoding="async" width="768" height="432" />'
+            '<span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>'
+            "</a>"
+        )
+    topic_image = _pick_non_repeating_topic_image(item, visual_index, used_images)
     if topic_image:
+        if used_images is not None:
+            used_images.add(f"topics/{topic_image}")
         image_src = f"{prefix}shared/assets/news/topics/{topic_image}"
         return (
             f'<a class="story-media story-media-generated {topic_class}" href="{escape(item.source_url, quote=True)}" rel="nofollow noopener" target="_blank">'
-            f'<img src="{escape(image_src, quote=True)}" alt="{escape(item.city)} {escape(display_topic(item.topic))} Bild" loading="lazy" decoding="async" width="1100" height="619" />'
+            f'<img src="{escape(image_src, quote=True)}" alt="{escape(item.city)} {escape(display_topic(item.topic))} Symbolbild" loading="lazy" decoding="async" width="768" height="432" />'
+            '<span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>'
             "</a>"
         )
     return (
@@ -253,6 +292,26 @@ def _topic_class(topic: str) -> str:
     if normalized in {"police", "transport", "events", "economy", "politics", "safety"}:
         return f"story-media-{normalized}"
     return "story-media-general"
+
+
+def _pick_non_repeating_topic_image(
+    item: NewsItem,
+    visual_index: int | None,
+    used_images: set[str] | None,
+) -> str | None:
+    normalized = item.topic.strip().lower()
+    candidates = list(_topic_image_candidates(normalized))
+    if not candidates:
+        return None
+    start = visual_index % len(candidates) if visual_index is not None else (
+        int(hashlib.sha1(item.item_id.encode("utf-8")).hexdigest()[:8], 16) % len(candidates)
+    )
+    rotated = candidates[start:] + candidates[:start]
+    if used_images is not None:
+        for cand in rotated:
+            if f"topics/{cand}" not in used_images:
+                return cand
+    return rotated[0]
 
 
 def _topic_image(item: NewsItem, visual_index: int | None = None) -> str | None:

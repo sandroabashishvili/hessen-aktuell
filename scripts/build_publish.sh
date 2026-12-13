@@ -18,7 +18,7 @@ fi
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   git status --short
   if [[ "${AUTO_COMMIT:-0}" == "1" ]]; then
-    git add -- \
+    git add -A -- \
       index.html \
       archive \
       cities \
@@ -28,7 +28,10 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
       sitemap.xml \
       robots.txt \
       shared/data/news \
-      shared/data/jobs
+      shared/data/jobs \
+      shared/assets/news/items \
+      shared/assets/news/topics \
+      shared/assets/jobs
     if git diff --cached --quiet; then
       echo "No generated changes to commit."
     else

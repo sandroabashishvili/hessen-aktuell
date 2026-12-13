@@ -6,12 +6,12 @@ from .html import brand_mark, display_topic, grouped_counts, head_meta, page_nav
 from .models import NewsItem
 
 ARCHIVE_CARD_VISUALS: tuple[tuple[str, str], ...] = (
-    ("Politics", "politics-03.png"),
-    ("Transport", "transport-04.png"),
-    ("Police", "police-02.png"),
-    ("Economy", "economy-03.png"),
-    ("Events", "events-04.png"),
-    ("Safety", "safety-02.png"),
+    ("Politics", "politics-03.webp"),
+    ("Transport", "transport-04.webp"),
+    ("Police", "police-02.webp"),
+    ("Economy", "economy-03.webp"),
+    ("Events", "events-04.webp"),
+    ("Safety", "safety-02.webp"),
 )
 
 
