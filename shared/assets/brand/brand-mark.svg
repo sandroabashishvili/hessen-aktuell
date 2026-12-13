@@ -1,11 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 76" role="img" aria-labelledby="title desc">
   <title id="title">Hessen Aktuell</title>
   <desc id="desc">Hessen Aktuell brand mark with HA monogram and wordmark.</desc>
-  <rect x="2" y="2" width="356" height="108" rx="26" fill="#fff8ed" stroke="#dfc9ae" stroke-width="2"/>
-  <rect x="26" y="24" width="68" height="64" rx="20" fill="#9b4d1f"/>
-  <text x="60" y="65" text-anchor="middle" fill="#fffaf2" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="800" letter-spacing="1">HA</text>
-  <text x="118" y="48" fill="#1a1712" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="800" letter-spacing="1.8">HESSEN</text>
-  <text x="118" y="77" fill="#623014" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="800" letter-spacing="1.8">AKTUELL</text>
-  <path d="M118 88h178" stroke="#d57a31" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="322" cy="88" r="5" fill="#9b4d1f"/>
+  <style>
+    .bg-pill { fill: #fffaf3; stroke: #dfc9ae; }
+    .badge { fill: #9b4d1f; }
+    .badge-text { fill: #fffaf2; }
+    .word-main { fill: #1a1712; }
+    .word-sub { fill: #7c3b16; }
+    .rule { stroke: #d57a31; }
+    .dot { fill: #9b4d1f; }
+    @media (prefers-color-scheme: dark) {
+      .bg-pill { fill: #241e19; stroke: #4b3f34; }
+      .badge { fill: #d57a31; }
+      .badge-text { fill: #181410; }
+      .word-main { fill: #f6eee3; }
+      .word-sub { fill: #e8a56e; }
+      .rule { stroke: #e59558; }
+      .dot { fill: #f0b17e; }
+    }
+  </style>
+  <rect class="bg-pill" x="1.5" y="1.5" width="317" height="73" rx="18" stroke-width="1.5"/>
+  <rect class="badge" x="14" y="13" width="52" height="50" rx="13"/>
+  <text class="badge-text" x="40" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="800" letter-spacing="0.8">HA</text>
+  <text class="word-main" x="82" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="800" letter-spacing="1.6">HESSEN</text>
+  <text class="word-sub" x="82" y="55" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="800" letter-spacing="2.8">AKTUELL</text>
+  <path class="rule" d="M82 62h190" stroke-width="3" stroke-linecap="round"/>
+  <circle class="dot" cx="292" cy="62" r="3.5"/>
 </svg>

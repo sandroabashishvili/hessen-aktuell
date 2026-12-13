@@ -5,6 +5,7 @@ import json
 from html import escape
 import os
 from pathlib import Path
+import re
 
 from .models import NewsItem
 
@@ -12,7 +13,9 @@ from .models import NewsItem
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 TOPIC_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "topics"
 ITEM_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "items"
+CITY_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "cities"
 DEFAULT_SOCIAL_IMAGE = "/shared/assets/brand/social-card.png"
+CSS_VERSION = "20261213"
 
 
 def ai_item_image_filename(source_url: str, item_id: str = "", title: str = "") -> str:
@@ -151,8 +154,9 @@ def story_card(
     prefix: str = "./",
     visual_index: int | None = None,
     used_images: set[str] | None = None,
+    eager: bool = False,
 ) -> str:
-    media_html = _story_media(item, prefix, visual_index, used_images=used_images)
+    media_html = _story_media(item, prefix, visual_index, used_images=used_images, eager=eager)
     summary = _public_summary(item)
     title = _public_title(item.title)
     summary_html = f"\n          <p>{escape(summary)}</p>" if summary else ""
@@ -169,16 +173,36 @@ def story_card(
         </article>"""
 
 
-def story_card_list(items: list[NewsItem], prefix: str = "./") -> list[str]:
+def story_card_list(items: list[NewsItem], prefix: str = "./", eager_first: bool = False) -> list[str]:
     topic_counts: dict[str, int] = {}
     used_images: set[str] = set()
     cards: list[str] = []
-    for item in items:
+    for idx, item in enumerate(items):
         topic_key = item.topic.strip().lower()
         visual_index = topic_counts.get(topic_key, 0)
         topic_counts[topic_key] = visual_index + 1
-        cards.append(story_card(item, prefix, visual_index, used_images=used_images))
+        cards.append(
+            story_card(item, prefix, visual_index, used_images=used_images, eager=(eager_first and idx == 0))
+        )
     return cards
+
+
+def city_photo_asset_path(city: str) -> str | None:
+    slug = city.strip().lower().replace("ß", "ss")
+    candidate = CITY_IMAGE_DIR / f"{slug}.webp"
+    return f"shared/assets/cities/{slug}.webp" if candidate.is_file() else None
+
+
+def city_route_media(city: str, prefix: str, fallback_topic: str, fallback_image: str) -> str:
+    rel = city_photo_asset_path(city)
+    if rel:
+        return (
+            '<span class="route-card-media">'
+            f'<img src="{escape(prefix + rel, quote=True)}" alt="{escape(city, quote=True)} Stadtansicht" '
+            'loading="lazy" decoding="async" width="1200" height="675" />'
+            "</span>"
+        )
+    return route_media_asset(fallback_topic, prefix, city, fallback_image)
 
 
 def route_media(topic: str, prefix: str, label: str) -> str:
@@ -242,8 +266,10 @@ def _story_media(
     prefix: str,
     visual_index: int | None = None,
     used_images: set[str] | None = None,
+    eager: bool = False,
 ) -> str:
     topic_class = _topic_class(item.topic)
+    load_attrs = 'loading="eager" fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
     if item.media_type == "youtube" and item.media_url:
         return (
             f'<div class="story-media story-media-youtube">'
@@ -253,7 +279,7 @@ def _story_media(
     if item.media_type == "image" and item.media_url:
         return (
             f'<a class="story-media" href="{escape(item.source_url, quote=True)}" rel="nofollow noopener" target="_blank">'
-            f'<img src="{escape(item.media_url, quote=True)}" alt="{escape(item.title, quote=True)}" loading="lazy" decoding="async" />'
+            f'<img src="{escape(item.media_url, quote=True)}" alt="{escape(item.title, quote=True)}" {load_attrs} />'
             "</a>"
         )
     ai_name = ai_item_image_filename(item.source_url, item.item_id, item.title)
@@ -264,7 +290,7 @@ def _story_media(
         image_src = f"{prefix}shared/assets/news/items/{ai_name}"
         return (
             f'<a class="story-media story-media-generated {topic_class}" href="{escape(item.source_url, quote=True)}" rel="nofollow noopener" target="_blank">'
-            f'<img src="{escape(image_src, quote=True)}" alt="{escape(item.city)} {escape(display_topic(item.topic))} Symbolbild" loading="lazy" decoding="async" width="768" height="432" />'
+            f'<img src="{escape(image_src, quote=True)}" alt="{escape(item.city)} {escape(display_topic(item.topic))} Symbolbild" {load_attrs} width="768" height="432" />'
             '<span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>'
             "</a>"
         )
@@ -275,7 +301,7 @@ def _story_media(
         image_src = f"{prefix}shared/assets/news/topics/{topic_image}"
         return (
             f'<a class="story-media story-media-generated {topic_class}" href="{escape(item.source_url, quote=True)}" rel="nofollow noopener" target="_blank">'
-            f'<img src="{escape(image_src, quote=True)}" alt="{escape(item.city)} {escape(display_topic(item.topic))} Symbolbild" loading="lazy" decoding="async" width="768" height="432" />'
+            f'<img src="{escape(image_src, quote=True)}" alt="{escape(item.city)} {escape(display_topic(item.topic))} Symbolbild" {load_attrs} width="768" height="432" />'
             '<span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>'
             "</a>"
         )
@@ -362,6 +388,13 @@ def _public_summary(item: NewsItem) -> str:
 
 def _public_title(title: str) -> str:
     cleaned = " ".join(title.replace("+++", " · ").split())
+    # Strip raw police / press-release bureau prefixes (e.g. "POL-F: 261213 - 1535 ", "POL-WI-KvD: ")
+    cleaned = re.sub(r"^(?:POL|FW|BPOL)[A-ZÄÖÜa-zäöü0-9\-]*:\s*", "", cleaned)
+    cleaned = re.sub(r"^\d{6}\s*[-–—]\s*\d{3,5}\s+", "", cleaned)
+    cleaned = re.sub(r"\s*\(ots\)\s*[-–—]?\s*", " ", cleaned, flags=re.IGNORECASE)
+    cleaned = " ".join(cleaned.split()).strip(" -–—·:")
+    if not cleaned:
+        cleaned = " ".join(title.split())
     if len(cleaned) <= 125:
         return cleaned
     shortened = cleaned[:122].rsplit(" ", 1)[0].rstrip(" ,·:-")

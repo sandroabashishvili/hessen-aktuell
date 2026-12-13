@@ -3,8 +3,28 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 
-from .html import brand_mark, display_topic, head_meta, page_nav, route_media, site_footer, story_card_list
+from .html import (
+    CSS_VERSION,
+    brand_mark,
+    display_topic,
+    head_meta,
+    page_nav,
+    route_media,
+    route_media_asset,
+    site_footer,
+    story_card_list,
+)
 from .models import NewsItem
+
+
+TOPIC_COVERS: dict[str, str] = {
+    "Politics": "politics-01.webp",
+    "Transport": "transport-01.webp",
+    "Police": "police-03.webp",
+    "Economy": "economy-01.webp",
+    "Events": "events-01.webp",
+    "Safety": "safety-01.webp",
+}
 
 
 TOPIC_DESCRIPTIONS: dict[str, str] = {
@@ -60,7 +80,7 @@ def _render_topic(topic: str, day_iso: str, items: list[NewsItem]) -> str:
     prefix="../../",
     canonical_path=f"/topics/{_slug(topic)}/",
 )}
-  <link rel="stylesheet" href="../../shared/css/styles.css?v=20260813">
+  <link rel="stylesheet" href="../../shared/css/styles.css?v=20261213">
 </head>
 <body data-page="topic-{escape(_slug(topic))}">
   <header class="site-header">
@@ -117,7 +137,7 @@ def _render_index(topics: list[str], items: list[NewsItem]) -> str:
     prefix="../",
     canonical_path="/topics/",
 )}
-  <link rel="stylesheet" href="../shared/css/styles.css?v=20260813">
+  <link rel="stylesheet" href="../shared/css/styles.css?v=20261213">
 </head>
 <body data-page="topics-index">
   <header class="site-header">
@@ -150,9 +170,15 @@ def _render_index(topics: list[str], items: list[NewsItem]) -> str:
 def _topic_route(topic: str, count: int) -> str:
     description = TOPIC_DESCRIPTIONS.get(topic, "Regionale Meldungen.")
     topic_label = display_topic(topic)
+    cover = TOPIC_COVERS.get(topic)
+    media = (
+        route_media_asset(topic, "../", topic_label, cover)
+        if cover
+        else route_media(topic, "../", topic_label)
+    )
     return (
         f'        <a class="route-card" href="./{escape(_slug(topic))}/">'
-        f'{route_media(topic, "../", topic_label)}'
+        f"{media}"
         f"<strong>{escape(topic_label)}</strong>"
         f"<span>{escape(description)} {count} Meldungen.</span>"
         "</a>"

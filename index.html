@@ -24,7 +24,7 @@
   <link rel="shortcut icon" type="image/svg+xml" href="./shared/assets/brand/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./shared/assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./shared/css/styles.css?v=20260813">
+  <link rel="stylesheet" href="./shared/css/styles.css?v=20261213">
 </head>
 <body data-page="home">
   <header class="site-header">
@@ -32,9 +32,9 @@
     <a class="site-brand-mark" href="./" aria-label="Hessen Aktuell Startseite">
       <img src="./shared/assets/brand/brand-mark.svg" alt="Hessen Aktuell">
     </a>
-    <p class="eyebrow">Hessen Aktuell</p>
+    <p class="eyebrow">Hessen Aktuell · Stand 2026-12-13</p>
     <h1><a class="hero-link" href="./">Hessen Nachrichten</a></h1>
-    <p class="lede">Regionale Meldungen aus Kassel, Frankfurt, Darmstadt, Wiesbaden und Hessen, sortiert nach Stadt, Thema und Tagesarchiv.</p>
+    <p class="lede">Regionale Meldungen und öffentliche Stellenangebote aus Kassel, Frankfurt, Wiesbaden und Darmstadt.</p>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span>Menü</span>
@@ -79,67 +79,93 @@
     </nav>
   </header>
   <main class="page-shell" aria-label="Startseite">
-    <section class="home-layout">
-      <article class="panel lead-panel home-lead-panel">
-        <p class="section-label">Topmeldung</p>
-        <h2>Aktuelle Meldung aus Hessen</h2>
-        <div class="story-stack">
+    <section class="page-hero-banner" aria-label="Regionalportal Hessen">
+      <img src="./shared/assets/brand/hessen-hero.webp" alt="Blick über die hessische Landschaft" loading="eager" fetchpriority="high" decoding="async" width="1400" height="788">
+      <div class="page-hero-banner__content">
+        <div>
+          <p class="page-hero-banner__kicker">Regionalüberblick · 169 aktuelle Meldungen</p>
+          <h2 class="page-hero-banner__title">Verlässliche Quellen aus ganz Hessen an einem Ort</h2>
+          <p class="page-hero-banner__sub">Städte, Themen, öffentliche Stellenangebote und das tägliche Archiv — kompakt, klar und ohne Paywall.</p>
+        </div>
+        <div class="page-hero-banner__actions">
+          <a class="hero-btn hero-btn--primary" href="#aktuell">Aktuelle Meldungen</a>
+          <a class="hero-btn" href="./jobs/">Jobs in Hessen</a>
+          <a class="hero-btn" href="./cities/">Alle Städte</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-layout">
+      <section class="home-top-grid">
+        <article class="panel lead-panel home-lead-panel">
+          <div class="panel-head compact-head">
+            <div>
+              <p class="section-label">Topmeldung</p>
+              <h2>Aktuelle Meldung aus Hessen</h2>
+            </div>
+            <a href="./archive/">Archiv</a>
+          </div>
+          <div class="story-stack">
 
         <article class="story-card">
-          <a class="story-media story-media-generated story-media-police" href="https://www.presseportal.de/blaulicht/pm/4970/6409145" rel="nofollow noopener" target="_blank"><img src="./shared/assets/news/items/ai_191cc0c160cb.webp" alt="Frankfurt Polizei Symbolbild" loading="lazy" decoding="async" width="768" height="432" /><span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span></a>
+          <a class="story-media story-media-generated story-media-police" href="https://www.presseportal.de/blaulicht/pm/4970/6409145" rel="nofollow noopener" target="_blank"><img src="./shared/assets/news/items/ai_191cc0c160cb.webp" alt="Frankfurt Polizei Symbolbild" loading="eager" fetchpriority="high" decoding="async" width="768" height="432" /><span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span></a>
           <p class="story-kicker">Frankfurt · Polizei</p>
-          <h3><a href="https://www.presseportal.de/blaulicht/pm/4970/6409145" rel="nofollow noopener" target="_blank" title="POL-F: 261213 - 1535 Frankfurt - Fechenheim / Bahnhofsviertel: Widerstände gegen polizeiliche Maßnahmen">POL-F: 261213 - 1535 Frankfurt - Fechenheim / Bahnhofsviertel: Widerstände gegen polizeiliche Maßnahmen</a></h3>
+          <h3><a href="https://www.presseportal.de/blaulicht/pm/4970/6409145" rel="nofollow noopener" target="_blank" title="Frankfurt - Fechenheim / Bahnhofsviertel: Widerstände gegen polizeiliche Maßnahmen">Frankfurt - Fechenheim / Bahnhofsviertel: Widerstände gegen polizeiliche Maßnahmen</a></h3>
           <p>Frankfurt (ots) - (rü) Am frühen Sonntagmorgen (13. Dezember 2026) erhielt ein 20-Jähriger zunächst einen Platzverweis, nachdem er vor einer Bar in der Carl-Benz-Straße durch sein aggressives Verhalten aufgefallen war. Trotz mehrfacher ...</p>
           <div class="meta-row">
             <span>2026-12-13</span>
             <span>Polizei Frankfurt Presse</span>
           </div>
         </article>
-        </div>
-      </article>
-      <aside class="panel home-dashboard-panel">
-        <section class="dashboard-section">
-          <div class="panel-head compact-head">
-            <div>
-              <p class="section-label">Städte</p>
-              <h2>Nach Stadt lesen</h2>
+          </div>
+        </article>
+
+        <aside class="panel home-dashboard-panel">
+          <section class="dashboard-section">
+            <div class="panel-head compact-head">
+              <div>
+                <p class="section-label">Städte</p>
+                <h2>Nach Stadt lesen</h2>
+              </div>
+              <a href="./cities/">Alle</a>
             </div>
-            <a href="./cities/">Alle</a>
-          </div>
-          <div class="quick-link-grid">
-            <a class="quick-link" href="./cities/kassel/"><span>Kassel</span><strong>23</strong></a>
-            <a class="quick-link" href="./cities/frankfurt/"><span>Frankfurt</span><strong>47</strong></a>
-            <a class="quick-link" href="./cities/darmstadt/"><span>Darmstadt</span><strong>26</strong></a>
-            <a class="quick-link" href="./cities/wiesbaden/"><span>Wiesbaden</span><strong>42</strong></a>
-          </div>
-        </section>
-        <section class="dashboard-section">
-          <div class="panel-head compact-head">
-            <div>
-              <p class="section-label">Themen</p>
-              <h2>Nach Thema lesen</h2>
+            <div class="city-photo-grid">
+              <a class="city-photo-card" href="./cities/kassel/"><img src="./shared/assets/cities/kassel.webp" alt="Kassel Ansicht" loading="lazy" decoding="async" width="1200" height="675"><span class="city-photo-card__info"><strong>Kassel</strong><span>23</span></span></a>
+              <a class="city-photo-card" href="./cities/frankfurt/"><img src="./shared/assets/cities/frankfurt.webp" alt="Frankfurt Ansicht" loading="lazy" decoding="async" width="1200" height="675"><span class="city-photo-card__info"><strong>Frankfurt</strong><span>47</span></span></a>
+              <a class="city-photo-card" href="./cities/wiesbaden/"><img src="./shared/assets/cities/wiesbaden.webp" alt="Wiesbaden Ansicht" loading="lazy" decoding="async" width="1200" height="675"><span class="city-photo-card__info"><strong>Wiesbaden</strong><span>42</span></span></a>
+              <a class="city-photo-card" href="./cities/darmstadt/"><img src="./shared/assets/cities/darmstadt.webp" alt="Darmstadt Ansicht" loading="lazy" decoding="async" width="1200" height="675"><span class="city-photo-card__info"><strong>Darmstadt</strong><span>26</span></span></a>
             </div>
-            <a href="./topics/">Alle</a>
-          </div>
-          <div class="quick-link-grid">
-            <a class="quick-link" href="./topics/politics/"><span>Politik</span><strong>47</strong></a>
-            <a class="quick-link" href="./topics/transport/"><span>Verkehr</span><strong>40</strong></a>
-            <a class="quick-link" href="./topics/police/"><span>Polizei</span><strong>66</strong></a>
-            <a class="quick-link" href="./topics/economy/"><span>Wirtschaft</span><strong>2</strong></a>
-            <a class="quick-link" href="./topics/events/"><span>Veranstaltungen</span><strong>9</strong></a>
-            <a class="quick-link" href="./topics/safety/"><span>Sicherheit</span><strong>5</strong></a>
-          </div>
-        </section>
-      </aside>
-      <article class="panel latest-panel home-latest-panel">
+          </section>
+
+          <section class="dashboard-section">
+            <div class="panel-head compact-head">
+              <div>
+                <p class="section-label">Themen</p>
+                <h2>Nach Thema filtern</h2>
+              </div>
+              <a href="./topics/">Alle</a>
+            </div>
+            <div class="topic-chip-grid">
+              <a class="topic-chip" href="./topics/politics/"><span>Politik</span><strong>47</strong></a>
+              <a class="topic-chip" href="./topics/transport/"><span>Verkehr</span><strong>40</strong></a>
+              <a class="topic-chip" href="./topics/police/"><span>Polizei</span><strong>66</strong></a>
+              <a class="topic-chip" href="./topics/economy/"><span>Wirtschaft</span><strong>2</strong></a>
+              <a class="topic-chip" href="./topics/events/"><span>Veranstaltungen</span><strong>9</strong></a>
+              <a class="topic-chip" href="./topics/safety/"><span>Sicherheit</span><strong>5</strong></a>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="panel latest-panel home-latest-panel" id="aktuell">
         <div class="panel-head">
           <div>
             <p class="section-label">Aktuell</p>
             <h2>Weitere regionale Meldungen</h2>
           </div>
-          <a href="./archive/">Archiv</a>
+          <a href="./archive/">Alle Tage im Archiv</a>
         </div>
-        <div class="story-stack story-grid">
+        <div class="story-stack story-grid story-grid--three">
 
         <article class="story-card">
           <a class="story-media story-media-generated story-media-events" href="https://www.kassel.de/pressemitteilungen/dezember/tanzfoerdermittel.php" rel="nofollow noopener" target="_blank"><img src="./shared/assets/news/items/ai_8f3a2e1b167d.webp" alt="Kassel Veranstaltungen Symbolbild" loading="lazy" decoding="async" width="768" height="432" /><span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span></a>
@@ -155,7 +181,7 @@
         <article class="story-card">
           <a class="story-media story-media-generated story-media-police" href="https://www.presseportal.de/blaulicht/pm/11815/6409261" rel="nofollow noopener" target="_blank"><img src="./shared/assets/news/items/ai_8e3e6017872c.webp" alt="Wiesbaden Polizei Symbolbild" loading="lazy" decoding="async" width="768" height="432" /><span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span></a>
           <p class="story-kicker">Wiesbaden · Polizei</p>
-          <h3><a href="https://www.presseportal.de/blaulicht/pm/11815/6409261" rel="nofollow noopener" target="_blank" title="POL-WI-KvD: Raub mit Schusswaffe · Gefährliche Körperverletzung mit Pfefferspray · Einbrecher machen Beute...">POL-WI-KvD: Raub mit Schusswaffe · Gefährliche Körperverletzung mit Pfefferspray · Einbrecher machen Beute...</a></h3>
+          <h3><a href="https://www.presseportal.de/blaulicht/pm/11815/6409261" rel="nofollow noopener" target="_blank" title="Raub mit Schusswaffe · Gefährliche Körperverletzung mit Pfefferspray · Einbrecher machen Beute · Trunkenheitsfahrt endet...">Raub mit Schusswaffe · Gefährliche Körperverletzung mit Pfefferspray · Einbrecher machen Beute · Trunkenheitsfahrt endet...</a></h3>
           <p>Wiesbaden (ots) - 1. Raub mit Schusswaffe, Wiesbaden, Kirschenbergstraße, Samstag, 12.12.2026, 15:30 Uhr (eh) Am Samstagnachmittag kam es in Wiesbaden- Medenbach zu einem Raub von Bargeld, bei dem eine Schusswaffe vorgezeigt wurde. Um 15:30 Uhr ...</p>
           <div class="meta-row">
             <span>2026-12-13</span>
@@ -166,7 +192,7 @@
         <article class="story-card">
           <a class="story-media story-media-generated story-media-police" href="https://www.presseportal.de/blaulicht/pm/4969/6408419" rel="nofollow noopener" target="_blank"><img src="./shared/assets/news/items/ai_cd49b635d0cb.webp" alt="Darmstadt Polizei Symbolbild" loading="lazy" decoding="async" width="768" height="432" /><span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span></a>
           <p class="story-kicker">Darmstadt · Polizei</p>
-          <h3><a href="https://www.presseportal.de/blaulicht/pm/4969/6408419" rel="nofollow noopener" target="_blank" title="POL-DA: Darmstadt: Zwei Fahrzeuge im Visier Krimineller / Polizei ermittelt und gibt Hinweise">POL-DA: Darmstadt: Zwei Fahrzeuge im Visier Krimineller / Polizei ermittelt und gibt Hinweise</a></h3>
+          <h3><a href="https://www.presseportal.de/blaulicht/pm/4969/6408419" rel="nofollow noopener" target="_blank" title="Darmstadt: Zwei Fahrzeuge im Visier Krimineller / Polizei ermittelt und gibt Hinweise">Darmstadt: Zwei Fahrzeuge im Visier Krimineller / Polizei ermittelt und gibt Hinweise</a></h3>
           <p>Darmstadt (ots) - Ins Visier Krimineller gerieten am Donnerstagmorgen (10.12.) zwei Fahrzeuge, die in der Ludwigstraße und in der Viktoriastraße abgestellt waren. Gegen 11 Uhr verschafften sich unbekannte Täter in einem unbeobachteten Moment ...</p>
           <div class="meta-row">
             <span>2026-12-11</span>
@@ -184,41 +210,59 @@
             <span>Hessische Landesregierung Presse</span>
           </div>
         </article>
+
+        <article class="story-card">
+          <a class="story-media story-media-generated story-media-police" href="https://www.presseportal.de/blaulicht/pm/11815/6409284" rel="nofollow noopener" target="_blank"><img src="./shared/assets/news/items/ai_96b48be2f7a3.webp" alt="Wiesbaden Polizei Symbolbild" loading="lazy" decoding="async" width="768" height="432" /><span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span></a>
+          <p class="story-kicker">Wiesbaden · Polizei</p>
+          <h3><a href="https://www.presseportal.de/blaulicht/pm/11815/6409284" rel="nofollow noopener" target="_blank" title="Rücknahme der Fahndung nach dem 14-jährigen Jugendlichen aus Wiesbaden">Rücknahme der Fahndung nach dem 14-jährigen Jugendlichen aus Wiesbaden</a></h3>
+          <p>Wiesbaden (ots) - (zi) Die Öffentlichkeitsfahndung nach dem 14-jährigen Jugendlichen aus Wiesbaden vom Samstag, den 12.12.2026, um 14:43 Uhr, wird hiermit zurückgenommen. Der Jugendliche konnte wohlbehalten angetroffen werden. Es wird darum ...</p>
+          <div class="meta-row">
+            <span>2026-12-13</span>
+            <span>Polizei Wiesbaden Presse</span>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <a class="story-media story-media-generated story-media-police" href="https://www.presseportal.de/blaulicht/pm/4970/6408957" rel="nofollow noopener" target="_blank"><img src="./shared/assets/news/items/ai_aaf95a866af9.webp" alt="Frankfurt Polizei Symbolbild" loading="lazy" decoding="async" width="768" height="432" /><span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span></a>
+          <p class="story-kicker">Frankfurt · Polizei</p>
+          <h3><a href="https://www.presseportal.de/blaulicht/pm/4970/6408957" rel="nofollow noopener" target="_blank" title="Frankfurt - Gutleutviertel: Beleidigung auf sexueller Grundlage und Körperverletzung">Frankfurt - Gutleutviertel: Beleidigung auf sexueller Grundlage und Körperverletzung</a></h3>
+          <p>Frankfurt (ots) - (rü) Am Freitagabend soll ein bisher unbekannter Mann zwei Frauen zunächst auf sexueller Grundlage beleidigt und eine der beiden Frauen anschließend geschlagen haben. Die beiden 35- und 45-jährigen Frauen meldeten sich auf ...</p>
+          <div class="meta-row">
+            <span>2026-12-12</span>
+            <span>Polizei Frankfurt Presse</span>
+          </div>
+        </article>
         </div>
-      </article>
-      <aside class="panel home-dashboard-panel">
+      </section>
+
+      <section class="jobs-spotlight-banner" aria-label="Jobs im öffentlichen Dienst in Hessen">
+        <img src="./shared/assets/brand/jobs-hero.webp" alt="Moderner öffentlicher Dienst in Hessen" loading="lazy" decoding="async" width="1400" height="788">
+        <div class="jobs-spotlight-banner__content">
+          <p class="section-label">Karriere in Hessen</p>
+          <h2>Aktuelle Jobs im öffentlichen Dienst</h2>
+          <p>Geprüfte Stellenangebote aus Kassel, Frankfurt, Wiesbaden, Darmstadt, Offenbach und Gießen — filterbar nach Ort und Berufsfeld mit direktem Link zum Arbeitgeber.</p>
+          <a class="hero-btn hero-btn--primary" href="./jobs/">Alle Stellenangebote entdecken →</a>
+        </div>
+      </section>
+
+      <section class="panel">
         <div class="panel-head compact-head">
           <div>
             <p class="section-label">Service</p>
-            <h2>Nützliche Links</h2>
+            <h2>Nützliche offizielle Links</h2>
           </div>
-          <a href="./service/">Alle</a>
+          <a href="./service/">Alle 30+ Portale</a>
         </div>
-        <p class="story-summary">Schnelle Zugänge zu offiziellen Quellen für Alltag, Warnungen, Gesundheit und Mobilität.</p>
-        <div class="quick-link-grid service-teaser-grid">
-            <a class="quick-link" href="./service/#warnungen-notfaelle"><span>Notfälle</span><strong>Warnungen</strong><em>Amtliche Warn- und Kriseninfos</em></a>
-            <a class="quick-link" href="./service/#warnungen-notfaelle"><span>Wetter</span><strong>DWD</strong><em>Warnlage und Unwetter</em></a>
-            <a class="quick-link" href="./service/#warnungen-notfaelle"><span>Digital</span><strong>BSI</strong><em>Sicherer Alltag online</em></a>
-            <a class="quick-link" href="./service/#behoerden-verwaltung"><span>Verwaltung</span><strong>Behörden</strong><em>Bund, Hessen und Stadtportale</em></a>
-            <a class="quick-link" href="./service/#behoerden-verwaltung"><span>Portal</span><strong>Bund</strong><em>Leistungen und Behörden</em></a>
-            <a class="quick-link" href="./service/#behoerden-verwaltung"><span>Land</span><strong>Hessen.de</strong><em>Landesportal und Services</em></a>
-            <a class="quick-link" href="./service/#behoerden-verwaltung"><span>Portale</span><strong>Städte</strong><em>Kassel, Frankfurt und mehr</em></a>
-            <a class="quick-link" href="./service/#polizei-sicherheit"><span>Sicherheit</span><strong>Polizei</strong><em>Onlinewache und Prävention</em></a>
-            <a class="quick-link" href="./service/#polizei-sicherheit"><span>Anzeige</span><strong>Onlinewache</strong><em>Polizei Hessen digital</em></a>
-            <a class="quick-link" href="./service/#polizei-sicherheit"><span>Prävention</span><strong>BKA</strong><em>Lagebilder und Warnhinweise</em></a>
-            <a class="quick-link" href="./service/#gesundheit-verbraucher"><span>116117</span><strong>Gesundheit</strong><em>Ärztliche Hilfe und Beratung</em></a>
-            <a class="quick-link" href="./service/#gesundheit-verbraucher"><span>Beratung</span><strong>Verbraucher</strong><em>Hessen-Verbraucherzentrale</em></a>
-            <a class="quick-link" href="./service/#verkehr-mobilitaet"><span>RMV &amp; Bahn</span><strong>Verkehr</strong><em>Fahrplan, Störung und Straße</em></a>
-            <a class="quick-link" href="./service/#verkehr-mobilitaet"><span>Hessen</span><strong>Mobilität</strong><em>ÖPNV, Straße und Wege</em></a>
-            <a class="quick-link" href="./service/#verkehr-mobilitaet"><span>Straßen</span><strong>Hessen Mobil</strong><em>Baustellen und Verkehr</em></a>
-            <a class="quick-link" href="./service/#verkehr-mobilitaet"><span>Reise</span><strong>Bahn</strong><em>Verbindung und Störung</em></a>
-            <a class="quick-link" href="./service/#arbeit-familie-integration"><span>Jobs</span><strong>Arbeit</strong><em>Agentur, Beratung und Suche</em></a>
-            <a class="quick-link" href="./service/#arbeit-familie-integration"><span>Leistungen</span><strong>Familie</strong><em>Familienportal und Bildung</em></a>
-            <a class="quick-link" href="./service/#arbeit-familie-integration"><span>Sprache</span><strong>Integration</strong><em>BAMF, Aufenthalt und Kurse</em></a>
-            <a class="quick-link" href="./service/#arbeit-familie-integration"><span>Bildung</span><strong>Studium</strong><em>Hochschulen und Suche</em></a>
+        <div class="service-home-grid">
+          <a class="quick-link" href="./service/#warnungen-notfaelle"><span>Notfälle</span><strong>Warnungen &amp; Wetter</strong><em>Warnportal des Bundes, DWD, BBK und BSI.</em></a>
+          <a class="quick-link" href="./service/#behoerden-verwaltung"><span>Verwaltung</span><strong>Behörden &amp; Städte</strong><em>Hessen.de, Verwaltungsportal und Stadtportale.</em></a>
+          <a class="quick-link" href="./service/#polizei-sicherheit"><span>Sicherheit</span><strong>Polizei &amp; Onlinewache</strong><em>Polizei Hessen, Onlinewache und BKA-Hinweise.</em></a>
+          <a class="quick-link" href="./service/#gesundheit-verbraucher"><span>Gesundheit</span><strong>116117 &amp; Verbraucher</strong><em>Ärztlicher Bereitschaftsdienst und Beratung.</em></a>
+          <a class="quick-link" href="./service/#verkehr-mobilitaet"><span>Mobilität</span><strong>RMV, Bahn &amp; Straßen</strong><em>ÖPNV-Verbindungen, Störungen und Baustellen.</em></a>
+          <a class="quick-link" href="./service/#arbeit-familie-integration"><span>Alltag</span><strong>Arbeit, Familie &amp; Bildung</strong><em>Arbeitsagentur, Familienportal und Hochschulen.</em></a>
         </div>
-      </aside>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

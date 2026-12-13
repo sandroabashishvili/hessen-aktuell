@@ -3,7 +3,16 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 
-from .html import brand_mark, head_meta, page_nav, route_media_asset, site_footer, story_card_list
+from .html import (
+    CSS_VERSION,
+    brand_mark,
+    city_photo_asset_path,
+    city_route_media,
+    head_meta,
+    page_nav,
+    site_footer,
+    story_card_list,
+)
 from .models import NewsItem
 
 
@@ -46,11 +55,32 @@ class CityPageBuilder:
 
 def _render_city(city: str, day_iso: str, items: list[NewsItem]) -> str:
     lead = items[0] if items else None
-    rendered_cards = story_card_list(items[:9], "../../")
+    rendered_cards = story_card_list(items[:9], "../../", eager_first=True)
     lead_card = rendered_cards[0] if lead else _empty_state(city)
     feed_items = items[1:9]
     feed_section = _render_feed_section(city, rendered_cards[1:]) if feed_items else ""
     description = f"Regionale Nachrichten aus {city} mit lokalen Meldungen, Themen und Archiv."
+    city_desc = CITY_DESCRIPTIONS.get(city, description)
+    hero_rel = city_photo_asset_path(city)
+    hero_banner = (
+        f"""    <section class="page-hero-banner" aria-label="{escape(city)} Übersicht">
+      <img src="../../{escape(hero_rel, quote=True)}" alt="{escape(city)} Stadtansicht" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675">
+      <div class="page-hero-banner__content">
+        <div>
+          <p class="page-hero-banner__kicker">Stadtportal · {len(items)} aktuelle Meldungen</p>
+          <h2 class="page-hero-banner__title">{escape(city)} im Überblick</h2>
+          <p class="page-hero-banner__sub">{escape(city_desc)}</p>
+        </div>
+        <div class="page-hero-banner__actions">
+          <a class="hero-btn hero-btn--primary" href="../../jobs/{escape(city.lower())}/">Jobs in {escape(city)}</a>
+          <a class="hero-btn" href="../../cities/">Alle Städte</a>
+        </div>
+      </div>
+    </section>
+"""
+        if hero_rel
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -62,7 +92,7 @@ def _render_city(city: str, day_iso: str, items: list[NewsItem]) -> str:
     prefix="../../",
     canonical_path=f"/cities/{city.lower()}/",
 )}
-  <link rel="stylesheet" href="../../shared/css/styles.css?v=20260813">
+  <link rel="stylesheet" href="../../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="city-{escape(city.lower())}">
   <header class="site-header">
@@ -73,7 +103,7 @@ def _render_city(city: str, day_iso: str, items: list[NewsItem]) -> str:
 {page_nav('../../')}
   </header>
   <main class="page-shell" aria-label="{escape(city)} Stadtseite">
-    <section class="panel lead-panel">
+{hero_banner}    <section class="panel lead-panel">
         <p class="section-label">Topmeldung</p>
         <h2>Aktuelle Meldung aus {escape(city)}</h2>
         <div class="story-stack">
@@ -129,7 +159,7 @@ def _render_index(cities: list[str], items: list[NewsItem]) -> str:
     prefix="../",
     canonical_path="/cities/",
 )}
-  <link rel="stylesheet" href="../shared/css/styles.css?v=20260813">
+  <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="cities-index">
   <header class="site-header">
@@ -164,7 +194,7 @@ def _city_route(city: str, count: int) -> str:
     visual_topic, image_name = CITY_VISUALS.get(city, (CITY_TOPICS.get(city, "Politics"), "politics-01.webp"))
     return (
         f'        <a class="route-card" href="./{escape(city.lower())}/">'
-        f'{route_media_asset(visual_topic, "../", city, image_name)}'
+        f'{city_route_media(city, "../", visual_topic, image_name)}'
         f"<strong>{escape(city)}</strong>"
         f"<span>{escape(description)} {count} Meldungen.</span>"
         "</a>"

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import unicodedata
 
-from ..news_pipeline.html import brand_mark, head_meta, page_nav, site_footer
+from ..news_pipeline.html import CSS_VERSION, brand_mark, city_photo_asset_path, head_meta, page_nav, site_footer
 from .models import JobItem
 from .sources import FALLBACK_JOB_PORTALS, JOB_SOURCES
 
@@ -313,7 +313,7 @@ def _render_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
 {head_meta(title="Jobs in Hessen | Hessen Aktuell", description=description, prefix="../", canonical_path="/jobs/")}
 {structured_data}
-  <link rel="stylesheet" href="../shared/css/styles.css?v=20260813">
+  <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="jobs">
   <header class="site-header">
@@ -324,6 +324,16 @@ def _render_page(
 {brand_mark('../')}
   </header>
   <main class="page-shell jobs-page" aria-label="Jobs in Hessen">
+    <section class="page-hero-banner" aria-label="Öffentlicher Dienst in Hessen">
+      <img src="../shared/assets/brand/jobs-hero.webp" alt="Moderner öffentlicher Dienst in Hessen" loading="eager" fetchpriority="high" decoding="async" width="1400" height="788">
+      <div class="page-hero-banner__content">
+        <div>
+          <p class="page-hero-banner__kicker">Karriereportal · {escape(source_summary)}</p>
+          <h2 class="page-hero-banner__title">{jobs_count} aktuelle Stellen im öffentlichen Dienst</h2>
+          <p class="page-hero-banner__sub">Verwaltung, IT, Gesundheit, Bau, Kultur und Studium — direkt von kommunalen und staatlichen Arbeitgebern.</p>
+        </div>
+      </div>
+    </section>
     <section class="jobs-overview" aria-labelledby="jobs-heading">
       <div>
         <p class="section-label">Aktuelle Stellenangebote</p>
@@ -460,6 +470,7 @@ def _render_city_page(
         canonical_path=f"/jobs/{slug}/",
         jobs=jobs,
     )
+    hero_rel = city_photo_asset_path(city) or "shared/assets/brand/jobs-hero.webp"
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -467,7 +478,7 @@ def _render_city_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
 {head_meta(title=title, description=description, prefix="../../", canonical_path=f"/jobs/{slug}/")}
 {structured_data}
-  <link rel="stylesheet" href="../../shared/css/styles.css?v=20260813">
+  <link rel="stylesheet" href="../../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="jobs-city">
   <header class="site-header">
@@ -478,6 +489,19 @@ def _render_city_page(
 {brand_mark('../../')}
   </header>
   <main class="page-shell jobs-page" aria-label="Jobs in {escape(city)}">
+    <section class="page-hero-banner" aria-label="Jobs in {escape(city)}">
+      <img src="../../{escape(hero_rel, quote=True)}" alt="{escape(city)} Ansicht" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675">
+      <div class="page-hero-banner__content">
+        <div>
+          <p class="page-hero-banner__kicker">Karriere vor Ort · {escape(city)}</p>
+          <h2 class="page-hero-banner__title">{len(jobs)} aktuelle Stellen in {escape(city)}</h2>
+          <p class="page-hero-banner__sub">Geprüfte kommunale und öffentliche Ausschreibungen mit direktem Link zum Arbeitgeber.</p>
+        </div>
+        <div class="page-hero-banner__actions">
+          <a class="hero-btn" href="../">Alle Jobs in Hessen</a>
+        </div>
+      </div>
+    </section>
     <section class="jobs-overview" aria-labelledby="jobs-heading">
       <div>
         <p class="section-label">Stellenangebote in {escape(city)}</p>
