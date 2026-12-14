@@ -220,7 +220,7 @@ def _city_photo_cards(counts: dict[str, int]) -> str:
         img_rel = city_photo_asset_path(name) or f"shared/assets/cities/{slug}.webp"
         cards.append(
             f'              <a class="city-photo-card" href="./cities/{slug}/">'
-            f'<img src="./{escape(img_rel, quote=True)}" alt="{escape(name)} Ansicht" loading="lazy" decoding="async" width="1200" height="675">'
+            f'<img src="./{escape(img_rel, quote=True)}" alt="{escape(name)} Ansicht" loading="eager" decoding="async" width="1200" height="675">'
             f'<span class="city-photo-card__info"><strong>{escape(name)}</strong><span>{count}</span></span>'
             "</a>"
         )

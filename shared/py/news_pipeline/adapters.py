@@ -196,13 +196,14 @@ def parse_rss_items(xml: str, source: NewsSource, fallback_day_iso: str) -> list
             continue
         seen_urls.add(link)
         published_day = _normalize_rss_day(pub_date, fallback_day_iso)
+        topic = "Police" if source.topic == "Police" else _map_general_topic(f"{title} {description}", source.topic)
         item = _build_item(
             source=source,
             published_day=published_day,
             item_url=link,
             title=title,
             summary=_preview_text(description),
-            topic=_map_general_topic(f"{title} {description}", source.topic),
+            topic=topic,
             summary_status="rss_adapter_minimal",
         )
         items.append(item)
@@ -478,25 +479,27 @@ def _build_item(
 
 def _map_kassel_category(category: str, title: str, fallback_topic: str) -> str:
     normalized = f"{category} {title}".lower()
+    if any(token in normalized for token in ("polizei", "feuerwehr", "einsatz", "einbrech", "diebstahl")):
+        return "Police"
+    if any(token in normalized for token in ("verwaltung", "rathaus", "erreichbar", "öffnungszeiten", "stavo", "ortsbeirat", "beirat", "stadtpolitik", "gremien")):
+        return "Politics"
     if any(token in normalized for token in ("baustelle", "verkehr", "straße", "strasse", "mobilität")):
         return "Transport"
     if any(token in normalized for token in ("veranstaltung", "ferien", "programm", "kultur")):
         return "Events"
-    if any(token in normalized for token in ("stavo", "ortsbeirat", "beirat", "stadtpolitik", "gremien")):
-        return "Politics"
-    if any(token in normalized for token in ("polizei", "feuerwehr", "einsatz")):
-        return "Police"
     return fallback_topic
 
 
 def _map_landkreis_topic(title: str, fallback_topic: str) -> str:
     normalized = title.lower()
+    if any(token in normalized for token in ("polizei", "einbrech", "diebstahl", "feuerwehr")):
+        return "Police"
+    if any(token in normalized for token in ("investition", "kreistag", "landrat", "verwaltung", "erreichbar", "öffnungszeiten", "arbeitsbedingungen")):
+        return "Politics"
     if any(token in normalized for token in ("verkehr", "straße", "strasse", "mobilität", "bus", "bahn")):
         return "Transport"
     if any(token in normalized for token in ("ferien", "konzert", "veranstaltung", "programm", "kultur")):
         return "Events"
-    if any(token in normalized for token in ("investition", "kreistag", "landrat", "verwaltung", "arbeitsbedingungen")):
-        return "Politics"
     if any(token in normalized for token in ("hitze", "gesundheit", "klima", "naturschutz", "umwelt")):
         return "Safety"
     return fallback_topic
@@ -504,12 +507,27 @@ def _map_landkreis_topic(title: str, fallback_topic: str) -> str:
 
 def _map_general_topic(text: str, fallback_topic: str) -> str:
     normalized = text.lower()
-    if any(token in normalized for token in ("polizei", "festnahme", "zeugen", "raub", "einbruch", "betrug", "verletzte")):
+    if any(
+        token in normalized
+        for token in (
+            "polizei",
+            "festnahme",
+            "zeugen",
+            "raub",
+            "einbruch",
+            "einbrech",
+            "aufbrech",
+            "diebstahl",
+            "wertsachen",
+            "betrug",
+            "verletzte",
+        )
+    ):
         return "Police"
+    if any(token in normalized for token in ("verwaltung", "erreichbar", "öffnungszeiten", "wahl", "stadtverordnet", "kommunal", "haushalt", "finanz")):
+        return "Politics"
     if any(token in normalized for token in ("straße", "strasse", "verkehr", "bus", "bahn", "mobilität", "fernwärme")):
         return "Transport"
-    if any(token in normalized for token in ("wahl", "stadtverordnet", "kommunal", "haushalt", "finanz")):
-        return "Politics"
     if any(token in normalized for token in ("klima", "gesund", "wasser", "hitze", "sicherheit")):
         return "Safety"
     if any(token in normalized for token in ("kita", "ferien", "vortrag", "veranstaltung", "kultur")):
@@ -534,6 +552,10 @@ def _preview_text(value: str, max_chars: int = 320) -> str:
     cleaned = value.strip()
     if not cleaned:
         return ""
+    cleaned = re.sub(r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s/]{1,35}\s*\(ots\)\s*[-–—:]\s*", "", cleaned)
+    cleaned = re.sub(r"^\d+\.\s+", "", cleaned)
+    cleaned = re.sub(r"\(([a-z]{1,4})\)([A-ZÄÖÜ])", r" \2", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
     if len(cleaned) <= max_chars:
         return cleaned
     trimmed = cleaned[: max_chars - 1].rsplit(" ", 1)[0].rstrip(" .,;:")

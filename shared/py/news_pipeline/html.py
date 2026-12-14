@@ -199,7 +199,7 @@ def city_route_media(city: str, prefix: str, fallback_topic: str, fallback_image
         return (
             '<span class="route-card-media">'
             f'<img src="{escape(prefix + rel, quote=True)}" alt="{escape(city, quote=True)} Stadtansicht" '
-            'loading="lazy" decoding="async" width="1200" height="675" />'
+            'loading="eager" decoding="async" width="1200" height="675" />'
             "</span>"
         )
     return route_media_asset(fallback_topic, prefix, city, fallback_image)
@@ -212,7 +212,7 @@ def route_media(topic: str, prefix: str, label: str) -> str:
         image_src = f"{prefix}shared/assets/news/topics/{topic_image}"
         return (
             f'<span class="route-card-media story-media-generated {topic_class}">'
-            f'<img src="{escape(image_src, quote=True)}" alt="{escape(label, quote=True)} Bild" loading="lazy" decoding="async" width="1100" height="619" />'
+            f'<img src="{escape(image_src, quote=True)}" alt="{escape(label, quote=True)} Bild" loading="eager" decoding="async" width="1100" height="619" />'
             "</span>"
         )
     return (
@@ -236,7 +236,7 @@ def route_media_asset(topic: str, prefix: str, label: str, image_name: str) -> s
         image_src = f"{prefix}shared/assets/news/topics/{resolved_name}"
         return (
             f'<span class="route-card-media story-media-generated {topic_class}">'
-            f'<img src="{escape(image_src, quote=True)}" alt="{escape(label, quote=True)} Bild" loading="lazy" decoding="async" width="768" height="432" />'
+            f'<img src="{escape(image_src, quote=True)}" alt="{escape(label, quote=True)} Bild" loading="eager" decoding="async" width="768" height="432" />'
             "</span>"
         )
     return route_media(topic, prefix, label)
@@ -378,7 +378,13 @@ def _public_summary(item: NewsItem) -> str:
             "Die Karte verweist auf die vollständige Originalmeldung mit weiteren Details."
         )
     summary = item.summary.strip()
+    summary = re.sub(r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s/]{1,35}\s*\(ots\)\s*[-–—:]\s*", "", summary)
+    summary = re.sub(r"^\d+\.\s+", "", summary)
+    summary = re.sub(r"\(([a-z]{1,4})\)([A-ZÄÖÜ])", r" \2", summary)
+    summary = re.sub(r"\s+", " ", summary).strip()
     if summary and len(summary) < 120:
+        if summary[-1] not in ".!?":
+            summary = f"{summary}."
         return (
             f"{summary} Weitere Details, Hintergründe und vollständige Angaben stehen "
             "in der verlinkten Originalmeldung."

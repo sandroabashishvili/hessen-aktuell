@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-14 17:30:08 UTC",
-  "generated_at_local": "2026-12-14 18:30:06 Europe/Berlin",
+  "generated_at_utc": "2026-12-14 20:30:44 UTC",
+  "generated_at_local": "2026-12-14 21:30:43 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 139,
+  "count": 140,
   "source_counts": {
-    "stadt-kassel-jobs": 8,
+    "stadt-kassel-jobs": 9,
     "hessen-mobil-jobs": 1,
     "stadt-frankfurt-jobs": 72,
     "stadt-wiesbaden-jobs": 18,
@@ -1032,6 +1032,21 @@
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiterin-BauunterhaltungGebaeudemanagement-wmd-de-j11643.html",
       "source_id": "stadt-frankfurt-jobs"
+    },
+    {
+      "item_id": "stadt-kassel-jobs-5691b5ceb7a4a9",
+      "title": "Sachbearbeiterin/Sachbearbeiter Finanzwesen (w/m/d)",
+      "employer": "Stadt Kassel",
+      "location": "Kassel",
+      "employment_type": "Vollzeit/Teilzeit",
+      "contract_type": "unbefristet",
+      "pay_grade": "",
+      "department": "Amt Kindertagesbetreuung Kassel",
+      "deadline": "8. Januar 2027",
+      "reference": "",
+      "source_name": "Stadt Kassel",
+      "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sachbearbeiterin-Sachbearbeiter-Finanzwesen-w-m-d-59.php",
+      "source_id": "stadt-kassel-jobs"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-2c2238a4ccd727",
