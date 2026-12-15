@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  site-integrity:
+    runs-on: ubuntu-latest
+    env:
+      HESSEN_AKTUELL_BASE_URL: https://sandro-abashishvili.de/hessen-aktuell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python pipeline modules
+        run: python -m compileall -q shared/py
+      - name: Verify internal links, SEO metadata, and sitemap
+        run: |
+          python - <<'PY'
+          from shared.py.diagnostics.internal_links import run_internal_link_diagnostics
+          from shared.py.diagnostics.seo import run_seo_diagnostics
+          from shared.py.diagnostics.sitemap import run_sitemap_diagnostics
+
+          il = run_internal_link_diagnostics()
+          seo = run_seo_diagnostics()
+          sm = run_sitemap_diagnostics()
+          print(f"Internal links: {il['ok']} ok, {il['broken']} broken")
+          print(f"SEO metadata:   {seo['ok']} ok, {seo['missing']} missing")
+          print(f"Sitemap:        {sm['sitemap_url_count']} URLs, {sm['missing']} missing, robots={sm['robots_exists']}")
+          assert il["broken"] == 0, f"Broken internal links: {il['broken']}"
+          assert seo["missing"] == 0, f"Missing SEO meta: {seo['missing']}"
+          assert sm["missing"] == 0 and sm["robots_exists"], "Sitemap or robots.txt check failed"
+          PY

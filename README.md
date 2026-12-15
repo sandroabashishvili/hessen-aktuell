@@ -1,5 +1,7 @@
 # Hessen Aktuell
 
+[![CI](https://github.com/sandroabashishvili/hessen-aktuell/actions/workflows/ci.yml/badge.svg)](https://github.com/sandroabashishvili/hessen-aktuell/actions/workflows/ci.yml)
+
 ![Hessen Aktuell – regionales Nachrichtenportal](shared/assets/brand/social-card.png)
 
 Ein deutschsprachiges regionales Informationsportal für Hessen, das
@@ -12,6 +14,18 @@ SEO-optimierte Themenseiten und einen wiederholbaren Publish-Prozess.
 
 - automatische Hell-/Dunkeldarstellung nach Systemeinstellung
 - gültiges PWA-Manifest mit projektspezifischen Installations-Icons
+
+## Architektur
+
+```mermaid
+flowchart LR
+    A["Offizielle Quellen<br/>12 News-Feeds · 7 Job-Portale"] --> B["Python-Adapter<br/>Normalisierung · Kategorisierung<br/>Deduplizierung"]
+    B --> C["Lokale KI-Illustration<br/>WebP-Cache · Editorial Assets"]
+    B --> D["Static Site Generator<br/>Startseite · Städte · Themen<br/>Jobs · Archiv · Sitemap & SEO"]
+    C --> D
+    D --> E["Diagnostics Gate<br/>Interne Links · SEO · Sitemap"]
+    E --> F["GitHub Pages<br/>sandro-abashishvili.de/hessen-aktuell"]
+```
 
 ## Vom Quellensystem zur Website
 
