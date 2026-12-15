@@ -63,6 +63,11 @@ def collect_landkreis_kassel_items(source: NewsSource, day_iso: str) -> list[New
 
 
 def collect_polizei_nordhessen_items(source: NewsSource, day_iso: str) -> list[NewsItem]:
+    xml = fetch_text("https://www.presseportal.de/rss/dienststelle_44143.rss2?langid=1")
+    if xml:
+        items = parse_rss_items(xml, source, day_iso)
+        if items:
+            return items
     html = fetch_text(source.url)
     if not html:
         return []

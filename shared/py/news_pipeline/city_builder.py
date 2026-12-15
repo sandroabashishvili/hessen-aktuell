@@ -41,7 +41,11 @@ CITY_VISUALS: dict[str, tuple[str, str]] = {
 class CityPageBuilder:
     def build(self, project_root: Path, city: str, day_iso: str, items: list[NewsItem]) -> Path:
         target = project_root / "cities" / city.lower() / "index.html"
-        city_items = [item for item in items if item.city.lower() == city.lower()]
+        city_items = sorted(
+            (item for item in items if item.city.lower() == city.lower()),
+            key=lambda item: (item.published_date, item.item_id),
+            reverse=True,
+        )
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(_render_city(city, day_iso, city_items), encoding="utf-8")
         return target

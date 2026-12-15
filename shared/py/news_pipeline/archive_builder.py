@@ -2,7 +2,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .html import brand_mark, display_topic, grouped_counts, head_meta, page_nav, route_media_asset, site_footer, story_card_list
+from .html import (
+    CSS_VERSION,
+    brand_mark,
+    display_topic,
+    grouped_counts,
+    head_meta,
+    page_nav,
+    route_media_asset,
+    site_footer,
+    story_card_list,
+)
 from .models import NewsItem
 
 ARCHIVE_CARD_VISUALS: tuple[tuple[str, str], ...] = (
@@ -31,9 +41,10 @@ class ArchiveBuilder:
 
 
 def _render_day(day_iso: str, items: list[NewsItem]) -> str:
-    cards = "\n".join(story_card_list(items, "../../"))
-    city_counts = grouped_counts(items, "city")
-    topic_counts = grouped_counts(items, "topic")
+    ordered_items = sorted(items, key=lambda item: (item.published_date, item.item_id), reverse=True)
+    cards = "\n".join(story_card_list(ordered_items, "../../"))
+    city_counts = grouped_counts(ordered_items, "city")
+    topic_counts = grouped_counts(ordered_items, "topic")
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -45,7 +56,7 @@ def _render_day(day_iso: str, items: list[NewsItem]) -> str:
     prefix="../../",
     canonical_path=f"/archive/{day_iso}/",
 )}
-  <link rel="stylesheet" href="../../shared/css/styles.css?v=20261213">
+  <link rel="stylesheet" href="../../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="archive-day">
   <header class="site-header">
@@ -101,7 +112,7 @@ def _render_index(day_iso: str, items: list[NewsItem], archive_counts: dict[str,
     prefix="../",
     canonical_path="/archive/",
 )}
-  <link rel="stylesheet" href="../shared/css/styles.css?v=20261213">
+  <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="archive-index">
   <header class="site-header">

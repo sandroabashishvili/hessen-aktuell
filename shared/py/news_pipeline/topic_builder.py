@@ -49,7 +49,11 @@ class TopicPageBuilder:
 
     def build(self, project_root: Path, topic: str, day_iso: str, items: list[NewsItem]) -> Path:
         target = project_root / "topics" / _slug(topic) / "index.html"
-        topic_items = [item for item in items if item.topic.lower() == topic.lower()]
+        topic_items = sorted(
+            (item for item in items if item.topic.lower() == topic.lower()),
+            key=lambda item: (item.published_date, item.item_id),
+            reverse=True,
+        )
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(_render_topic(topic, day_iso, topic_items), encoding="utf-8")
         return target
