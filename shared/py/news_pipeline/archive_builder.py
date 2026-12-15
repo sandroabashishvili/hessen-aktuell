@@ -15,13 +15,17 @@ from .html import (
 )
 from .models import NewsItem
 
-ARCHIVE_CARD_VISUALS: tuple[tuple[str, str], ...] = (
-    ("Politics", "politics-03.webp"),
-    ("Transport", "transport-04.webp"),
-    ("Police", "police-02.webp"),
-    ("Economy", "economy-03.webp"),
-    ("Events", "events-04.webp"),
-    ("Safety", "safety-02.webp"),
+ARCHIVE_CARD_ASSETS: tuple[str, ...] = (
+    "shared/assets/cities/kassel.webp",
+    "shared/assets/cities/frankfurt.webp",
+    "shared/assets/cities/wiesbaden.webp",
+    "shared/assets/cities/darmstadt.webp",
+    "shared/assets/brand/hessen-hero.webp",
+    "shared/assets/news/topics/politics-01.webp",
+    "shared/assets/news/topics/police-03.webp",
+    "shared/assets/jobs/jobs-bau-ingenieurwesen.webp",
+    "shared/assets/jobs/jobs-natur-handwerk.webp",
+    "shared/assets/jobs/jobs-kultur-kommunikation.webp",
 )
 
 
@@ -154,10 +158,16 @@ def _format_counts(counts: dict[str, int], *, translate_topics: bool = False) ->
 def _archive_cards(archive_counts: dict[str, int]) -> str:
     cards: list[str] = []
     for index, (day, count) in enumerate(sorted(archive_counts.items(), reverse=True)):
-        topic, image_name = ARCHIVE_CARD_VISUALS[index % len(ARCHIVE_CARD_VISUALS)]
+        asset_rel = ARCHIVE_CARD_ASSETS[index % len(ARCHIVE_CARD_ASSETS)]
+        loading = "eager" if index < 6 else "lazy"
+        media_html = (
+            '<span class="route-card-media">'
+            f'<img src="../{asset_rel}" alt="Archiv {day}" loading="{loading}" decoding="async" width="1200" height="675" />'
+            "</span>"
+        )
         cards.append(
             f'        <a class="route-card archive-route-card" href="./{day}/">'
-            f'{route_media_asset(topic, "../", day, image_name)}'
+            f"{media_html}"
             f"<strong>{day}</strong>"
             f"<span>{count} regionale Meldungen</span>"
             "</a>"

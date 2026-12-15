@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
-from .html import brand_mark, head_meta, page_nav, site_footer
+from .html import CSS_VERSION, brand_mark, head_meta, page_nav, site_footer
 
 
 @dataclass(frozen=True)
@@ -91,12 +91,12 @@ SERVICE_CATEGORIES: tuple[ServiceCategory, ...] = (
 )
 
 SERVICE_BANNERS: dict[str, str] = {
-    "Warnungen & Notfälle": "safety-04.webp",
-    "Behörden & Verwaltung": "politics-04.webp",
-    "Polizei & Sicherheit": "police-03.webp",
-    "Gesundheit & Verbraucher": "safety-03.webp",
-    "Verkehr & Mobilität": "transport-04.webp",
-    "Arbeit, Familie & Integration": "economy-03.webp",
+    "Warnungen & Notfälle": "shared/assets/news/topics/safety-01.webp",
+    "Behörden & Verwaltung": "shared/assets/jobs/jobs-verwaltung.webp",
+    "Polizei & Sicherheit": "shared/assets/news/topics/police-03.webp",
+    "Gesundheit & Verbraucher": "shared/assets/jobs/jobs-gesundheit-soziales.webp",
+    "Verkehr & Mobilität": "shared/assets/news/topics/transport-01.webp",
+    "Arbeit, Familie & Integration": "shared/assets/jobs/jobs-studium-einstieg.webp",
 }
 
 
@@ -152,7 +152,7 @@ def _render_service_page() -> str:
     prefix="../",
     canonical_path="/service/",
 )}
-  <link rel="stylesheet" href="../shared/css/styles.css?v=20261213">
+  <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="service">
   <header class="site-header">
@@ -204,11 +204,11 @@ def _render_link_card(link: ServiceLink) -> str:
 
 
 def _render_category_banner(category: ServiceCategory) -> str:
-    image_name = SERVICE_BANNERS.get(category.title, "politics-01.webp")
+    asset_rel = SERVICE_BANNERS.get(category.title, "shared/assets/news/topics/politics-01.webp")
     return (
         f'      <div class="service-banner">'
-        f'<img src="../shared/assets/news/topics/{escape(image_name, quote=True)}" '
-        f'alt="{escape(category.title)}" loading="lazy" decoding="async" width="1100" height="619">'
+        f'<img src="../{escape(asset_rel, quote=True)}" '
+        f'alt="{escape(category.title)}" loading="eager" decoding="async" width="960" height="540">'
         "</div>"
     )
 

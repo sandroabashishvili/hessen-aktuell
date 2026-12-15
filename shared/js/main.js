@@ -68,12 +68,18 @@ if (siteHeader && siteNav) {
   }, { passive: true });
 }
 
-// Mark the current section consistently across every generated page.
+// Mark the current section (including parent dropdown buttons on subpages) across every page.
 const currentPath = window.location.pathname.replace(/index\.html$/, "");
 siteNav?.querySelectorAll("a").forEach((link) => {
   if (!link.href || link.hash) return;
   const linkPath = new URL(link.href, window.location.href).pathname.replace(/index\.html$/, "");
-  if (linkPath === currentPath) {
+  const isExact = linkPath === currentPath;
+  const isHomeLink = linkPath === "/" || linkPath.endsWith("/hessen-aktuell/");
+  const isTopSection =
+    !isHomeLink &&
+    (link.parentElement === siteNav || link.parentElement?.classList.contains("nav-dropdown")) &&
+    currentPath.startsWith(linkPath);
+  if (isExact || isTopSection) {
     link.setAttribute("aria-current", "page");
   }
 });

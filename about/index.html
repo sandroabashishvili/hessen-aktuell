@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Über das Portal | Hessen Aktuell</title>
-  <meta name="description" content="Über Hessen Aktuell: regionale Nachrichten nach Städten, Themen und Datum.">
+  <title>Über mich &amp; das Projekt | Hessen Aktuell</title>
+  <meta name="description" content="Wer hinter Hessen Aktuell steckt und wie das automatisierte Regional- und Jobportal von Sandro Abashishvili technisch funktioniert.">
   <link rel="canonical" href="https://sandro-abashishvili.de/hessen-aktuell/about/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hessen Aktuell">
-  <meta property="og:title" content="Über das Portal | Hessen Aktuell">
-  <meta property="og:description" content="Über Hessen Aktuell: regionale Nachrichten nach Städten, Themen und Datum.">
+  <meta property="og:title" content="Über mich &amp; das Projekt | Hessen Aktuell">
+  <meta property="og:description" content="Wer hinter Hessen Aktuell steckt und wie das automatisierte Regional- und Jobportal von Sandro Abashishvili technisch funktioniert.">
   <meta property="og:url" content="https://sandro-abashishvili.de/hessen-aktuell/about/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Über das Portal | Hessen Aktuell">
-  <meta name="twitter:description" content="Über Hessen Aktuell: regionale Nachrichten nach Städten, Themen und Datum.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Über mich &amp; das Projekt | Hessen Aktuell">
+  <meta name="twitter:description" content="Wer hinter Hessen Aktuell steckt und wie das automatisierte Regional- und Jobportal von Sandro Abashishvili technisch funktioniert.">
+  <meta property="og:image" content="https://sandro-abashishvili.de/hessen-aktuell/shared/assets/brand/social-card.png">
   <link rel="icon" type="image/svg+xml" href="../shared/assets/brand/favicon.svg">
   <link rel="shortcut icon" type="image/svg+xml" href="../shared/assets/brand/favicon.svg">
   <link rel="stylesheet" href="../shared/css/styles.css?v=20261215">
@@ -23,9 +24,9 @@
     <a class="site-brand-mark" href="../" aria-label="Hessen Aktuell Startseite">
       <img src="../shared/assets/brand/brand-mark.svg" alt="Hessen Aktuell">
     </a>
-    <p class="eyebrow">Hessen Aktuell</p>
-    <h1><a class="hero-link" href="../about/">Über das Portal</a></h1>
-    <p class="lede">Ein regionaler Nachrichtenüberblick für Hessen mit kurzen Zusammenfassungen, Stadtseiten, Themenseiten und Tagesarchiv.</p>
+    <p class="eyebrow">Hessen Aktuell · Entwickler &amp; System</p>
+    <h1><a class="hero-link" href="../about/">Über mich &amp; das Projekt</a></h1>
+    <p class="lede">Kein Medienkonzern und keine Redaktion im Hintergrund — sondern ein eigenständiges Software- und Automatisierungsprojekt aus Kassel.</p>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span>Menü</span>
       <span class="nav-toggle-lines" aria-hidden="true"></span>
@@ -64,49 +65,107 @@
         </div>
       </div>
       <a href="../service/">Nützliche Links</a>
-      <a href="../about/">Über uns</a>
-          <a href="../archive/">Archiv</a>
-</nav>
+      <a href="../about/">Über mich</a>
+      <a href="../archive/">Archiv</a>
+    </nav>
   </header>
+
   <main class="page-shell about-shell">
-    <section class="grid two-up">
-      <article class="panel home-panel">
-        <p class="section-label">Zweck</p>
-        <h2>Regionaler Überblick</h2>
-        <p class="story-summary">Hessen Aktuell bündelt öffentliche Meldungen nach Stadt, Thema und Datum, damit Leser schnell sehen, was in der Region passiert.</p>
-      </article>
-      <article class="panel home-panel">
-        <p class="section-label">Lesen</p>
-        <h2>Kurze Zusammenfassungen</h2>
-        <p class="story-summary">Jede Karte zeigt eine kurze Zusammenfassung und öffnet bei Bedarf die Originalmeldung.</p>
-      </article>
-      <article class="panel home-panel">
-        <p class="section-label">Archiv</p>
-        <h2>Nach Datum lesen</h2>
-        <p class="story-summary">Das Archiv speichert Tagesseiten, damit frühere regionale Meldungen leichter wiederzufinden sind.</p>
-      </article>
-      <article class="panel home-panel">
-        <p class="section-label">Themen</p>
-        <h2>Klare Kategorien</h2>
-        <p class="story-summary">Städte und Themen trennen Politik, Verkehr, Polizei, Wirtschaft, Veranstaltungen und Sicherheit übersichtlich voneinander.</p>
-      </article>
+    <section class="page-hero-banner" aria-label="Über Sandro Abashishvili">
+      <img src="../shared/assets/brand/hessen-hero.webp" alt="Blick über die hessische Landschaft" loading="eager" fetchpriority="high" decoding="async" width="1400" height="788">
+      <div class="page-hero-banner__content">
+        <div>
+          <p class="page-hero-banner__kicker">Sandro Abashishvili · Kassel</p>
+          <h2 class="page-hero-banner__title">Softwareentwicklung, Datenpipelines &amp; Automatisierung</h2>
+          <p class="page-hero-banner__sub">Hessen Aktuell ist mein praktisches Systemprojekt: vollautomatische Erfassung öffentlicher Quellen, lokale KI-Illustrationen und statische Veröffentlichung ohne Paywall.</p>
+        </div>
+        <div class="page-hero-banner__actions">
+          <a class="hero-btn hero-btn--primary" href="https://sandro-abashishvili.de/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <a class="hero-btn" href="https://github.com/sandroabashishvili/hessen-aktuell" target="_blank" rel="noopener noreferrer">GitHub-Code ↗</a>
+        </div>
+      </div>
     </section>
+
+    <section class="about-profile-grid">
+      <article class="panel">
+        <p class="section-label">Über mich</p>
+        <h2>Wer hinter Hessen Aktuell steht</h2>
+        <p class="story-summary">Ich bin <strong>Sandro Abashishvili</strong> und lebe in Kassel. Mein beruflicher Hintergrund verbindet ein Energietechnik-Studium und langjährige praktische Arbeit mit moderner Softwareentwicklung.</p>
+        <p class="story-summary">Ich entwickle Webanwendungen, Datenpipelines, Dashboards und Automatisierungen mit Python, JavaScript, REST-APIs und lokalen KI-Workflows. Hessen Aktuell habe ich gebaut, um regionale Meldungen und öffentliche Stellenangebote in Hessen klar, schnell und werbefrei an einem Ort zusammenzuführen — und gleichzeitig eine reale, täglich laufende Produktionspipeline zu zeigen.</p>
+        <div class="about-tech-pills" aria-label="Eingesetzte Technologien">
+          <span>Python 3</span>
+          <span>RSS &amp; HTML-Adapter</span>
+          <span>Statisches HTML / CSS / JS</span>
+          <span>Lokale KI (Ollama &amp; GPU)</span>
+          <span>GitHub Actions CI</span>
+          <span>GitHub Pages</span>
+        </div>
+      </article>
+
+      <aside class="panel">
+        <p class="section-label">Direktlinks</p>
+        <h2>Profile &amp; Kanäle</h2>
+        <div class="about-links-list">
+          <a href="https://sandro-abashishvili.de/" target="_blank" rel="noopener noreferrer"><span>Persönliches Portfolio</span><span>↗</span></a>
+          <a href="https://github.com/sandroabashishvili/hessen-aktuell" target="_blank" rel="noopener noreferrer"><span>Quellcode auf GitHub</span><span>↗</span></a>
+          <a href="https://www.linkedin.com/in/sandro-abashishvili/" target="_blank" rel="noopener noreferrer"><span>LinkedIn-Profil</span><span>↗</span></a>
+          <a href="https://www.youtube.com/@HessenAktuellDE" target="_blank" rel="noopener noreferrer"><span>YouTube (@HessenAktuellDE)</span><span>↗</span></a>
+          <a href="https://www.instagram.com/hessenaktuellde/" target="_blank" rel="noopener noreferrer"><span>Instagram (@hessenaktuellde)</span><span>↗</span></a>
+        </div>
+      </aside>
+    </section>
+
     <section class="panel">
       <div class="panel-head">
         <div>
-          <p class="section-label">Start</p>
-          <h2>Aktuelles Archiv öffnen</h2>
+          <p class="section-label">Systemarchitektur</p>
+          <h2>Wie Hessen Aktuell automatisch funktioniert</h2>
         </div>
-        <a href="../archive/">Archiv</a>
+        <a href="https://github.com/sandroabashishvili/hessen-aktuell" target="_blank" rel="noopener noreferrer">Architektur auf GitHub ↗</a>
       </div>
-      <p class="story-summary">Nutze das Archiv für Tagesmeldungen oder lies nach Stadt und Thema über die Navigation.</p>
+      <p class="story-summary">Die gesamte Website läuft ohne klassisches Server-Backend. Zweimal täglich (morgens und abends) durchläuft die Python-Pipeline vier automatisierte Stufen:</p>
+      <div class="about-arch-grid">
+        <article class="about-arch-step">
+          <p class="about-arch-step__num">01 · Quellen &amp; Adapter</p>
+          <h3>12 News-Feeds &amp; 7 Job-Portale</h3>
+          <p>Eigene Python-Adapter lesen ausschließlich freigegebene offizielle Quellen (Städte, Landkreise, Polizei-Presseportal, Hessen.de, kommunale Karriereportale) und übernehmen nur Metadaten samt Originallink.</p>
+        </article>
+        <article class="about-arch-step">
+          <p class="about-arch-step__num">02 · Verarbeitung &amp; Daten</p>
+          <h3>Normalisierung, Themen &amp; Aktualität</h3>
+          <p>Meldungen werden bereinigt, dedupliziert, in 6 Themen und 4 Städte einsortiert und nach Datum geordnet. Ein rollierendes 10-Tage-Archiv sowie die Job-Erstentdeckung (<em>Heute neu</em>) werden als kompakte JSON-Dateien verwaltet.</p>
+        </article>
+        <article class="about-arch-step">
+          <p class="about-arch-step__num">03 · Lokale KI &amp; Video-Studio</p>
+          <h3>KI-Symbolbilder &amp; tägliche Shorts</h3>
+          <p>Passende Symbolbilder entstehen lokal ohne Cloud-Abos und sind transparent als <em>KI-Symbolbild</em> markiert. Dieselben Daten speisen täglich das lokale Video-Studio für YouTube Shorts, Facebook und Instagram Reels.</p>
+        </article>
+        <article class="about-arch-step">
+          <p class="about-arch-step__num">04 · Qualität &amp; Veröffentlichung</p>
+          <h3>Diagnostics-Gate, CI &amp; GitHub Pages</h3>
+          <p>Vor jeder Veröffentlichung prüfen Unit-Tests, GitHub Actions CI und das Diagnostics-System automatisch über 2.200 interne Links, 245 SEO-Felder und die Sitemap, bevor die statischen Seiten live gehen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid two-up">
+      <article class="panel home-panel">
+        <p class="section-label">Transparenz</p>
+        <h2>Originalquellen statt Kopien</h2>
+        <p class="story-summary">Hessen Aktuell kopiert keine vollständigen Fremdartikel. Jede Karte zeigt nur einen kurzen Überblick und verweist direkt auf die offizielle Originalmeldung oder Ausschreibung.</p>
+      </article>
+      <article class="panel home-panel">
+        <p class="section-label">Rechtliches &amp; Kontakt</p>
+        <h2>Impressum &amp; Datenschutz</h2>
+        <p class="story-summary">Alle Angaben zum Betreiber, Kontaktmöglichkeiten und Hinweise zum Datenschutz stehen direkt im <a href="../legal/impressum.html">Impressum</a> und in der <a href="../legal/datenschutz.html">Datenschutzerklärung</a>.</p>
+      </article>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="site-footer__inner">
       <p class="site-footer__note">© 2026 Hessen Aktuell</p>
       <div class="site-footer__creator">
-
         <div>
           <a href="https://sandro-abashishvili.de/" target="_blank" rel="noopener noreferrer">Portfolio</a>
           <a href="https://github.com/sandroabashishvili" target="_blank" rel="noopener noreferrer">GitHub</a>

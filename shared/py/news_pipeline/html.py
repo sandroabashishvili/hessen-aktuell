@@ -146,7 +146,7 @@ def page_nav(prefix: str) -> str:
         </div>
       </div>
       <a href="{prefix}service/">Nützliche Links</a>
-      <a href="{prefix}about/">Über uns</a>
+      <a href="{prefix}about/">Über mich</a>
       <a href="{prefix}archive/">Archiv</a>
     </nav>"""
 
