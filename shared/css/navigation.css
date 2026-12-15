@@ -145,8 +145,8 @@
   display: block;
 }
 
-.site-nav-sentinel {
-  height: 1px;
+.site-nav-spacer {
+  height: 0;
   width: 100%;
   pointer-events: none;
 }

@@ -23,27 +23,49 @@ if (siteHeader && navToggle && siteNav) {
   });
 }
 
-// Keep the navigation bar cleanly pinned to the top once scrolled past the header (zero CLS).
-if (siteHeader && siteNav && "IntersectionObserver" in window) {
-  const sentinel = document.createElement("div");
-  sentinel.className = "site-nav-sentinel";
-  sentinel.setAttribute("aria-hidden", "true");
-  siteNav.parentNode?.insertBefore(sentinel, siteNav);
+// Keep the navigation bar cleanly pinned to the top once scrolled past it (separate spacer + hysteresis = zero flicker).
+if (siteHeader && siteNav) {
+  const spacer = document.createElement("div");
+  spacer.className = "site-nav-spacer";
+  spacer.setAttribute("aria-hidden", "true");
+  siteNav.parentNode?.insertBefore(spacer, siteNav);
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      const stuck = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-      if (stuck && window.innerWidth > 720) {
-        sentinel.style.height = `${siteNav.offsetHeight}px`;
-        siteNav.classList.add("site-nav--stuck");
-      } else {
+  let isStuck = false;
+  let stickThreshold = 0;
+
+  const measureThreshold = () => {
+    const anchor = isStuck ? spacer : siteNav;
+    stickThreshold = anchor.getBoundingClientRect().top + window.scrollY;
+  };
+
+  const updateSticky = () => {
+    if (window.innerWidth <= 720) {
+      if (isStuck) {
+        isStuck = false;
         siteNav.classList.remove("site-nav--stuck");
-        sentinel.style.height = "1px";
+        spacer.style.height = "0px";
       }
-    },
-    { threshold: 0 }
-  );
-  observer.observe(sentinel);
+      return;
+    }
+    const y = window.scrollY;
+    if (!isStuck && y > stickThreshold + 6) {
+      spacer.style.height = `${siteNav.offsetHeight + 20}px`;
+      siteNav.classList.add("site-nav--stuck");
+      isStuck = true;
+    } else if (isStuck && y < stickThreshold - 6) {
+      siteNav.classList.remove("site-nav--stuck");
+      spacer.style.height = "0px";
+      isStuck = false;
+    }
+  };
+
+  measureThreshold();
+  updateSticky();
+  window.addEventListener("scroll", updateSticky, { passive: true });
+  window.addEventListener("resize", () => {
+    measureThreshold();
+    updateSticky();
+  }, { passive: true });
 }
 
 // Mark the current section consistently across every generated page.
