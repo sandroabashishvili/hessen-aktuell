@@ -70,7 +70,11 @@ def _check_source(source, day_iso: str) -> SourceFreshnessCheck:
     status = "ok"
     note = "adapter returned parsed items"
     stale_notice = False
-    if age_days is not None and age_days >= 3:
+    if age_days is not None and age_days >= 14:
+        status = "warning"
+        stale_notice = True
+        note = f"STALE FEED: latest parsed item is {age_days} days older than build day {day_iso}"
+    elif age_days is not None and age_days >= 3:
         stale_notice = True
         note = f"latest parsed item is {age_days} days older than build day {day_iso}"
 

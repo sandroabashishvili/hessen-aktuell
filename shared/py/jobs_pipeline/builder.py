@@ -87,16 +87,23 @@ CATEGORY_RULES = (
         "Technik & Betrieb",
         "transport",
         (
+            "abwassermeister",
+            "bademeister",
+            "elektromeister",
+            "gärtnermeister",
             "geräte",
+            "handwerksmeister",
+            "hausmeister",
             "kfz",
             "liegenschaft",
             "messgehilfe",
-            "meister",
             "platzwart",
             "straßenwärter",
             "straßenbetriebsdienst",
             "straßenmeister",
             "techniker",
+            "wassermeister",
+            "werkstatt",
         ),
     ),
     (
@@ -343,12 +350,6 @@ def _render_page(
         </div>
       </div>
     </section>
-    <section class="jobs-overview" aria-labelledby="jobs-heading">
-      <div>
-        <p class="section-label">Aktuelle Stellenangebote</p>
-        <h2 id="jobs-heading">{jobs_count} Stellen aus offiziellen Quellen</h2>
-      </div>
-    </section>
 {city_links}
 
     <section class="jobs-filter-bar" aria-label="Stellenangebote filtern">
@@ -501,14 +502,6 @@ def _render_city_page(
           <a class="hero-btn" href="../">Alle Jobs in Hessen</a>
         </div>
       </div>
-    </section>
-    <section class="jobs-overview" aria-labelledby="jobs-heading">
-      <div>
-        <p class="section-label">Stellenangebote in {escape(city)}</p>
-        <h2 id="jobs-heading">{len(jobs)} aktuelle Stellen</h2>
-        <p>{len(jobs)} passende Angebote</p>
-      </div>
-      <a class="jobs-all-link" href="../">Alle Jobs in Hessen →</a>
     </section>
 {city_links}
 

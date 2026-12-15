@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from shared.py.jobs_pipeline.builder import JOB_IMAGE_POOLS, _render_job_cards
+from shared.py.jobs_pipeline.builder import JOB_IMAGE_POOLS, _classify_job, _render_job_cards
 from shared.py.jobs_pipeline.models import JobItem
 from shared.py.jobs_pipeline.orchestrator import _attach_first_seen_dates
 from shared.py.news_pipeline.adapters import (
@@ -80,6 +80,10 @@ class HessenPipelineTests(unittest.TestCase):
         self.assertNotIn("(ots)", cleaned)
         self.assertNotIn("(pl)", cleaned)
         self.assertIn("Im Verlauf", cleaned)
+        self.assertEqual(
+            _preview_text("(de) Gestern Abend soll ein Zeuge den Notruf gewählt haben."),
+            "Gestern Abend soll ein Zeuge den Notruf gewählt haben.",
+        )
 
         self.assertEqual(
             _public_title("POL-F: 261214 - 1541 Frankfurt-Innenstadt: Festnahme"),
@@ -198,6 +202,25 @@ class HessenPipelineTests(unittest.TestCase):
         html = _render_job_cards(sample_jobs, prefix="../")
         self.assertIn("jobs-it-digital.webp", html)
         self.assertIn("jobs-it-digital-02.webp", html)
+
+    def test_oberbuergermeister_not_misclassified_as_technik(self) -> None:
+        job = JobItem(
+            item_id="ob-1",
+            title="Sachbearbeiter/in (w/m/d) Vorzimmer im Büro des Oberbürgermeisters beim Dezernat I",
+            employer="Wissenschaftsstadt Darmstadt",
+            location="Darmstadt",
+            employment_type="Vollzeit",
+            contract_type="Unbefristet",
+            pay_grade="TVöD",
+            department="Dezernat I",
+            deadline="15.12.2026",
+            reference="1",
+            source_name="Stadt Darmstadt",
+            source_url="https://example.org/ob",
+            source_id="darmstadt",
+        )
+        category, _ = _classify_job(job)
+        self.assertEqual(category, "Verwaltung & Organisation")
 
 
 if __name__ == "__main__":

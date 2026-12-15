@@ -650,6 +650,7 @@ def _preview_text(value: str, max_chars: int = 320) -> str:
     cleaned = value.strip()
     if not cleaned:
         return ""
+    cleaned = re.sub(r"^\([a-z]{2,4}\)\s+", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s/]{1,35}\s*\(ots\)\s*[-–—:]\s*", "", cleaned)
     cleaned = re.sub(r"^\d+\.\s+", "", cleaned)
     cleaned = re.sub(r"\(([a-z]{1,4})\)([A-ZÄÖÜ])", r" \2", cleaned)

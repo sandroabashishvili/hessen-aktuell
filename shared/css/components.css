@@ -14,7 +14,9 @@
 .page-shell > .panel + .grid,
 .page-shell > .page-hero-banner + .panel,
 .page-shell > .page-hero-banner + .home-layout,
-.page-shell > .page-hero-banner + .jobs-overview {
+.page-shell > .page-hero-banner + .jobs-overview,
+.page-shell > .page-hero-banner + .jobs-city-links,
+.page-shell > .page-hero-banner + .jobs-filter-bar {
   margin-top: var(--section-gap);
 }
 
@@ -244,27 +246,36 @@
 
 /* Compact Topic Pill Chips */
 .topic-chip-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
 .topic-chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 13px;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 11px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--panel-subtle);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
 }
 
+.topic-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .topic-chip strong {
+  flex-shrink: 0;
   padding: 1px 7px;
   border-radius: 999px;
   background: var(--accent-soft);
@@ -410,11 +421,12 @@
 
 .jobs-filter-bar {
   display: grid;
-  grid-template-columns: minmax(240px, 1.6fr) minmax(160px, 0.8fr) minmax(190px, 1fr) auto;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1fr) auto;
   gap: 12px;
   align-items: end;
   padding: 18px 0;
   border-bottom: 1px solid var(--line);
+  max-width: 100%;
 }
 
 .jobs-filter-bar label {
@@ -448,6 +460,9 @@
 .jobs-filter-bar input,
 .jobs-filter-bar select {
   padding: 9px 12px;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .jobs-filter-bar input:focus,

@@ -17,7 +17,7 @@ TOPIC_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "topics"
 ITEM_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "items"
 CITY_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "cities"
 DEFAULT_SOCIAL_IMAGE = "/shared/assets/brand/social-card.png"
-CSS_VERSION = "20261215b"
+CSS_VERSION = "20261215c"
 
 
 def ai_item_image_filename(source_url: str, item_id: str = "", title: str = "") -> str:
@@ -410,6 +410,7 @@ def _public_summary(item: NewsItem) -> str:
             "Die Karte verweist auf die vollständige Originalmeldung mit weiteren Details."
         )
     summary = item.summary.strip()
+    summary = re.sub(r"^\([a-z]{2,4}\)\s+", "", summary, flags=re.IGNORECASE)
     summary = re.sub(r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s/]{1,35}\s*\(ots\)\s*[-–—:]\s*", "", summary)
     summary = re.sub(r"^\d+\.\s+", "", summary)
     summary = re.sub(r"\(([a-z]{1,4})\)([A-ZÄÖÜ])", r" \2", summary)

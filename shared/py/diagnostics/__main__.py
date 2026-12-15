@@ -7,6 +7,7 @@ from .content_balance import run_content_balance_diagnostics
 from .internal_links import run_internal_link_diagnostics
 from .jobs import run_jobs_diagnostics
 from .seo import run_seo_diagnostics
+from .site_quality import run_site_quality_diagnostics
 from .sitemap import run_sitemap_diagnostics
 from .source_freshness import run_source_freshness_diagnostics
 from .source_links import run_source_link_diagnostics
@@ -77,6 +78,14 @@ def _print_human_summary(
         f"{result['seo']['ok']} ok, "
         f"{result['seo']['missing']} missing"
     )
+    print(
+        "Site quality: "
+        f"{result['site_quality']['pages_checked']} pages, "
+        f"{result['site_quality']['issues_count']} issues, "
+        f"data {result['site_quality']['data_dir_mb']} MB"
+    )
+    for issue in result["site_quality"].get("issues", [])[:8]:
+        print(f"- Quality issue [{issue['check']}] {issue['path']}: {issue['detail']}")
     print(f"Overall: {result['status']}")
     print()
 
@@ -100,6 +109,7 @@ def main() -> None:
     jobs = run_jobs_diagnostics()
     sitemap = run_sitemap_diagnostics()
     seo = run_seo_diagnostics()
+    site_quality = run_site_quality_diagnostics()
     effective_broken_source_links = _effective_broken_source_links(source_links, source_freshness)
     result = {
         "source_links": {
@@ -157,15 +167,24 @@ def main() -> None:
             "missing": seo["missing"],
             "report_path": seo["report_path"],
         },
+        "site_quality": {
+            "pages_checked": site_quality["pages_checked"],
+            "css_version": site_quality["css_version"],
+            "data_dir_mb": site_quality["data_dir_mb"],
+            "issues_count": site_quality["issues_count"],
+            "issues": site_quality["issues"],
+            "status": site_quality["status"],
+            "report_path": site_quality["report_path"],
+        },
         "status": (
             "ok"
             if source_freshness["warnings"] == 0
-
             and internal_links["broken"] == 0
             and content_balance["status"] == "ok"
             and jobs["status"] == "ok"
             and sitemap["missing"] == 0
             and seo["missing"] == 0
+            and site_quality["issues_count"] == 0
             else "attention_required"
         ),
     }

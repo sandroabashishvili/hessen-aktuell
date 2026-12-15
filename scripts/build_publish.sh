@@ -13,6 +13,9 @@ if [[ "${SKIP_DIAGNOSTICS:-0}" == "1" ]]; then
   echo "Diagnostics skipped."
 else
   python3 -m shared.py.diagnostics
+  if [[ "${SKIP_LAYOUT_AUDIT:-0}" != "1" ]] && command -v node >/dev/null 2>&1 && [[ -f "$PROJECT_ROOT/scripts/layout_audit.mjs" ]] && [[ -d "/home/sandro/workspace_tools/code_quality/node_modules/playwright" ]]; then
+    node "$PROJECT_ROOT/scripts/layout_audit.mjs"
+  fi
 fi
 
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then

@@ -1,9 +1,9 @@
-@import "./tokens.css";
-@import "./layout.css";
-@import "./navigation.css";
-@import "./components.css";
-@import "./consent.css";
-@import "./responsive.css";
+@import "./tokens.css?v=20261215c";
+@import "./layout.css?v=20261215c";
+@import "./navigation.css?v=20261215c";
+@import "./components.css?v=20261215c";
+@import "./consent.css?v=20261215c";
+@import "./responsive.css?v=20261215c";
 
 /* Native Dark Mode */
 @media (prefers-color-scheme: dark) {

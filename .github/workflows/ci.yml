@@ -19,20 +19,24 @@ jobs:
         run: python -m compileall -q shared/py
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -v
-      - name: Verify internal links, SEO metadata, and sitemap
+      - name: Verify internal links, SEO metadata, sitemap, and site quality
         run: |
           python - <<'PY'
           from shared.py.diagnostics.internal_links import run_internal_link_diagnostics
           from shared.py.diagnostics.seo import run_seo_diagnostics
+          from shared.py.diagnostics.site_quality import run_site_quality_diagnostics
           from shared.py.diagnostics.sitemap import run_sitemap_diagnostics
 
           il = run_internal_link_diagnostics()
           seo = run_seo_diagnostics()
           sm = run_sitemap_diagnostics()
+          sq = run_site_quality_diagnostics()
           print(f"Internal links: {il['ok']} ok, {il['broken']} broken")
           print(f"SEO metadata:   {seo['ok']} ok, {seo['missing']} missing")
           print(f"Sitemap:        {sm['sitemap_url_count']} URLs, {sm['missing']} missing, robots={sm['robots_exists']}")
+          print(f"Site quality:   {sq['pages_checked']} pages, {sq['issues_count']} issues, data={sq['data_dir_mb']} MB")
           assert il["broken"] == 0, f"Broken internal links: {il['broken']}"
           assert seo["missing"] == 0, f"Missing SEO meta: {seo['missing']}"
           assert sm["missing"] == 0 and sm["robots_exists"], "Sitemap or robots.txt check failed"
+          assert sq["issues_count"] == 0, f"Site quality issues: {sq['issues'][:5]}"
           PY
