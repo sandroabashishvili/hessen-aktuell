@@ -222,6 +222,20 @@ class HessenPipelineTests(unittest.TestCase):
         category, _ = _classify_job(job)
         self.assertEqual(category, "Verwaltung & Organisation")
 
+    def test_evergreen_sitemap_excludes_rolling_daily_archives(self) -> None:
+        from shared.py.news_pipeline.sitemap_builder import _public_html_pages
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.html").write_text("<html></html>", encoding="utf-8")
+            (root / "archive").mkdir()
+            (root / "archive" / "index.html").write_text("<html></html>", encoding="utf-8")
+            (root / "archive" / "2026-12-15").mkdir()
+            (root / "archive" / "2026-12-15" / "index.html").write_text("<html></html>", encoding="utf-8")
+            rels = {p.relative_to(root).as_posix() for p in _public_html_pages(root)}
+            self.assertIn("index.html", rels)
+            self.assertIn("archive/index.html", rels)
+            self.assertNotIn("archive/2026-12-15/index.html", rels)
+
 
 if __name__ == "__main__":
     unittest.main()

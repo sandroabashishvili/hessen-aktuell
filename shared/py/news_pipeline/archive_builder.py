@@ -59,6 +59,7 @@ def _render_day(day_iso: str, items: list[NewsItem]) -> str:
     prefix="../../",
     canonical_path=f"/archive/{day_iso}/",
 )}
+  <meta name="robots" content="noindex, follow">
   <link rel="stylesheet" href="../../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="archive-day">

@@ -295,8 +295,9 @@ def _render_page(
     jobs: list[JobItem],
 ) -> str:
     description = (
-        "Aktuelle Stellenangebote aus offiziellen hessischen Quellen – "
-        "durchsuchbar nach Ort und beruflichem Bereich."
+        "Aktuelle Stellenangebote im öffentlichen Dienst in Hessen "
+        "(Kassel, Frankfurt, Wiesbaden, Darmstadt, Offenbach, Gießen): "
+        "Verwaltung, IT, Gesundheit, Bau, Kultur und Studium mit direktem Bewerbungslink."
     )
     city_options = "\n".join(
         f'          <option value="{escape(_filter_value(city), quote=True)}">{escape(_display_city_filter(city))}</option>'
@@ -317,7 +318,7 @@ def _render_page(
     )
     city_links = _city_links(featured_cities, prefix="./")
     structured_data = _jobs_structured_data(
-        title="Jobs in Hessen | Hessen Aktuell",
+        title="Jobs im öffentlichen Dienst Hessen – Stellenangebote | Hessen Aktuell",
         description=description,
         canonical_path="/jobs/",
         jobs=jobs,
@@ -327,7 +328,7 @@ def _render_page(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-{head_meta(title="Jobs in Hessen | Hessen Aktuell", description=description, prefix="../", canonical_path="/jobs/")}
+{head_meta(title="Jobs im öffentlichen Dienst Hessen – Stellenangebote | Hessen Aktuell", description=description, prefix="../", canonical_path="/jobs/")}
 {structured_data}
   <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
@@ -455,10 +456,10 @@ def _render_city_page(
     featured_cities: list[tuple[str, str, int]],
     categories: list[str],
 ) -> str:
-    title = f"Jobs in {city} | Hessen Aktuell"
+    title = f"Jobs in {city} – Öffentlicher Dienst & Stellenangebote | Hessen Aktuell"
     description = (
-        f"Aktuelle Stellenangebote in {city} aus offiziellen Arbeitgeberportalen "
-        "mit direktem Link zur Originalausschreibung."
+        f"Aktuelle Stellenangebote im öffentlichen Dienst in {city} aus offiziellen "
+        "Arbeitgeberportalen: Verwaltung, IT, Gesundheit, Bau und Kultur mit direktem Bewerbungslink."
     )
     city_links = _city_links(featured_cities, prefix="../", current_slug=slug)
     empty_message = (

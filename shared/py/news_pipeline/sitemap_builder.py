@@ -3,9 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
+import re
 
 
 DEFAULT_BASE_URL = "https://example.com"
+_ARCHIVE_DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 @dataclass(frozen=True)
@@ -32,8 +34,11 @@ def _public_html_pages(project_root: Path) -> list[Path]:
     for path in project_root.rglob("*.html"):
         if path.name == "404.html" or path.name.startswith("google"):
             continue
-        relative_parts = set(path.relative_to(project_root).parts)
-        if relative_parts.intersection(ignored_parts):
+        rel_parts = path.relative_to(project_root).parts
+        if set(rel_parts).intersection(ignored_parts):
+            continue
+        # Exclude rolling 10-day /archive/YYYY-MM-DD/ pages from sitemap so deleted days never cause Search Console 404s.
+        if len(rel_parts) >= 3 and rel_parts[0] == "archive" and _ARCHIVE_DAY_RE.match(rel_parts[1]):
             continue
         pages.append(path)
     return pages
