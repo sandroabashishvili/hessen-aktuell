@@ -44,7 +44,7 @@ a {
 
 .page-shell {
   flex: 1;
-  padding: 12px 0 72px;
+  padding: 12px 0 36px;
 }
 
 .page-shell > * {
@@ -161,7 +161,13 @@ h2 {
 }
 
 .about-shell {
-  display: block;
+  display: grid;
+  gap: var(--section-gap);
+  align-content: start;
+}
+
+.about-shell > * {
+  margin-top: 0;
 }
 
 .sidebar-stack {

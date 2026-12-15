@@ -1152,14 +1152,22 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
   gap: var(--grid-gap);
-  align-items: start;
+  align-items: stretch;
+}
+
+.about-profile-grid > .panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
 }
 
 .about-tech-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .about-tech-pills span {
