@@ -22,6 +22,8 @@ TOPIC_COVERS: dict[str, str] = {
     "Transport": "transport-01.webp",
     "Police": "police-03.webp",
     "Economy": "economy-01.webp",
+    "Health": "health-01.webp",
+    "Environment": "environment-01.webp",
     "Events": "events-01.webp",
     "Safety": "safety-01.webp",
 }
@@ -31,9 +33,11 @@ TOPIC_DESCRIPTIONS: dict[str, str] = {
     "Politics": "Entscheidungen, Verwaltung, kommunale Themen und öffentliche Debatten in Hessen.",
     "Transport": "Straßen, Bahn, ÖPNV, Baustellen, Verkehr und Mobilität.",
     "Police": "Polizei- und Sicherheitsmeldungen aus hessischen Städten und Regionen.",
-    "Economy": "Wirtschaft, Infrastruktur, Energie und regionale Entwicklung.",
+    "Economy": "Wirtschaft, Infrastruktur, Innovation und regionale Entwicklung.",
+    "Health": "Kliniken, Pflege, medizinische Versorgung, Familienhilfe und Soziales.",
+    "Environment": "Energiewende, Wärme, Klima, Natur- und Tierschutz in Hessen.",
     "Events": "Kultur, Veranstaltungen, Stadtprogramme und öffentliche Termine.",
-    "Safety": "Wetter, Gesundheit, Umwelt, Vorsorge und Sicherheit im Alltag.",
+    "Safety": "Warnungen, Verbraucherschutz, Vorsorge und Sicherheit im Alltag.",
 }
 
 
@@ -84,7 +88,7 @@ def _render_topic(topic: str, day_iso: str, items: list[NewsItem]) -> str:
     prefix="../../",
     canonical_path=f"/topics/{_slug(topic)}/",
 )}
-  <link rel="stylesheet" href="../../shared/css/styles.css?v=20261213">
+  <link rel="stylesheet" href="../../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="topic-{escape(_slug(topic))}">
   <header class="site-header">
@@ -129,7 +133,7 @@ def _render_feed_section(topic: str, feed_cards: str) -> str:
 
 def _render_index(topics: list[str], items: list[NewsItem]) -> str:
     cards = "\n".join(_topic_route(topic, _count_items(topic, items)) for topic in topics)
-    description = "Themenübersicht für Hessen Aktuell mit Politik, Verkehr, Polizei, Wirtschaft, Veranstaltungen und Sicherheit."
+    description = "Themenübersicht für Hessen Aktuell mit Politik, Verkehr, Polizei, Wirtschaft, Gesundheit & Soziales, Energie & Umwelt, Veranstaltungen und Sicherheit."
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -141,14 +145,14 @@ def _render_index(topics: list[str], items: list[NewsItem]) -> str:
     prefix="../",
     canonical_path="/topics/",
 )}
-  <link rel="stylesheet" href="../shared/css/styles.css?v=20261213">
+  <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="topics-index">
   <header class="site-header">
 {brand_mark('../')}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../topics/">Themenmeldungen</a></h1>
-    <p class="lede">Regionale Meldungen nach Thema lesen, von Politik und Verkehr bis Polizei, Wirtschaft, Veranstaltungen und Sicherheit.</p>
+    <p class="lede">Regionale Meldungen nach Thema lesen — von Politik, Verkehr und Polizei bis Wirtschaft, Gesundheit &amp; Soziales, Energie &amp; Umwelt, Veranstaltungen und Sicherheit.</p>
 {page_nav('../')}
   </header>
   <main class="page-shell">
@@ -199,9 +203,18 @@ def _empty_state(topic: str) -> str:
 
 
 def _known_topics(items: list[NewsItem]) -> list[str]:
-    preferred = ["Politics", "Transport", "Police", "Economy", "Events", "Safety"]
+    preferred = [
+        "Politics",
+        "Transport",
+        "Police",
+        "Economy",
+        "Health",
+        "Environment",
+        "Events",
+        "Safety",
+    ]
     existing = {item.topic for item in items if item.topic}
-    ordered = [topic for topic in preferred if topic in existing]
+    ordered = list(preferred)
     ordered.extend(sorted(existing.difference(ordered)))
     return ordered
 

@@ -483,8 +483,69 @@ def _build_item(
 
 
 _TRANSPORT_RE = re.compile(
-    r"\b(?:baustelle\w*|verkehr\w*|straße\w*|strasse\w*|mobilität|bus\w*|bahn|s-bahn|u-bahn|straßenbahn\w*|öpnv|fahrplan\w*|fernwärme|t-wagen|fluglärm\w*)\b",
+    r"\b(?:baustelle\w*|verkehr\w*|straße\w*|strasse\w*|mobilität|bus\w*|bahn|s-bahn|u-bahn|straßenbahn\w*|öpnv|fahrplan\w*|t-wagen|radschutz\w*|radweg\w*)\b",
     re.IGNORECASE,
+)
+
+_HEALTH_TOKENS = (
+    "klinik",
+    "krankenhaus",
+    "op-tisch",
+    "pflege",
+    "gesundheit",
+    "gesund",
+    "impf",
+    "notarzt",
+    "telenotarzt",
+    "einschulungsuntersuchung",
+    "frühe hilfen",
+    "sozial",
+    "arzt",
+    "medizin",
+    "hospiz",
+    "senioren",
+    "jugendhilfe",
+)
+
+_ENVIRONMENT_TOKENS = (
+    "energiewende",
+    "wärmeversorgung",
+    "fernwärme",
+    "fernwaerme",
+    "erdgas",
+    "strompreis",
+    "heizt",
+    "klima",
+    "naturschutz",
+    "umwelt",
+    "veterinär",
+    "tierschutz",
+    "tiere sind kein",
+    "fluglärm",
+    "energie",
+    "strom",
+    "wärme",
+    "waerme",
+    "emobilität",
+    "solar",
+    "windkraft",
+    "photovoltaik",
+)
+
+_SAFETY_TOKENS = (
+    "vorsicht",
+    "unseriös",
+    "smart-meter",
+    "warnung",
+    "unwetter",
+    "sicherheit",
+    "brandschutz",
+    "katastrophenschutz",
+    "hochwasser",
+    "hitze",
+    "notfall",
+    "zivilschutz",
+    "sauberkeit",
 )
 
 
@@ -492,12 +553,18 @@ def _map_kassel_category(category: str, title: str, fallback_topic: str) -> str:
     normalized = f"{category} {title}".lower()
     if any(token in normalized for token in ("polizei", "feuerwehr", "einsatz", "einbrech", "diebstahl")):
         return "Police"
+    if any(token in normalized for token in _HEALTH_TOKENS):
+        return "Health"
     if any(token in normalized for token in ("verwaltung", "rathaus", "erreichbar", "öffnungszeiten", "stavo", "ortsbeirat", "beirat", "stadtpolitik", "gremien")):
         return "Politics"
     if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "konzert", "ausstellung", "museum", "festival", "theater", "freizeit", "veranstaltung", "kultur")):
         return "Events"
     if any(token in normalized for token in ("wirtschaft", "unternehmen", "rechenzentrum", "investition", "arbeitsplätze", "e-auto")):
         return "Economy"
+    if any(token in normalized for token in _ENVIRONMENT_TOKENS):
+        return "Environment"
+    if any(token in normalized for token in _SAFETY_TOKENS):
+        return "Safety"
     if _TRANSPORT_RE.search(normalized):
         return "Transport"
     if any(token in normalized for token in ("ferien", "programm")):
@@ -509,16 +576,20 @@ def _map_landkreis_topic(title: str, fallback_topic: str) -> str:
     normalized = title.lower()
     if any(token in normalized for token in ("polizei", "einbrech", "diebstahl", "feuerwehr")):
         return "Police"
+    if any(token in normalized for token in _HEALTH_TOKENS):
+        return "Health"
     if any(token in normalized for token in ("kreistag", "landrat", "verwaltung", "erreichbar", "öffnungszeiten", "arbeitsbedingungen")):
         return "Politics"
     if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "konzert", "ausstellung", "museum", "veranstaltung", "programm", "kultur", "ferien")):
         return "Events"
     if any(token in normalized for token in ("wirtschaft", "investition", "unternehmen", "rechenzentrum", "arbeitsplätze")):
         return "Economy"
+    if any(token in normalized for token in _ENVIRONMENT_TOKENS):
+        return "Environment"
+    if any(token in normalized for token in _SAFETY_TOKENS):
+        return "Safety"
     if _TRANSPORT_RE.search(normalized):
         return "Transport"
-    if any(token in normalized for token in ("hitze", "gesundheit", "klima", "naturschutz", "umwelt", "tiere", "veterinär")):
-        return "Safety"
     return fallback_topic
 
 
@@ -541,16 +612,20 @@ def _map_general_topic(text: str, fallback_topic: str) -> str:
         )
     ):
         return "Police"
+    if any(token in normalized for token in _HEALTH_TOKENS):
+        return "Health"
     if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "freizeitkarte", "konzert", "ausstellung", "museum", "theater", "veranstaltung", "kultur", "vortrag")):
         return "Events"
+    if any(token in normalized for token in _SAFETY_TOKENS):
+        return "Safety"
+    if any(token in normalized for token in _ENVIRONMENT_TOKENS):
+        return "Environment"
     if any(token in normalized for token in ("verwaltung", "erreichbar", "öffnungszeiten", "wahl", "stadtverordnet", "kommunal", "haushalt", "finanz")):
         return "Politics"
     if any(token in normalized for token in ("wirtschaft", "rechenzentrum", "wettbewerbsfähigkeit", "arbeitsplätze", "e-auto-förderung", "investition", "unternehmen")):
         return "Economy"
     if _TRANSPORT_RE.search(normalized):
         return "Transport"
-    if any(token in normalized for token in ("klima", "gesund", "wasser", "hitze", "sicherheit", "notarzt", "telenotarzt")):
-        return "Safety"
     if any(token in normalized for token in ("kita", "ferien")):
         return "Events"
     return fallback_topic
@@ -558,12 +633,14 @@ def _map_general_topic(text: str, fallback_topic: str) -> str:
 
 def _map_mainova_topic(text: str, fallback_topic: str) -> str:
     normalized = text.lower()
-    if any(token in normalized for token in ("baustelle", "leitung", "fernwärme", "fernwaerme", "straße", "strasse", "netze")):
+    if any(token in normalized for token in _SAFETY_TOKENS):
+        return "Safety"
+    if any(token in normalized for token in _ENVIRONMENT_TOKENS):
+        return "Environment"
+    if any(token in normalized for token in ("baustelle", "leitung", "straße", "strasse", "netze")):
         return "Transport"
     if any(token in normalized for token in ("mainova", "aufsichtsrat", "vorstand", "unternehmen", "geschäft", "geschaeft")):
         return "Economy"
-    if any(token in normalized for token in ("klima", "strom", "energie", "wärme", "waerme", "laden", "emobilität", "elektro")):
-        return "Safety"
     if any(token in normalized for token in ("aktion", "verein", "engagement", "sport")):
         return "Events"
     return fallback_topic

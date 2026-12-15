@@ -22,6 +22,7 @@ from shared.py.news_pipeline.html import (
 )
 from shared.py.news_pipeline.models import NewsItem
 from shared.py.news_pipeline.orchestrator import _prune_diagnostics_and_logs
+from shared.py.news_pipeline.topic_builder import TOPIC_COVERS
 
 
 class HessenPipelineTests(unittest.TestCase):
@@ -40,7 +41,23 @@ class HessenPipelineTests(unittest.TestCase):
         )
         self.assertEqual(
             _map_landkreis_topic("Landkreis-Veterinäramt: Tiere sind kein Weihnachtsgeschenk", "Politics"),
+            "Environment",
+        )
+        self.assertEqual(
+            _map_landkreis_topic("Kreisklinik Hofgeismar: Fünf neue OP-Tische angeschafft", "Politics"),
+            "Health",
+        )
+        self.assertEqual(
+            _map_general_topic("Magistrat beschließt Darmstadts Beteiligung am hessischen Telenotarztsystem", "Politics"),
+            "Health",
+        )
+        self.assertEqual(
+            _map_general_topic("Vorsicht vor unseriösen Smart-Meter-Angeboten", "Economy"),
             "Safety",
+        )
+        self.assertEqual(
+            _map_general_topic("Der Lerchesberg wird Frankfurts erstes Energiewendeviertel", "Transport"),
+            "Environment",
         )
         self.assertEqual(
             _map_general_topic("Europas digitales Herz: Zukunftsagenda Rechenzentren stärkt Wettbewerbsfähigkeit", "Politics"),
@@ -50,6 +67,12 @@ class HessenPipelineTests(unittest.TestCase):
             _map_general_topic("U5 verkürzt: Neuer Fahrplan für die Straßenbahn ab Sonntag", "Politics"),
             "Transport",
         )
+
+    def test_all_eight_topic_covers_exist(self) -> None:
+        topics_dir = Path(__file__).resolve().parents[1] / "shared" / "assets" / "news" / "topics"
+        self.assertEqual(len(TOPIC_COVERS), 8)
+        for topic, filename in TOPIC_COVERS.items():
+            self.assertTrue((topics_dir / filename).is_file(), f"Missing cover for {topic}: {filename}")
 
     def test_wire_prefix_and_title_sanitization(self) -> None:
         raw = "Wiesbaden (ots) - 1. Einbrecher zugange, Wiesbaden (pl)Im Verlauf des Abends..."

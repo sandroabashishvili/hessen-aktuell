@@ -82,7 +82,7 @@ def _render_home(day_iso: str, all_items: list[NewsItem], items: list[NewsItem])
     city_cards = _city_photo_cards(grouped_counts(all_items, "city"))
     topic_chips = _topic_chips(
         grouped_counts(all_items, "topic"),
-        ("Politics", "Transport", "Police", "Economy", "Events", "Safety"),
+        ("Politics", "Transport", "Police", "Economy", "Health", "Environment", "Events", "Safety"),
     )
     service_cards = _home_service_cards()
     total_count = len(all_items)

@@ -130,6 +130,8 @@ def page_nav(prefix: str) -> str:
           <a href="{prefix}topics/transport/">Verkehr</a>
           <a href="{prefix}topics/police/">Polizei</a>
           <a href="{prefix}topics/economy/">Wirtschaft</a>
+          <a href="{prefix}topics/health/">Gesundheit &amp; Soziales</a>
+          <a href="{prefix}topics/environment/">Energie &amp; Umwelt</a>
           <a href="{prefix}topics/events/">Veranstaltungen</a>
           <a href="{prefix}topics/safety/">Sicherheit</a>
         </div>
@@ -283,6 +285,8 @@ def display_topic(topic: str) -> str:
         "transport": "Verkehr",
         "police": "Polizei",
         "economy": "Wirtschaft",
+        "health": "Gesundheit & Soziales",
+        "environment": "Energie & Umwelt",
         "events": "Veranstaltungen",
         "safety": "Sicherheit",
     }.get(topic.strip().lower(), topic)
@@ -342,7 +346,7 @@ def _story_media(
 
 def _topic_class(topic: str) -> str:
     normalized = topic.strip().lower()
-    if normalized in {"police", "transport", "events", "economy", "politics", "safety"}:
+    if normalized in {"police", "transport", "events", "economy", "politics", "safety", "health", "environment"}:
         return f"story-media-{normalized}"
     return "story-media-general"
 
