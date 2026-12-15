@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - name: Compile Python pipeline modules
         run: python -m compileall -q shared/py
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -v
       - name: Verify internal links, SEO metadata, and sitemap
         run: |
           python - <<'PY'

@@ -477,15 +477,25 @@ def _build_item(
     )
 
 
+_TRANSPORT_RE = re.compile(
+    r"\b(?:baustelle\w*|verkehr\w*|straße\w*|strasse\w*|mobilität|bus\w*|bahn|s-bahn|u-bahn|straßenbahn\w*|öpnv|fahrplan\w*|fernwärme|t-wagen|fluglärm\w*)\b",
+    re.IGNORECASE,
+)
+
+
 def _map_kassel_category(category: str, title: str, fallback_topic: str) -> str:
     normalized = f"{category} {title}".lower()
     if any(token in normalized for token in ("polizei", "feuerwehr", "einsatz", "einbrech", "diebstahl")):
         return "Police"
     if any(token in normalized for token in ("verwaltung", "rathaus", "erreichbar", "öffnungszeiten", "stavo", "ortsbeirat", "beirat", "stadtpolitik", "gremien")):
         return "Politics"
-    if any(token in normalized for token in ("baustelle", "verkehr", "straße", "strasse", "mobilität")):
+    if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "konzert", "ausstellung", "museum", "festival", "theater", "freizeit", "veranstaltung", "kultur")):
+        return "Events"
+    if any(token in normalized for token in ("wirtschaft", "unternehmen", "rechenzentrum", "investition", "arbeitsplätze", "e-auto")):
+        return "Economy"
+    if _TRANSPORT_RE.search(normalized):
         return "Transport"
-    if any(token in normalized for token in ("veranstaltung", "ferien", "programm", "kultur")):
+    if any(token in normalized for token in ("ferien", "programm")):
         return "Events"
     return fallback_topic
 
@@ -494,13 +504,15 @@ def _map_landkreis_topic(title: str, fallback_topic: str) -> str:
     normalized = title.lower()
     if any(token in normalized for token in ("polizei", "einbrech", "diebstahl", "feuerwehr")):
         return "Police"
-    if any(token in normalized for token in ("investition", "kreistag", "landrat", "verwaltung", "erreichbar", "öffnungszeiten", "arbeitsbedingungen")):
+    if any(token in normalized for token in ("kreistag", "landrat", "verwaltung", "erreichbar", "öffnungszeiten", "arbeitsbedingungen")):
         return "Politics"
-    if any(token in normalized for token in ("verkehr", "straße", "strasse", "mobilität", "bus", "bahn")):
-        return "Transport"
-    if any(token in normalized for token in ("ferien", "konzert", "veranstaltung", "programm", "kultur")):
+    if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "konzert", "ausstellung", "museum", "veranstaltung", "programm", "kultur", "ferien")):
         return "Events"
-    if any(token in normalized for token in ("hitze", "gesundheit", "klima", "naturschutz", "umwelt")):
+    if any(token in normalized for token in ("wirtschaft", "investition", "unternehmen", "rechenzentrum", "arbeitsplätze")):
+        return "Economy"
+    if _TRANSPORT_RE.search(normalized):
+        return "Transport"
+    if any(token in normalized for token in ("hitze", "gesundheit", "klima", "naturschutz", "umwelt", "tiere", "veterinär")):
         return "Safety"
     return fallback_topic
 
@@ -524,13 +536,17 @@ def _map_general_topic(text: str, fallback_topic: str) -> str:
         )
     ):
         return "Police"
+    if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "freizeitkarte", "konzert", "ausstellung", "museum", "theater", "veranstaltung", "kultur", "vortrag")):
+        return "Events"
     if any(token in normalized for token in ("verwaltung", "erreichbar", "öffnungszeiten", "wahl", "stadtverordnet", "kommunal", "haushalt", "finanz")):
         return "Politics"
-    if any(token in normalized for token in ("straße", "strasse", "verkehr", "bus", "bahn", "mobilität", "fernwärme")):
+    if any(token in normalized for token in ("wirtschaft", "rechenzentrum", "wettbewerbsfähigkeit", "arbeitsplätze", "e-auto-förderung", "investition", "unternehmen")):
+        return "Economy"
+    if _TRANSPORT_RE.search(normalized):
         return "Transport"
-    if any(token in normalized for token in ("klima", "gesund", "wasser", "hitze", "sicherheit")):
+    if any(token in normalized for token in ("klima", "gesund", "wasser", "hitze", "sicherheit", "notarzt", "telenotarzt")):
         return "Safety"
-    if any(token in normalized for token in ("kita", "ferien", "vortrag", "veranstaltung", "kultur")):
+    if any(token in normalized for token in ("kita", "ferien")):
         return "Events"
     return fallback_topic
 

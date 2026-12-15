@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-15 08:33:53 UTC",
-  "generated_at_local": "2026-12-15 09:33:52 Europe/Berlin",
+  "generated_at_utc": "2026-12-15 11:36:55 UTC",
+  "generated_at_local": "2026-12-15 12:36:53 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 145,
+  "count": 146,
   "source_counts": {
     "stadt-kassel-jobs": 9,
     "hessen-mobil-jobs": 1,
     "stadt-frankfurt-jobs": 72,
     "stadt-wiesbaden-jobs": 19,
-    "stadt-darmstadt-jobs": 29,
+    "stadt-darmstadt-jobs": 30,
     "stadt-offenbach-jobs": 13,
     "stadt-giessen-jobs": 2
   },
@@ -26,7 +26,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-Vorzimmer-im-Buero-des-Oberbuergermei-de-j3131.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-ce9069b13e5c5a",
@@ -41,7 +42,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Leitstelle-aelterwerden-wmd-de-j11565.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-5349092a45cd5f",
@@ -56,7 +58,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Hallenwart-in-fuer-die-Sportanlage-in-Wiesbaden-Naurod-wmd-de-j7189.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-ddb22ab3455bc4",
@@ -71,7 +74,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Leitung-wmd-der-Abteilung-Haushalt-Personal-und-Verwaltung-de-j3142.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-36079652f480c5",
@@ -86,7 +90,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Sachgebietsleiter-in-Zivilschutz-wmd-de-j7539.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-7eb4549948cf7e",
@@ -101,7 +106,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Sachbearbeiter-in-fuer-die-Geschaeftsstelle-Ortsbeiraete-I-de-j7506.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-e9d75e42cbc3e7",
@@ -116,7 +122,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Rollout-wmd-de-j11586.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-056fc51a01c35f",
@@ -131,7 +138,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Teamleiter-innen-Schulhausverwaltung-wmd-de-j11576.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-cffb0241c65293",
@@ -146,7 +154,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leitung-fuer-den-Hort-Auefeldschule-w-m-d-59-.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-98c4f1b6995191",
@@ -161,7 +170,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Mitarbeiter-in-fuer-Hausmeisterhilfstaetigkeiten-und-zur-V-de-j7527.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-fde9a0aced1654",
@@ -176,7 +186,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Erzieher-in-Kinderheim-Roedelheim-wmd-de-j11524.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-77bbbfb156c396",
@@ -191,7 +202,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Landschaftsarchitekt-in-Projektentwicklung-und-uebergeordn-de-j11533.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-364039de967aa5",
@@ -206,7 +218,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Personalentwickler-in-wmd-de-j11590.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-60a2556bd411b6",
@@ -221,7 +234,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Technischer-Projektleiter-in-Schwerpunkt-staedtische-Zulei-de-j11601.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-giessen-jobs-5f19d0b42f75c9",
@@ -236,7 +250,8 @@
       "reference": "",
       "source_name": "Stadt Gießen",
       "source_url": "https://karriere.giessen.de/jobposting/4f6945202af5510dffe096d323d266825e07f0070?ref=Homepage",
-      "source_id": "stadt-giessen-jobs"
+      "source_id": "stadt-giessen-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-b0a3d1b33eee01",
@@ -251,7 +266,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-die-Abteilung-Umweltplanung-w-m-d-67-.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-ab161257f472ba",
@@ -266,7 +282,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2183&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-f4d70e6c2020f8",
@@ -281,7 +298,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2177&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-b08af39edb7f12",
@@ -296,7 +314,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2189&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-5809afff379a41",
@@ -311,7 +330,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Beamtin-Beamten-des-gehobenen-feuerwehrtechnischen-Dienste-de-j7347.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-26cf0f8c4edf4f",
@@ -326,7 +346,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-Grundsicherungsleistungen-beim-Amt-fu-de-j3135.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-6ecc89cc234015",
@@ -341,7 +362,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Prueferin-wmd-im-Revisionsamt-fuer-den-Bereich-Bildungs-un-de-j11589.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-5b03f8e2719bb0",
@@ -356,7 +378,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Soziale-Hilfen-Wirtschaftsdienst-Sozialr-de-j11607.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-87b293e3f4a3b8",
@@ -371,7 +394,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Technische-n-Angestellte-n-Projektbetreuung-Dienstleisterm-de-j11529.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-48a6f6e7a7c058",
@@ -386,7 +410,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/stellvertretende-r-Teamleiter-in-Leistung-Jobcenter-Hoechs-de-j11622.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-2e5ab5b301fc22",
@@ -401,7 +426,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiterin-wmd-Beschaffung-Gefahrenabwehr-de-j11434.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-d2de1a3bdcc833",
@@ -416,7 +442,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sozialarbeiterinnen-oder-SozialpaedagoginnenSozialpaedagog-de-j11591.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-422eecaec13a39",
@@ -431,7 +458,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Controller-in-wmd-de-j7476.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-68ef8718c3f982",
@@ -446,7 +474,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Schulhausmeisterinnen-Schulhausmeister-wmd-de-j7569.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-dc402aff93882c",
@@ -461,7 +490,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Mitarbeiter-in-Literatur-und-Wissenschaft-wmd-de-j11645.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-giessen-jobs-092ef91145d6d8",
@@ -476,7 +506,8 @@
       "reference": "",
       "source_name": "Stadt Gießen",
       "source_url": "https://karriere.giessen.de/jobposting/a5008e2fcbca6d6711cdef83b6bca9ca68aa44c60?ref=Homepage",
-      "source_id": "stadt-giessen-jobs"
+      "source_id": "stadt-giessen-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-3d0ceb910fab21",
@@ -491,7 +522,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Ausbildung-Forstwirt-in-wmd-de-j11166.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-6646e6a0010e7b",
@@ -506,7 +538,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Ausbildung-Gaertner-in-wmd-Garten-und-Landschaftsbau-de-j11165.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-ac6442217d758a",
@@ -521,7 +554,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Duales-Studium-Bachelor-of-Arts-Soziale-Arbeit-BASA-dual-w-de-j11532.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-78d7cc018775b7",
@@ -536,7 +570,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Duales-Studium-Bachelor-of-Arts-Soziale-Arbeit-mit-Kindern-de-j11531.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-7c26f287176636",
@@ -551,7 +586,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Erzieherin-wmd-im-Berufspraktikum-fuer-das-Kinderheim-Roed-de-j10928.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-685fc8949bb4c9",
@@ -566,7 +602,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Teamleiterin-Finanzen-AmtsraetinAmtsrat-wmd-de-j11599.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-ee3dd71d78319b",
@@ -581,7 +618,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-das-Sachgebiet-Objektplanung-und-Innenraeume-w-m-d-65-.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-b042a7657db965",
@@ -596,7 +634,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sozialarbeiterin-bzw.Sozialpaedagogin-Sozialarbeiter-bzw.Sozialpaedagogen-fuer-den-Bereich-Eingliederungshilfe-w-m-d-51-.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-810cc0b9835cfd",
@@ -611,7 +650,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sozialarbeiterin-bzw.eine-Sozialpaedagogin-fuer-die-Tagesgruppe-Sued-w-51-.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-7dcba0092118bc",
@@ -626,7 +666,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Bau-und-Umweltingenieur-in-mit-Schwerpunkt-Siedlungswasser-de-j11578.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-72da56dc7bb39d",
@@ -641,7 +682,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-des-Sachgebiets-Bautechnik-wmd-de-j11587.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-683d1394cdf269",
@@ -656,7 +698,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Gebuehren-Oberinspektorin-wmd-de-j11612.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-862fd6ce071ff8",
@@ -671,7 +714,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Rechnungsfuehrung-und-Buchhaltung-wmd-de-j11351.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-1b268e04fd9562",
@@ -686,7 +730,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sozialarbeiter-in-SozialpaedagoginSozialpaedagoge-wmd-Kind-de-j11553.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-a418d3cc055a38",
@@ -701,7 +746,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Stellvertretende-Leitung-fuer-die-Kindertagesstaette-Landaustrasse-w-m-d-59-.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-804e81e7fb49f0",
@@ -716,7 +762,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Stellvertretende-Leitung-fuer-den-Hort-Niederzwehren-w-m-d-59-.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-d453a2c384113e",
@@ -731,7 +778,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Dozent-in-fuer-die-Rettungsdienstschule-wmd-de-j7541.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-55c2083d5414f5",
@@ -746,7 +794,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/DozentinDozenten-fuer-die-Feuerwehr-und-Rettungsdienst-Aka-de-j7572.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-46e986fb1b5166",
@@ -761,7 +810,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Mitarbeiter-in-fuer-den-Empfang-SGB-II-wmd-de-j7554.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-af20bfc3024ce2",
@@ -776,7 +826,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Foerdermittelmanagerin-wmd-beim-Amt-fuer-Klimaschutz-und-K-de-j3145.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-5e315446c601f7",
@@ -791,7 +842,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Leitung-wmd-des-Teams-Asyl-und-Humanitaer-beim-Buerger-und-de-j3103.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-459d41b52be88d",
@@ -806,7 +858,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeitung-wmd-Stadtentwaesserung-Abteilung-Planung-i-de-j3137.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-f97735c063668e",
@@ -821,7 +874,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Staudengaertnerin-wmd-beim-Gruenflaechenamt-Rosen-Mathilde-de-j3138.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-f85aef8dcfa23b",
@@ -836,7 +890,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Medizinischer-Fachangesteller-wmd-de-j11596.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-1223181a2e9d5f",
@@ -851,7 +906,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Leiter-in-der-Abteilung-Zentrale-Dienste-wmd-de-j7475.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-d0315791a60253",
@@ -866,7 +922,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Sachbearbeiter-innen-fuer-Unterhaltsvorschussleistungen-wm-de-j7587.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-5506230d80fb3f",
@@ -881,7 +938,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Abteilungsleitung-der-Abteilung-Planung-und-Neubau-stellve-de-j3120.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-363df64695fec6",
@@ -896,7 +954,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Fach-Vorarbeiterin-wmd-Alter-Friedhof-beim-Gruenflaechenam-de-j3066.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-d9e544256f2c68",
@@ -911,7 +970,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Leitung-wmd-der-Abteilung-Bodenordnung-Bodenverkehr-und-Ge-de-j3150.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-ba6773dd8954ab",
@@ -926,7 +986,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-im-Vorzimmer-Fachbereich-kaufmaennisc-de-j3133.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-09afa9ebe7967c",
@@ -941,7 +1002,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeitung-JVA-wmd-beim-Buerger-und-Ordnungsamt-Abtei-de-j3117.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-2b127daf0e6a70",
@@ -956,7 +1018,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachgebietsleitung-wmd-der-Kfz-Zulassungsbehoerde-beim-Bue-de-j3146.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-e053e26372ab21",
@@ -971,7 +1034,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Verwaltungsmitarbeiterin-wmd-im-Vorzimmer-der-Leitung-der--de-j3136.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-2d1852cba8dbbe",
@@ -986,7 +1050,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Technischen-Angestellten-wmd-de-j11608.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-c81b8dd92b10a7",
@@ -1001,7 +1066,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Veranstaltungsmanagement-wmd-de-j11526.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-b9be6f1b7d3dc2",
@@ -1016,7 +1082,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiterin-BauunterhaltungGebaeudemanagement-wmd-de-j11643.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-5691b5ceb7a4a9",
@@ -1031,7 +1098,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sachbearbeiterin-Sachbearbeiter-Finanzwesen-w-m-d-59.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-2c2238a4ccd727",
@@ -1046,7 +1114,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Leiter-in-der-Abteilung-Schulbau-wmd-de-j7558.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-54e7bbbeb89a02",
@@ -1061,7 +1130,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-Bibliothek-beim-KulturamtAkademie-fue-de-j3141.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-f80e4f561efcbd",
@@ -1076,7 +1146,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Architekt-in-oder-Ingenieur-in-Energiemanagement-Investive-de-j11639.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-00ecae96cca6c3",
@@ -1091,7 +1162,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Gartenarbeiter-in-Palmengarten-wmd-de-j11558.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-3693d1f290309f",
@@ -1106,7 +1178,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Ingenieur-in-Vergabewesen-HOAI-Vertraege-Nachtragspruefung-de-j11550.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-d9dc0c1529c578",
@@ -1121,7 +1194,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Kassenmitarbeiter-in-wmd-de-j11642.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-258a3338ff63c2",
@@ -1136,7 +1210,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-des-Sachgebiets-Verkehrsplanung-wmd-de-j11416.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-ad0075b59e805a",
@@ -1151,7 +1226,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Personalentwicklung-wmd-de-j11604.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-1ba11aa1684bf2",
@@ -1166,7 +1242,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sozialarbeiter-in-oder-SozialpaedagoginSozialpaedagoge-im--de-j11614.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-kassel-jobs-1509955e05432a",
@@ -1181,7 +1258,8 @@
       "reference": "",
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Fachaerztin-Facharzt-fuer-Kinder-und-Jugendmedizin-oder-Aerztin-Arzt-mit-Erfahrung-im-Bereich-der-Kinder-und-Jugendmedizin-w-m-d-53-.php",
-      "source_id": "stadt-kassel-jobs"
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-f40bc1789837ee",
@@ -1196,7 +1274,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2196&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-b1f1af88ebb69e",
@@ -1211,7 +1290,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2193&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-fde5875ed10b0d",
@@ -1226,7 +1306,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2187&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "hessen-mobil-jobs-14fa87ef51124b",
@@ -1241,7 +1322,8 @@
       "reference": "PB 25/22",
       "source_name": "Hessen Mobil",
       "source_url": "https://mobil.hessen.de/sites/mobil.hessen.de/files/2026-12/bauing-streckenbau_darmstadt_pb_25_22.pdf",
-      "source_id": "hessen-mobil-jobs"
+      "source_id": "hessen-mobil-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-450939a4aa1eea",
@@ -1256,7 +1338,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Reinigungskraft-wmd-auf-dem-Waldfriedhof-beim-Gruenflaeche-de-j3143.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-4405dc7296fec8",
@@ -1271,7 +1354,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-operatives-Fachcontrolling-Kinderbetr-de-j3144.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-91c96152d42d0e",
@@ -1286,7 +1370,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Stadtplanerin-wmd-beim-Stadtplanungsamt-de-j3134.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-824ac200f2d5ab",
@@ -1301,7 +1386,24 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-Aus-und-Fortbildung-beim-Amt-fuer-Int-de-j3153.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-darmstadt-jobs-67b3a8595af729",
+      "title": "Sachbearbeiter/in (w/m/d) Förder- und Finanzwesen und stellvertretende Sachgebietsleitung beim Dezernat II",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Dezernat II",
+      "deadline": "12.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-Foerder-und-Finanzwesen-und-stellvert-de-j3154.html",
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-befa7c3adb7588",
@@ -1316,7 +1418,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Fachgruppenleiter-innen-Haushalt-und-Finanzcontrolling-wmd-de-j11650.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-bc320bdd8b4d5b",
@@ -1331,7 +1434,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Finanzcontrolling-und-Einnahmenmanagemen-de-j11661.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-0ec1b5f7db7953",
@@ -1346,7 +1450,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Teamleiter-in-wmd-Einnahmenmanagement-de-j11611.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-b8d76067245de4",
@@ -1361,7 +1466,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-Haushalt-und-Controlling-AmtsratAmtsraetin-wmd-de-j11657.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-82a6437048c47c",
@@ -1376,7 +1482,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Vertretungsstandesbeamter-in-wmd-Standesamtsbezirk-Hoechst-de-j11235.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-53d83265a923e1",
@@ -1391,7 +1498,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2200&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-141d51eea63065",
@@ -1406,7 +1514,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2198&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-2719adbe59ce23",
@@ -1421,7 +1530,24 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Berufspraktikum-als-SozialarbeiterInSozialpaedagogeIn-im-A-de-j3151.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-e9d2cab62a437e",
+      "title": "Leiter: in Allgemeine Verwaltung und Geschäftsstelle (w/m/d) (Amtsrätin:Amtsrat)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r, Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Straßenbau und Erschließung",
+      "deadline": "31.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-Allgemeine-Verwaltung-und-Geschaeftsstelle-wmd-A-de-j11666.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-9cadce05f4aa36",
@@ -1436,7 +1562,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2197&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-46abc2b342ddb3",
@@ -1451,7 +1578,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2190&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-a5e8e04babc630",
@@ -1466,7 +1594,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Ausbildung-als-Gaertnerin-wmd-Garten-und-Landschaftsbau-de-j3126.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-eb2c03e1788466",
@@ -1481,7 +1610,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Ausbildung-als-Verwaltungsfachangestellter-wmd-de-j3050.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-f509246edd3920",
@@ -1496,7 +1626,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Ausbildung-als-Verwaltungswirtin-wmd-de-j3051.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-832d182708f5cc",
@@ -1511,7 +1642,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Duales-Studium-als-Bachelor-of-Arts-Public-Administration--de-j3052.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-56947adc81c5f6",
@@ -1526,7 +1658,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Fachoberschulpraktikum-Form-A-Informationstechnik-wmd-de-j3071.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-1cef795ee11cc9",
@@ -1541,7 +1674,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Fachoberschulpraktikum-Form-A-Wirtschaft-Verwaltung-wmd-de-j3070.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-94e6535c7aa397",
@@ -1556,7 +1690,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2194&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-bb4f47983848ed",
@@ -1571,7 +1706,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2195&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-60cf059731ea4a",
@@ -1586,7 +1722,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Erzieherinnen-oder-Heilerziehungspflegerinnen-wmd-in-den-s-de-j380.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-54b99192b53405",
@@ -1601,7 +1738,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Mehrere-Sachbearbeiterinnen-wmd-fuer-allgemeine-Aufenthalt-de-j2964.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-darmstadt-jobs-f242557a49ee53",
@@ -1616,7 +1754,8 @@
       "reference": "",
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Mitarbeiterin-im-Wohnbereich-mit-Bezugsbetreuung-wmd-beim--de-j2118.html",
-      "source_id": "stadt-darmstadt-jobs"
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-b76a2cdb41e7b3",
@@ -1631,7 +1770,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Ausbildung-Verwaltungsfachangestellte-r-wmd-2-jaehrige-Aus-de-j11627.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-4a7c6b4d89c460",
@@ -1646,7 +1786,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Bauingenieurinnen-wmd-Strassenentwurf-Bauingenieurinnen-wm-de-j8003.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-88366d2f8eba4c",
@@ -1661,7 +1802,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Bauingenieurinnen-wmd-Strassenentwurf-bzw-Strassenbau-fuer-de-j10022.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-6c5d9226b2346a",
@@ -1676,7 +1818,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Brandmeisterin-wmd-im-mittleren-feuerwehrtechnischen-Diens-de-j436.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-9958dd2692889a",
@@ -1691,7 +1834,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Brandoberinspektoranwaerterinnen-wmd-de-j8244.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-b225167951664d",
@@ -1706,7 +1850,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Brandreferendarinnen-wmd-de-j8248.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-959c791bbd7912",
@@ -1721,7 +1866,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Duales-Studium-Bachelor-of-Arts-Digitale-Verwaltung-wmd-de-j11624.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-d2c198c7528e42",
@@ -1736,7 +1882,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Duales-Studium-Bachelor-of-Arts-Public-Administration-wmd-de-j11625.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-3cf1fcc899dbe5",
@@ -1751,7 +1898,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Einsatzbearbeiterin-wmd-Zentrale-Leitstelle-Hauptbrandmeis-de-j9635.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-6ef649d3fcbaa1",
@@ -1766,7 +1914,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Forstwirtinnen-wmd-de-j4976.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-576b646c4c6179",
@@ -1781,7 +1930,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Hauptbrandmeisterin-wmd-de-j11189.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-1019a0f6c0483e",
@@ -1796,7 +1946,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Ingenieur-innen-Brueckenbau-wmd-de-j10243.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-b9f3a5cc9693b1",
@@ -1811,7 +1962,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Initiativbewerbung-Ingenieur-in-Bau-oder-Umwelt-wmd-de-j5100.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-1cb8a8ce6fc77d",
@@ -1826,7 +1978,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Initiativbewerbung-Ingenieurin-wmd-Bauwesen-de-j5135.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-4ff3f0ceaa9909",
@@ -1841,22 +1994,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Kanalbetriebsarbeiterin-wmd-de-j11161.html",
-      "source_id": "stadt-frankfurt-jobs"
-    },
-    {
-      "item_id": "stadt-frankfurt-jobs-e9d2cab62a437e",
-      "title": "Leiter: in Allgemeine Verwaltung und Geschäftsstelle (w/m/d) (Amtsrätin:Amtsrat)",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Berufserfahrene:r, Führungskraft",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Amt für Straßenbau und Erschließung",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-Allgemeine-Verwaltung-und-Geschaeftsstelle-wmd-A-de-j11666.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-c7c01a26eac635",
@@ -1871,7 +2010,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Notfallsanitaeterinnen-wmd-de-j7048.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-6a550e48a4c25a",
@@ -1886,7 +2026,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Oberbrandmeisterin-wmd-de-j8832.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-b73be7b877acb9",
@@ -1901,7 +2042,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Pflasterbauerinnen-Strassenbauerinnen-wmd-de-j10701.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-f47d0065b5a22b",
@@ -1916,7 +2058,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-administrativer-Arbeitsschutz-Amtsraetin-de-j11339.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-5dc4558de85857",
@@ -1931,7 +2074,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiterin-wmd-Veranstaltungs-und-Vermietungsmanagem-de-j11512.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-c489369f07ded1",
@@ -1946,7 +2090,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sozialarbeiterinnen-wmd-Kinder-und-Jugendhilfe-Sozialdiens-de-j5607.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-f8ae788f8c2a34",
@@ -1961,7 +2106,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Studierende-wmd-der-Sozialen-ArbeitSozialpaedagogik-im-Pra-de-j9607.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-ad2213f3635de8",
@@ -1976,7 +2122,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Studierende-der-Sozialen-Arbeit-oder-Sozialpaedagogik-im-s-de-j5791.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-83dd27564eabd7",
@@ -1991,7 +2138,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Studierende-der-Sozialen-Arbeit-oder-Sozialpaedagogik-im-s-de-j9373.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-51dcfafa0ca891",
@@ -2006,7 +2154,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Technische-Objektkoordinatorinnen-wmd-de-j10644.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-96a6eae21a0c8a",
@@ -2021,7 +2170,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Technische-Objektmanagerinnen-wmd-de-j10440.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-90aafcbae4a853",
@@ -2036,7 +2186,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Video-Redakteurin-wmd-mit-Schwerpunkt-Social-Media-de-j11522.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-e1b6d19314b84d",
@@ -2051,7 +2202,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/WerkfeuerwehrfrauWerkfeuerwehrmann-wmd-de-j435.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-2dbc8eace583e5",
@@ -2066,7 +2218,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/mehrere-Stadtpolizistinnen-wmd-de-j4078.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-frankfurt-jobs-3d1cbe538df477",
@@ -2081,7 +2234,8 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/staedtische-Verkehrspolizistinnen-wmd-de-j742.html",
-      "source_id": "stadt-frankfurt-jobs"
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-offenbach-jobs-ad5557de94d60e",
@@ -2096,7 +2250,8 @@
       "reference": "",
       "source_name": "Stadt Offenbach",
       "source_url": "https://karriere.offenbach.de/index.php?stellenid=2016&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs"
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-c8f1650eac1058",
@@ -2111,7 +2266,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Auszubildende-fuer-den-Beruf-der-Erzieherindes-Erziehers-i-de-j5996.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-bacb88d0e35c0e",
@@ -2126,7 +2282,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Erzieherinnen-Erzieher-wmd-de-j5933.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-898c1ae3169b58",
@@ -2141,7 +2298,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Hauptsachbearbeiterin-Hauptsachbearbeiter-in-der-Wohngeldb-de-j6614.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-112ddd82ed3eb7",
@@ -2156,7 +2314,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Leistungssachbearbeiter-innen-fuer-die-Leistungsgewaehrung-de-j209.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-c42c385e70a5b8",
@@ -2171,7 +2330,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Sozialassistentinnen-und-Sozialassistenten-wmd-de-j6073.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-abdf630bb5b0d9",
@@ -2186,7 +2346,8 @@
       "reference": "",
       "source_name": "Stadt Wiesbaden",
       "source_url": "https://karriere.wiesbaden.de/Studentische-Aushilfen-fuer-die-Kinderbetreuung-in-unseren-de-j6080.html",
-      "source_id": "stadt-wiesbaden-jobs"
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-15"
     }
   ]
 }

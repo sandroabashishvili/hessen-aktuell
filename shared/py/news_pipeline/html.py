@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta
 import hashlib
 import json
 from html import escape
 import os
 from pathlib import Path
 import re
+from zoneinfo import ZoneInfo
 
 from .models import NewsItem
 
@@ -15,7 +17,7 @@ TOPIC_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "topics"
 ITEM_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "items"
 CITY_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "cities"
 DEFAULT_SOCIAL_IMAGE = "/shared/assets/brand/social-card.png"
-CSS_VERSION = "20261213"
+CSS_VERSION = "20261215"
 
 
 def ai_item_image_filename(source_url: str, item_id: str = "", title: str = "") -> str:
@@ -149,6 +151,31 @@ def page_nav(prefix: str) -> str:
     </nav>"""
 
 
+def format_german_freshness(
+    iso_day: str,
+    *,
+    reference_day: date | None = None,
+    today_label: str = "Heute",
+    older_prefix: str = "",
+) -> str:
+    """Format an ISO YYYY-MM-DD date with a crisp German Heute/Gestern badge."""
+    raw = (iso_day or "").strip()
+    if not raw:
+        return ""
+    try:
+        parsed = date.fromisoformat(raw[:10])
+    except ValueError:
+        return f"<span>{escape(raw)}</span>"
+    ref = reference_day or datetime.now(ZoneInfo("Europe/Berlin")).date()
+    formatted = parsed.strftime("%d.%m.%Y")
+    if parsed == ref:
+        return f'<span class="fresh-badge fresh-today">{escape(today_label)}</span><span>{formatted}</span>'
+    if parsed == ref - timedelta(days=1):
+        return f'<span class="fresh-badge fresh-yesterday">Gestern</span><span>{formatted}</span>'
+    label = f"{older_prefix}{formatted}" if older_prefix else formatted
+    return f"<span>{escape(label)}</span>"
+
+
 def story_card(
     item: NewsItem,
     prefix: str = "./",
@@ -160,7 +187,7 @@ def story_card(
     summary = _public_summary(item)
     title = _public_title(item.title)
     summary_html = f"\n          <p>{escape(summary)}</p>" if summary else ""
-    date_html = f"<span>{escape(item.published_date)}</span>" if item.published_date else ""
+    date_html = format_german_freshness(item.published_date)
     return f"""
         <article class="story-card">
           {media_html}

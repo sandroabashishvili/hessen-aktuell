@@ -8,7 +8,15 @@ from pathlib import Path
 import re
 import unicodedata
 
-from ..news_pipeline.html import CSS_VERSION, brand_mark, city_photo_asset_path, head_meta, page_nav, site_footer
+from ..news_pipeline.html import (
+    CSS_VERSION,
+    brand_mark,
+    city_photo_asset_path,
+    format_german_freshness,
+    head_meta,
+    page_nav,
+    site_footer,
+)
 from .models import JobItem
 from .sources import FALLBACK_JOB_PORTALS, JOB_SOURCES
 
@@ -653,29 +661,31 @@ def _job_card(
         if job.department
         else ""
     )
-    ai_name = _job_ai_image_name(job)
-    ai_path = Path(__file__).resolve().parents[3] / "shared" / "assets" / "jobs" / "items" / ai_name
-    if ai_path.is_file() and ai_path.stat().st_size > 2048:
-        img_src = f"{prefix}shared/assets/jobs/items/{escape(ai_name, quote=True)}"
-    else:
-        image_name = _job_image_name(job, category, visual_topic, index)
-        img_src = f"{prefix}shared/assets/jobs/{escape(image_name, quote=True)}"
+    clean_title = re.sub(r"\s+([:*_](?:in|innen|r)\b)", r"\1", job.title or "", flags=re.IGNORECASE)
+    image_name = _job_image_name(job, category, visual_topic, index)
+    img_src = f"{prefix}shared/assets/jobs/{escape(image_name, quote=True)}"
     ai_badge = '\n            <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>'
-    img_dims = 'width="768" height="432"'
+    img_dims = 'width="960" height="540"'
+    freshness_html = format_german_freshness(
+        job.first_seen,
+        today_label="Heute neu",
+        older_prefix="Seit ",
+    )
+    meta_html = f'\n            <div class="meta-row job-meta-row">{freshness_html}</div>' if freshness_html else ""
     hidden_attribute = " hidden" if initially_hidden else ""
     return f"""
         <article class="story-card job-card"{hidden_attribute}
           data-job-city="{escape(_filter_value(filter_city), quote=True)}"
           data-job-category="{escape(_filter_value(category), quote=True)}"
           data-job-search="{escape(_filter_value(search_text), quote=True)}">
-          <a class="story-media story-media-generated job-media" href="{escape(job.source_url, quote=True)}" rel="nofollow noopener" target="_blank" aria-label="{escape(job.title, quote=True)} – Originalausschreibung">
+          <a class="story-media story-media-generated job-media" href="{escape(job.source_url, quote=True)}" rel="nofollow noopener" target="_blank" aria-label="{escape(clean_title, quote=True)} – Originalausschreibung">
             <img src="{img_src}" alt="" loading="lazy" decoding="async" {img_dims}>{ai_badge}
           </a>
           <div class="job-card-content">
             <p class="story-kicker">{escape(category)} · {escape(job.employer)}</p>
-            <h3><a href="{escape(job.source_url, quote=True)}" rel="nofollow noopener" target="_blank">{escape(job.title)}</a></h3>
+            <h3><a href="{escape(job.source_url, quote=True)}" rel="nofollow noopener" target="_blank">{escape(clean_title)}</a></h3>
 {department}
-            <p class="job-facts">{detail_line}</p>
+            <p class="job-facts">{detail_line}</p>{meta_html}
             <a class="cta-link job-apply-link" href="{escape(job.source_url, quote=True)}" rel="nofollow noopener" target="_blank">Originalausschreibung öffnen ↗</a>
           </div>
         </article>"""

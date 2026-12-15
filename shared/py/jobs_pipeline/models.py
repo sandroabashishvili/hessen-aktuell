@@ -28,3 +28,4 @@ class JobItem:
     source_name: str
     source_url: str
     source_id: str
+    first_seen: str = ""

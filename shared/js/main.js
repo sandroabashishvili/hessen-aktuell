@@ -23,6 +23,29 @@ if (siteHeader && navToggle && siteNav) {
   });
 }
 
+// Keep the navigation bar cleanly pinned to the top once scrolled past the header (zero CLS).
+if (siteHeader && siteNav && "IntersectionObserver" in window) {
+  const sentinel = document.createElement("div");
+  sentinel.className = "site-nav-sentinel";
+  sentinel.setAttribute("aria-hidden", "true");
+  siteNav.parentNode?.insertBefore(sentinel, siteNav);
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      const stuck = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      if (stuck && window.innerWidth > 720) {
+        sentinel.style.height = `${siteNav.offsetHeight}px`;
+        siteNav.classList.add("site-nav--stuck");
+      } else {
+        siteNav.classList.remove("site-nav--stuck");
+        sentinel.style.height = "1px";
+      }
+    },
+    { threshold: 0 }
+  );
+  observer.observe(sentinel);
+}
+
 // Mark the current section consistently across every generated page.
 const currentPath = window.location.pathname.replace(/index\.html$/, "");
 siteNav?.querySelectorAll("a").forEach((link) => {

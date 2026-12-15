@@ -24,6 +24,9 @@ from .sources import NEWS_SOURCES
 from .topic_builder import TopicPageBuilder
 
 ARCHIVE_RETENTION_DAYS = 10
+DIAGNOSTICS_RETENTION_DAYS = 7
+AUTOMATION_LOG_RETENTION = 14
+MAX_CRON_LOG_LINES = 600
 DEFAULT_ILLUSTRATOR_SCRIPT = Path.home() / "workspace_tools" / "video_studio" / "run_illustrate.sh"
 MAX_DAILY_AI_NEWS_IMAGES = 60
 
@@ -53,6 +56,7 @@ def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[
         encoding="utf-8",
     )
     _prune_archive_history(resolved, keep_days=ARCHIVE_RETENTION_DAYS)
+    _prune_diagnostics_and_logs(resolved.project_root)
     if items and not os.environ.get("HESSEN_SKIP_AI_IMAGES"):
         _generate_local_news_illustrations(items, resolved)
     _prune_unused_item_images(resolved, current_items=items)
@@ -229,6 +233,33 @@ def _prune_unused_item_images(config: HessenNewsPipelineConfig, *, current_items
     for img in items_dir.glob("ai_*.webp"):
         if img.name not in keep_names:
             img.unlink(missing_ok=True)
+
+
+def _prune_diagnostics_and_logs(project_root: Path) -> None:
+    """Keep local diagnostics and automation logs bounded so shared/data never bloats."""
+    diag_dir = project_root / "shared" / "data" / "diagnostics"
+    if diag_dir.is_dir():
+        dated_reports: dict[str, list[Path]] = {}
+        for report in diag_dir.glob("*_report_*.json"):
+            prefix = report.stem.rsplit("_", 1)[0]
+            dated_reports.setdefault(prefix, []).append(report)
+        for paths in dated_reports.values():
+            for old in sorted(paths, reverse=True)[DIAGNOSTICS_RETENTION_DAYS:]:
+                old.unlink(missing_ok=True)
+        cron_log = diag_dir / "hessen_publish_cron.log"
+        if cron_log.is_file() and cron_log.stat().st_size > 200_000:
+            try:
+                lines = cron_log.read_text(encoding="utf-8", errors="replace").splitlines()
+                if len(lines) > MAX_CRON_LOG_LINES:
+                    cron_log.write_text("\n".join(lines[-MAX_CRON_LOG_LINES:]) + "\n", encoding="utf-8")
+            except OSError:
+                pass
+
+    auto_dir = project_root / "shared" / "data" / "automation_logs"
+    if auto_dir.is_dir():
+        logs = sorted(auto_dir.glob("update_*.log"), reverse=True)
+        for old_log in logs[AUTOMATION_LOG_RETENTION:]:
+            old_log.unlink(missing_ok=True)
 
 
 def _is_archive_day_name(value: str) -> bool:
