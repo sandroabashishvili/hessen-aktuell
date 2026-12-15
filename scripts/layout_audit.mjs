@@ -160,6 +160,27 @@ async function main() {
             }
           }
 
+          // Check that [hidden] elements are truly hidden (not overridden by CSS display rules)
+          const hiddenEls = document.querySelectorAll("[hidden]");
+          for (const el of hiddenEls) {
+            if (getComputedStyle(el).display !== "none") {
+              problems.push(`[hidden] element is still visible: <${el.tagName.toLowerCase()} class="${el.className}">`);
+              break;
+            }
+          }
+
+          // Check Jobs pagination respects data-page-size (default 8)
+          const jobsList = document.getElementById("jobs-list");
+          if (jobsList) {
+            const limit = Number(jobsList.dataset.pageSize || 8);
+            const visibleCards = Array.from(jobsList.querySelectorAll(".job-card")).filter(
+              (c) => getComputedStyle(c).display !== "none"
+            );
+            if (visibleCards.length > limit) {
+              problems.push(`jobs pagination broken: ${visibleCards.length} visible cards > pageSize ${limit}`);
+            }
+          }
+
           // Check /about/ grid alignment & section spacing on desktop
           if (currentRoute === "/about/" && vw >= 900) {
             const panels = Array.from(document.querySelectorAll(".about-profile-grid > .panel"));

@@ -506,8 +506,10 @@
   gap: 14px;
 }
 
+[hidden],
+.story-card.job-card[hidden],
 .job-card[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .story-card.job-card {
@@ -1178,8 +1180,8 @@
 }
 
 .about-tech-pills {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: auto;
   padding-top: 18px;
@@ -1188,13 +1190,18 @@
 .about-tech-pills span {
   display: inline-flex;
   align-items: center;
-  padding: 5px 11px;
+  justify-content: center;
+  text-align: center;
+  padding: 7px 10px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--panel-subtle);
   color: var(--text);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .about-arch-grid {
@@ -1262,5 +1269,9 @@
   .about-profile-grid,
   .about-arch-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-tech-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
