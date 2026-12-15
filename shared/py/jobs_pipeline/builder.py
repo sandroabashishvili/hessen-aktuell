@@ -168,30 +168,39 @@ FEATURED_JOB_CITIES = (
 JOB_IMAGE_POOLS = {
     "Studium & Einstieg": (
         "jobs-studium-einstieg.webp",
+        "jobs-studium-einstieg-02.webp",
     ),
     "IT & Digitales": (
         "jobs-it-digital.webp",
+        "jobs-it-digital-02.webp",
     ),
     "Bau & Ingenieurwesen": (
         "jobs-bau-ingenieurwesen.webp",
+        "jobs-bau-ingenieurwesen-02.webp",
     ),
     "Technik & Betrieb": (
         "jobs-technik-betrieb.webp",
+        "jobs-technik-betrieb-02.webp",
     ),
     "Gesundheit & Soziales": (
         "jobs-gesundheit-soziales.webp",
+        "jobs-gesundheit-soziales-02.webp",
     ),
     "Verwaltung & Organisation": (
         "jobs-verwaltung.webp",
+        "jobs-verwaltung-02.webp",
     ),
     "Natur & Handwerk": (
         "jobs-natur-handwerk.webp",
+        "jobs-natur-handwerk-02.webp",
     ),
     "Kultur & Kommunikation": (
         "jobs-kultur-kommunikation.webp",
+        "jobs-kultur-kommunikation-02.webp",
     ),
     DEFAULT_CATEGORY: (
         "jobs-verwaltung.webp",
+        "jobs-verwaltung-02.webp",
     ),
 }
 
@@ -208,17 +217,9 @@ class JobsPageBuilder:
         output_dir.mkdir(parents=True, exist_ok=True)
         output_path = output_dir / "index.html"
         decorated_jobs = _decorate_jobs(jobs)
-        cards = "\n".join(
-            _job_card(
-                job,
-                category,
-                visual_topic,
-                filter_city,
-                index,
-                prefix="../",
-                initially_hidden=index >= PAGE_SIZE,
-            )
-            for job, category, visual_topic, filter_city, index in decorated_jobs
+        cards = _render_job_cards(
+            decorated_jobs,
+            prefix="../",
         )
         active_sources = [
             source for source in JOB_SOURCES
@@ -424,18 +425,9 @@ def _write_city_page(
 ) -> None:
     city_dir = output_dir / slug
     city_dir.mkdir(parents=True, exist_ok=True)
-    cards = "\n".join(
-        _job_card(
-            job,
-            category,
-            visual_topic,
-            filter_city,
-            index,
-            prefix="../../",
-            initially_hidden=position >= PAGE_SIZE,
-        )
-        for position, (job, category, visual_topic, filter_city, index)
-        in enumerate(decorated_jobs)
+    cards = _render_job_cards(
+        decorated_jobs,
+        prefix="../../",
     )
     city_categories = sorted({category for _, category, _, _, _ in decorated_jobs}, key=str.casefold)
     city_dir.joinpath("index.html").write_text(
@@ -627,6 +619,30 @@ def _jobs_structured_data(
     return f'  <script type="application/ld+json">{serialized}</script>'
 
 
+def _render_job_cards(
+    decorated_jobs: list[tuple[JobItem, str, str, str, int]],
+    *,
+    prefix: str,
+) -> str:
+    seen_per_category: Counter[str] = Counter()
+    rendered: list[str] = []
+    for position, (job, category, visual_topic, filter_city, _index) in enumerate(decorated_jobs):
+        category_slot = seen_per_category[category]
+        seen_per_category[category] += 1
+        rendered.append(
+            _job_card(
+                job,
+                category,
+                visual_topic,
+                filter_city,
+                category_slot,
+                prefix=prefix,
+                initially_hidden=position >= PAGE_SIZE,
+            )
+        )
+    return "\n".join(rendered)
+
+
 def _job_card(
     job: JobItem,
     category: str,
@@ -716,8 +732,7 @@ def _job_image_name(
     candidates = JOB_IMAGE_POOLS.get(category)
     if not candidates:
         return f"{visual_topic}-{(fallback_index % 4) + 1:02d}.webp"
-    stable_index = sum(job.item_id.encode("utf-8")) % len(candidates)
-    return candidates[stable_index]
+    return candidates[fallback_index % len(candidates)]
 
 
 def _job_city_label(location: str) -> str:

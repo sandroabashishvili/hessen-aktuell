@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from shared.py.jobs_pipeline.builder import JOB_IMAGE_POOLS, _render_job_cards
 from shared.py.jobs_pipeline.models import JobItem
 from shared.py.jobs_pipeline.orchestrator import _attach_first_seen_dates
 from shared.py.news_pipeline.adapters import (
@@ -139,6 +140,41 @@ class HessenPipelineTests(unittest.TestCase):
             _prune_diagnostics_and_logs(root)
             self.assertEqual(len(list(diag.glob("seo_report_*.json"))), 7)
             self.assertEqual(len(list(logs.glob("update_*.log"))), 14)
+
+    def test_jobs_image_pools_have_two_variants_and_alternate(self) -> None:
+        assets_dir = Path(__file__).resolve().parents[1] / "shared" / "assets" / "jobs"
+        for category, pool in JOB_IMAGE_POOLS.items():
+            self.assertEqual(len(pool), 2, f"Expected 2 photos for {category}")
+            for filename in pool:
+                self.assertTrue((assets_dir / filename).is_file(), f"Missing {filename}")
+
+        sample_jobs = [
+            (
+                JobItem(
+                    item_id=f"it-{idx}",
+                    title=f"IT Admin {idx}",
+                    employer="Stadt Kassel",
+                    location="Kassel",
+                    employment_type="Vollzeit",
+                    contract_type="Unbefristet",
+                    pay_grade="TVöD E11",
+                    department="IT",
+                    deadline="31.12.2026",
+                    reference=str(idx),
+                    source_name="Stadt Kassel",
+                    source_url=f"https://example.org/{idx}",
+                    source_id="kassel",
+                ),
+                "IT & Digitales",
+                "economy",
+                "Kassel",
+                idx,
+            )
+            for idx in range(2)
+        ]
+        html = _render_job_cards(sample_jobs, prefix="../")
+        self.assertIn("jobs-it-digital.webp", html)
+        self.assertIn("jobs-it-digital-02.webp", html)
 
 
 if __name__ == "__main__":
