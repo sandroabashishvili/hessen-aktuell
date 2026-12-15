@@ -181,6 +181,14 @@ async function main() {
             }
           }
 
+          // Check .lede subtitle fits cleanly on a single line on desktop 1440px
+          if (vw >= 1200) {
+            const lede = document.querySelector(".site-header .lede");
+            if (lede && lede.getBoundingClientRect().height > 34) {
+              problems.push(`header .lede wrapped onto multiple lines (height=${Math.round(lede.getBoundingClientRect().height)}px)`);
+            }
+          }
+
           // Check /about/ grid alignment & section spacing on desktop
           if (currentRoute === "/about/" && vw >= 900) {
             const panels = Array.from(document.querySelectorAll(".about-profile-grid > .panel"));
@@ -189,6 +197,14 @@ async function main() {
               const h1 = panels[1].getBoundingClientRect().height;
               if (Math.abs(h0 - h1) > 2) {
                 problems.push(`about-profile-grid uneven heights: left=${Math.round(h0)}px vs right=${Math.round(h1)}px`);
+              }
+            }
+            const pills = document.querySelector(".about-tech-pills");
+            const lastLink = document.querySelector(".about-links-list a:last-child");
+            if (pills && lastLink) {
+              const delta = Math.abs(pills.getBoundingClientRect().bottom - lastLink.getBoundingClientRect().bottom);
+              if (delta > 2) {
+                problems.push(`about-profile-grid bottom baseline mismatch: pills vs last link delta=${Math.round(delta)}px`);
               }
             }
             const sections = Array.from(document.querySelectorAll(".about-shell > section"));

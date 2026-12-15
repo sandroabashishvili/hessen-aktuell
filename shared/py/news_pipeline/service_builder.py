@@ -159,7 +159,7 @@ def _render_service_page() -> str:
 {brand_mark('../')}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../service/">Nützliche Links</a></h1>
-    <p class="lede">Nützliche offizielle Links für Alltag, Behörden, Sicherheit, Gesundheit, Verkehr und Leben in Hessen.</p>
+    <p class="lede">Offizielle Links für Behörden, Verkehr, Gesundheit, Sicherheit und Alltag in Hessen.</p>
 {page_nav('../')}
   </header>
   <main class="page-shell">

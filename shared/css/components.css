@@ -1243,7 +1243,10 @@
 }
 
 .about-links-list {
-  display: grid;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 10px;
   margin-top: 14px;
 }

@@ -103,7 +103,7 @@ def _render_city(city: str, day_iso: str, items: list[NewsItem]) -> str:
 {brand_mark('../../')}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../../cities/{escape(city.lower())}/">{escape(city)}</a></h1>
-    <p class="lede">Regionale Meldungen für {escape(city)}, mit lokalen Quellen, Themenüberblick und Tagesarchiv an einem Ort.</p>
+    <p class="lede">Aktuelle Meldungen und offizielle Quellen aus {escape(city)} kompakt an einem Ort.</p>
 {page_nav('../../')}
   </header>
   <main class="page-shell" aria-label="{escape(city)} Stadtseite">
@@ -170,7 +170,7 @@ def _render_index(cities: list[str], items: list[NewsItem]) -> str:
 {brand_mark('../')}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../cities/">Stadtmeldungen</a></h1>
-    <p class="lede">Regionale Meldungen nach Stadt lesen, mit eigener Übersicht für Kassel, Frankfurt, Darmstadt und Wiesbaden.</p>
+    <p class="lede">Regionale Meldungen nach Stadt — Kassel, Frankfurt, Darmstadt und Wiesbaden im Überblick.</p>
 {page_nav('../')}
   </header>
   <main class="page-shell">

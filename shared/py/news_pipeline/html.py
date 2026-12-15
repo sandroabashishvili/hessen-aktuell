@@ -17,7 +17,7 @@ TOPIC_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "topics"
 ITEM_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "items"
 CITY_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "cities"
 DEFAULT_SOCIAL_IMAGE = "/shared/assets/brand/social-card.png"
-CSS_VERSION = "20261215e"
+CSS_VERSION = "20261215f"
 
 
 def ai_item_image_filename(source_url: str, item_id: str = "", title: str = "") -> str:

@@ -335,7 +335,7 @@ def _render_page(
   <header class="site-header">
     <p class="eyebrow">Offizielle Quellen · Direkte Bewerbung</p>
     <h1><a class="hero-link" href="../jobs/">Jobs in Hessen</a></h1>
-    <p class="lede">Aktuelle Stellenangebote nach Ort und beruflichem Bereich filtern. Die Bewerbung erfolgt direkt beim jeweiligen Arbeitgeber.</p>
+    <p class="lede">Öffentliche Stellenangebote in Hessen nach Ort und Bereich filtern — direkte Bewerbung beim Arbeitgeber.</p>
 {page_nav('../')}
 {brand_mark('../')}
   </header>

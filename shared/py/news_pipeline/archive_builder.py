@@ -67,7 +67,7 @@ def _render_day(day_iso: str, items: list[NewsItem]) -> str:
 {brand_mark('../../')}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="./">Archiv {day_iso}</a></h1>
-    <p class="lede">Regionale Meldungen dieses Tages, gesammelt aus den aktiven Quellen und nach Stadt sowie Thema lesbar.</p>
+    <p class="lede">Alle regionalen Meldungen dieses Tages aus den aktiven hessischen Quellen.</p>
 {page_nav('../../')}
   </header>
   <main class="page-shell">
@@ -123,7 +123,7 @@ def _render_index(day_iso: str, items: list[NewsItem], archive_counts: dict[str,
 {brand_mark('../')}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../archive/">Archiv</a></h1>
-    <p class="lede">Regionale Nachrichten nach Datum lesen, mit den letzten archivierten Tagesseiten und direktem Zugriff auf ältere Meldungen.</p>
+    <p class="lede">Archivierte Tagesausgaben der letzten Tage — sortiert nach Datum, Stadt und Thema.</p>
 {page_nav('../')}
   </header>
   <main class="page-shell">

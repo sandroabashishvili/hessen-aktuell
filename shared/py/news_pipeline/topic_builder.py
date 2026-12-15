@@ -152,7 +152,7 @@ def _render_index(topics: list[str], items: list[NewsItem]) -> str:
 {brand_mark('../')}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../topics/">Themenmeldungen</a></h1>
-    <p class="lede">Regionale Meldungen nach Thema lesen — von Politik, Verkehr und Polizei bis Wirtschaft, Gesundheit &amp; Soziales, Energie &amp; Umwelt, Veranstaltungen und Sicherheit.</p>
+    <p class="lede">Alle hessischen Meldungen übersichtlich nach acht Themenbereichen sortiert.</p>
 {page_nav('../')}
   </header>
   <main class="page-shell">
