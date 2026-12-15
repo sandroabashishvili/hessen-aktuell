@@ -1,9 +1,9 @@
 {
   "day_iso": "2026-12-15",
-  "generated_at_utc": "2026-12-15 15:46:17 UTC",
-  "generated_at_local": "2026-12-15 16:46:13 Europe/Berlin",
+  "generated_at_utc": "2026-12-15 16:30:08 UTC",
+  "generated_at_local": "2026-12-15 17:30:03 Europe/Berlin",
   "mode": "source_adapter_mvp",
-  "count": 56,
+  "count": 57,
   "items": [
     {
       "item_id": "stadt-kassel-aktuelles-bibl-offen",
@@ -719,6 +719,25 @@
       "topic": "Police",
       "published_date": "2026-12-13",
       "summary_status": "rss_adapter_minimal",
+      "image_rights_status": "placeholder_default",
+      "media_type": "placeholder",
+      "media_url": null,
+      "media_source": "local_placeholder",
+      "media_rights_status": "placeholder_default",
+      "image_download_allowed": false,
+      "youtube_embed_allowed": true
+    },
+    {
+      "item_id": "stadt-darmstadt-presse-wissenschaftsstadt-darmstadt-ehrt-staedtische-nachwuchskraefte-fuer-besondere-leistungen",
+      "title": "Wissenschaftsstadt Darmstadt ehrt städtische Nachwuchskräfte für besondere Leistungen",
+      "summary": "Mit 3.000 Beschäftigten und mehr als 40 Berufsfeldern gehört die Wissenschaftsstadt Darmstadt zu einem der größten Arbeitgeber der Region.",
+      "source_name": "Wissenschaftsstadt Darmstadt Presse",
+      "source_url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-ehrt-staedtische-nachwuchskraefte-fuer-besondere-leistungen",
+      "source_family": "official_city",
+      "city": "Darmstadt",
+      "topic": "Politics",
+      "published_date": "2026-12-15",
+      "summary_status": "html_adapter_minimal",
       "image_rights_status": "placeholder_default",
       "media_type": "placeholder",
       "media_url": null,
