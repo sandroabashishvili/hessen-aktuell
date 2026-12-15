@@ -1,9 +1,9 @@
 {
   "day_iso": "2026-12-15",
-  "generated_at_utc": "2026-12-15 15:09:57 UTC",
-  "generated_at_local": "2026-12-15 16:09:53 Europe/Berlin",
+  "generated_at_utc": "2026-12-15 15:26:03 UTC",
+  "generated_at_local": "2026-12-15 16:25:58 Europe/Berlin",
   "mode": "source_adapter_mvp",
-  "count": 55,
+  "count": 56,
   "items": [
     {
       "item_id": "stadt-kassel-aktuelles-bibl-offen",
@@ -719,6 +719,25 @@
       "topic": "Police",
       "published_date": "2026-12-13",
       "summary_status": "rss_adapter_minimal",
+      "image_rights_status": "placeholder_default",
+      "media_type": "placeholder",
+      "media_url": null,
+      "media_source": "local_placeholder",
+      "media_rights_status": "placeholder_default",
+      "image_download_allowed": false,
+      "youtube_embed_allowed": true
+    },
+    {
+      "item_id": "stadt-darmstadt-presse-wissenschaftsstadt-darmstadt-erhaelt-erneut-foerderzusage-aus-dem-landesprogramm-zukunft-innenstadt",
+      "title": "Wissenschaftsstadt Darmstadt erhält erneut Förderzusage aus dem Landesprogramm „Zukunft Innenstadt“",
+      "summary": "Darmstadt erhält 300.000 Euro Zuschuss. Es sollen „Hängende Gärten“ entstehen und weitere kühle Aufenthaltsorte.",
+      "source_name": "Wissenschaftsstadt Darmstadt Presse",
+      "source_url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-erhaelt-erneut-foerderzusage-aus-dem-landesprogramm-zukunft-innenstadt",
+      "source_family": "official_city",
+      "city": "Darmstadt",
+      "topic": "Politics",
+      "published_date": "2026-12-15",
+      "summary_status": "html_adapter_minimal",
       "image_rights_status": "placeholder_default",
       "media_type": "placeholder",
       "media_url": null,

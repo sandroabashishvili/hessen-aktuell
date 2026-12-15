@@ -710,12 +710,6 @@ def _classify_job(job: JobItem) -> tuple[str, str]:
     return DEFAULT_CATEGORY, DEFAULT_VISUAL_TOPIC
 
 
-def _job_ai_image_name(job: JobItem) -> str:
-    import hashlib
-    identity = (job.source_url or "").strip() or (job.item_id or "").strip() or (job.title or "").strip()
-    return f"ai_{hashlib.sha256(identity.encode('utf-8')).hexdigest()[:12]}.webp"
-
-
 def _job_image_name(
     job: JobItem,
     category: str,

@@ -372,12 +372,6 @@ def _pick_non_repeating_topic_image(
     return rotated[0]
 
 
-def _topic_image(item: NewsItem, visual_index: int | None = None) -> str | None:
-    if visual_index is not None:
-        return _topic_image_name_by_index(item.topic, visual_index)
-    return _topic_image_name(item.topic, item.item_id)
-
-
 def _topic_image_name(topic: str, stable_key: str) -> str | None:
     normalized = topic.strip().lower()
     candidates = _topic_image_candidates(normalized)
@@ -386,14 +380,6 @@ def _topic_image_name(topic: str, stable_key: str) -> str | None:
     digest = hashlib.sha1(stable_key.encode("utf-8")).hexdigest()
     index = int(digest[:8], 16) % len(candidates)
     return candidates[index]
-
-
-def _topic_image_name_by_index(topic: str, visual_index: int) -> str | None:
-    normalized = topic.strip().lower()
-    candidates = _topic_image_candidates(normalized)
-    if not candidates:
-        return None
-    return candidates[visual_index % len(candidates)]
 
 
 def _topic_image_candidates(normalized_topic: str) -> tuple[str, ...]:

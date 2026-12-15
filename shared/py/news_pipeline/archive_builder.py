@@ -9,7 +9,6 @@ from .html import (
     grouped_counts,
     head_meta,
     page_nav,
-    route_media_asset,
     site_footer,
     story_card_list,
 )

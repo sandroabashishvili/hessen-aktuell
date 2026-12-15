@@ -15,7 +15,7 @@ from .archive_builder import ArchiveBuilder
 from .city_builder import CityPageBuilder
 from .collector import collect_news_items
 from .config import HessenNewsPipelineConfig, load_config
-from .html import ITEM_IMAGE_DIR, ai_item_image_filename
+from .html import ai_item_image_filename
 from .index_builder import HomeIndexBuilder, _select_home_items
 from .models import NewsItem
 from .service_builder import ServicePageBuilder

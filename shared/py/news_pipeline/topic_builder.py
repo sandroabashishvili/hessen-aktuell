@@ -72,7 +72,6 @@ def _render_topic(topic: str, day_iso: str, items: list[NewsItem]) -> str:
     lead = items[0] if items else None
     rendered_cards = story_card_list(items, "../../")
     lead_card = rendered_cards[0] if lead else _empty_state(topic)
-    feed_items = items[1:]
     feed_cards = "\n".join(rendered_cards[1:])
     feed_section = _render_feed_section(topic, feed_cards) if feed_cards else ""
     topic_label = display_topic(topic)
