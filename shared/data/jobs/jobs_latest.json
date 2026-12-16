@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-16 08:32:11 UTC",
-  "generated_at_local": "2026-12-16 09:32:09 Europe/Berlin",
+  "generated_at_utc": "2026-12-16 16:45:58 UTC",
+  "generated_at_local": "2026-12-16 17:45:56 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 150,
+  "count": 152,
   "source_counts": {
-    "stadt-kassel-jobs": 9,
+    "stadt-kassel-jobs": 10,
     "hessen-mobil-jobs": 1,
-    "stadt-frankfurt-jobs": 77,
+    "stadt-frankfurt-jobs": 78,
     "stadt-wiesbaden-jobs": 19,
     "stadt-darmstadt-jobs": 29,
     "stadt-offenbach-jobs": 13,
@@ -1310,22 +1310,6 @@
       "first_seen": "2026-12-16"
     },
     {
-      "item_id": "hessen-mobil-jobs-14fa87ef51124b",
-      "title": "Bauingenieurin / Bauingenieur (w/m/d) für die Realisierung von Straßenbauprojekten",
-      "employer": "Hessen Mobil",
-      "location": "Darmstadt",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "",
-      "deadline": "11. Januar 2027",
-      "reference": "PB 25/22",
-      "source_name": "Hessen Mobil",
-      "source_url": "https://mobil.hessen.de/sites/mobil.hessen.de/files/2026-12/bauing-streckenbau_darmstadt_pb_25_22.pdf",
-      "source_id": "hessen-mobil-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
       "item_id": "stadt-darmstadt-jobs-450939a4aa1eea",
       "title": "Reinigungskraft (w/m/d) auf dem Waldfriedhof beim Grünflächenamt, Abteilung Friedhöfe",
       "employer": "Wissenschaftsstadt Darmstadt",
@@ -1372,6 +1356,22 @@
       "source_url": "https://karriere.darmstadt.de/Stadtplanerin-wmd-beim-Stadtplanungsamt-de-j3134.html",
       "source_id": "stadt-darmstadt-jobs",
       "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "hessen-mobil-jobs-7175290403748d",
+      "title": "Sachbearbeiterin / Sachbearbeiter (w/m/d) mit den Schwerpunkten Interne Revision",
+      "employer": "Hessen Mobil",
+      "location": "Wiesbaden (Zentrale) Bewerbungsfrist: 13.01.2027 Kennziffer: S1 24/2 S1 24_2.Interne Revision_wd (PDF/381.69 KB) Öffnet sich in einem neuen Fenster Bauingenieurin / Bauingenieur (w/m/d) für die Realisierung von Straßenbauprojekten Standort: Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "",
+      "deadline": "11. Januar 2027",
+      "reference": "PB 25/22",
+      "source_name": "Hessen Mobil",
+      "source_url": "https://mobil.hessen.de/sites/mobil.hessen.de/files/2026-12/bauing-streckenbau_darmstadt_pb_25_22.pdf",
+      "source_id": "hessen-mobil-jobs",
+      "first_seen": "2026-12-16"
     },
     {
       "item_id": "stadt-darmstadt-jobs-824ac200f2d5ab",
@@ -1499,6 +1499,22 @@
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Technischer-Angesteller-Stabsstelle-Bauen-und-Gesundheit-w-de-j11670.html",
       "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-16"
+    },
+    {
+      "item_id": "stadt-kassel-jobs-c2031602ecece4",
+      "title": "Bauleiter/in bzw. Planer/in für Elektrotechnik (w/m/d)",
+      "employer": "Stadt Kassel",
+      "location": "Kassel",
+      "employment_type": "Vollzeit/Teilzeit",
+      "contract_type": "unbefristet",
+      "pay_grade": "",
+      "department": "Amt Hochbau und Gebäudebewirtschaftung",
+      "deadline": "17. Januar 2027",
+      "reference": "",
+      "source_name": "Stadt Kassel",
+      "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Bauleiterin-bzw.Planerin-Bauleiter-bzw.Planer-fuer-Elektrotechnik-w-m-d-65-.php",
+      "source_id": "stadt-kassel-jobs",
       "first_seen": "2026-12-16"
     },
     {
@@ -2060,6 +2076,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Kanalbetriebsarbeiterin-wmd-de-j11161.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-6eedfd789ad988",
+      "title": "Leiter :in (w/m/d) Verwaltung und Betrieb des Historischen Museums Frankfurt (Amtsrätin :Amtsrat)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Historisches Museum",
+      "deadline": "",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-wmd-Verwaltung-und-Betrieb-des-Historischen-Muse-de-j11681.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-16"
     },
     {
       "item_id": "stadt-frankfurt-jobs-c7c01a26eac635",
