@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-17 08:33:00 UTC",
-  "generated_at_local": "2026-12-17 09:32:58 Europe/Berlin",
+  "generated_at_utc": "2026-12-17 16:45:03 UTC",
+  "generated_at_local": "2026-12-17 17:45:01 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 156,
+  "count": 166,
   "source_counts": {
     "stadt-kassel-jobs": 10,
     "hessen-mobil-jobs": 1,
-    "stadt-frankfurt-jobs": 82,
+    "stadt-frankfurt-jobs": 90,
     "stadt-wiesbaden-jobs": 20,
     "stadt-darmstadt-jobs": 28,
-    "stadt-offenbach-jobs": 13,
+    "stadt-offenbach-jobs": 15,
     "stadt-giessen-jobs": 2
   },
   "items": [
@@ -171,22 +171,6 @@
       "source_name": "Stadt Kassel",
       "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-die-Abteilung-Umweltplanung-w-m-d-67-.php",
       "source_id": "stadt-kassel-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
-      "item_id": "stadt-offenbach-jobs-ab161257f472ba",
-      "title": "Forstwirt*in Stadtwald Offenbach (m/w/d)",
-      "employer": "Stadt Offenbach am Main",
-      "location": "Offenbach",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "TVöD 8",
-      "department": "Wirtschaftsförderung und Liegenschaften",
-      "deadline": "20.12.2026",
-      "reference": "",
-      "source_name": "Stadt Offenbach",
-      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2183&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs",
       "first_seen": "2026-12-15"
     },
     {
@@ -958,6 +942,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-eb11cc467894f3",
+      "title": "Sachbearbeiter :in Bestattungskosten (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugend- und Sozialamt",
+      "deadline": "06.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Bestattungskosten-wmd-de-j11584.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-2d1852cba8dbbe",
       "title": "Technische:n Angestellte:n (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -972,6 +972,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Technischen-Angestellten-wmd-de-j11608.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-73ab4d9736c161",
+      "title": "Assistent :in der Abteilungsleitung (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Straßenverkehrsamt",
+      "deadline": "08.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Assistent-in-der-Abteilungsleitung-wmd-de-j11641.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
     },
     {
       "item_id": "stadt-frankfurt-jobs-c81b8dd92b10a7",
@@ -1214,6 +1230,38 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-offenbach-jobs-ab161257f472ba",
+      "title": "Forstwirt*in Stadtwald Offenbach (m/w/d)",
+      "employer": "Stadt Offenbach am Main",
+      "location": "Offenbach",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "TVöD 8",
+      "department": "Wirtschaftsförderung und Liegenschaften",
+      "deadline": "10.01.2027",
+      "reference": "",
+      "source_name": "Stadt Offenbach",
+      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2183&site=stellenbeschreibung",
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-offenbach-jobs-bf6f5c3fc9e2df",
+      "title": "Mitarbeiter*in Beschaffung und Organisation (m/w/d)",
+      "employer": "Stadt Offenbach am Main",
+      "location": "Offenbach",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "TVöD 8",
+      "department": "Stadtgesundheitsamt",
+      "deadline": "10.01.2027",
+      "reference": "",
+      "source_name": "Stadt Offenbach",
+      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2199&site=stellenbeschreibung",
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
       "item_id": "stadt-offenbach-jobs-f40bc1789837ee",
       "title": "Sachbearbeiter*in Innenrevision und Steuerrecht (m/w/d)",
       "employer": "Stadt Offenbach am Main",
@@ -1374,6 +1422,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-99f017f6785dd9",
+      "title": "Sachbearbeiter :innen Hilfen zur Gesundheit (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugend- und Sozialamt",
+      "deadline": "13.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-innen-Hilfen-zur-Gesundheit-wmd-de-j11687.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-7b4ff844b6081a",
       "title": "Technischer Objektkoordinator: in Fachrichtung Hochbau (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1438,6 +1502,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-67285d9d3e5a73",
+      "title": "Ingenieur :in als Anlagenbetreiber :in für Elektrotechnik (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Bau und Immobilien",
+      "deadline": "15.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Ingenieur-in-als-Anlagenbetreiber-in-fuer-Elektrotechnik-w-de-j11656.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-befa7c3adb7588",
       "title": "Fachgruppenleiter: innen Haushalt und Finanzcontrolling (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1452,6 +1532,38 @@
       "source_url": "https://stadtfrankfurtjobs.de/Fachgruppenleiter-innen-Haushalt-und-Finanzcontrolling-wmd-de-j11650.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-9dedd063cccf2d",
+      "title": "Gärtner: in Bezirk Mitte Schwerpunkt Bewässerungstechnik (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Grünflächenamt",
+      "deadline": "17.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Gaertner-in-Bezirk-Mitte-Schwerpunkt-Bewaesserungstechnik--de-j11652.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-2ebe02d18dfa3c",
+      "title": "Gärtner: in für anspruchsvolle gärtnerische Arbeiten (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Grünflächenamt",
+      "deadline": "17.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Gaertner-in-fuer-anspruchsvolle-gaertnerische-Arbeiten-wmd-de-j11694.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
     },
     {
       "item_id": "stadt-frankfurt-jobs-a800a1d479ad99",
@@ -1562,6 +1674,22 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Personalsachbearbeiter-in-wmd-de-j11432.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-b73440da552f58",
+      "title": "Stellvertretende :n Leiter :in IT-Finanzen Grundlagen und Anwendungen (Oberamtsrätin:Oberamtsrat) (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r, Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Kassen- und Steueramt",
+      "deadline": "21.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Stellvertretende-n-Leiter-in-IT-Finanzen-Grundlagen-und-An-de-j11674.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-17"
     },
@@ -1691,6 +1819,38 @@
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Stellenbewerterin-wmd-de-j11541.html",
       "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
+      "item_id": "stadt-offenbach-jobs-db3148eea2be84",
+      "title": "Ausbildung Brandmeister*innen / Laufbahn des mittleren feuerwehrtechnischen Dienstes (m/w/d)",
+      "employer": "Stadt Offenbach am Main",
+      "location": "Offenbach",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "A 7 HBesO",
+      "department": "Feuerwehr",
+      "deadline": "31.01.2027",
+      "reference": "",
+      "source_name": "Stadt Offenbach",
+      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2201&site=stellenbeschreibung",
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
+      "item_id": "stadt-offenbach-jobs-78e364129405b8",
+      "title": "Ausbildung Brandoberinspektoranwärter*innen / Laufbahn des gehobenen feuerwehrtechnischen Dienstes (m/w/d)",
+      "employer": "Stadt Offenbach am Main",
+      "location": "Offenbach",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "AW A 9 g.D.",
+      "department": "Feuerwehr",
+      "deadline": "31.01.2027",
+      "reference": "",
+      "source_name": "Stadt Offenbach",
+      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2202&site=stellenbeschreibung",
+      "source_id": "stadt-offenbach-jobs",
       "first_seen": "2026-12-17"
     },
     {
@@ -2254,6 +2414,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-adae1b75f39337",
+      "title": "Stellvertretende Revierleiter:in Exotarium (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Zoologischer Garten Frankfurt",
+      "deadline": "",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Stellvertretende-Revierleiterin-Exotarium-wmd-de-j11672.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-f8ae788f8c2a34",
       "title": "Studierende (w/m/d) der Sozialen Arbeit/Sozialpädagogik im Praxissemester Inobhutnahmeeinrichtungen",
       "employer": "Stadt Frankfurt am Main",
@@ -2395,22 +2571,6 @@
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/staedtische-Verkehrspolizistinnen-wmd-de-j742.html",
       "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
-      "item_id": "stadt-offenbach-jobs-ad5557de94d60e",
-      "title": "IT-Systemadministrator*innen Schwerpunkt Clientmanagement (m/w/d)",
-      "employer": "Stadt Offenbach am Main",
-      "location": "Offenbach",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "TVöD 11",
-      "department": "Hauptamt",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Offenbach",
-      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2016&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs",
       "first_seen": "2026-12-15"
     },
     {
