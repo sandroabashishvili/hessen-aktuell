@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-18 08:33:51 UTC",
-  "generated_at_local": "2026-12-18 09:33:49 Europe/Berlin",
+  "generated_at_utc": "2026-12-18 16:45:20 UTC",
+  "generated_at_local": "2026-12-18 17:45:19 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 173,
+  "count": 182,
   "source_counts": {
-    "stadt-kassel-jobs": 10,
+    "stadt-kassel-jobs": 12,
     "hessen-mobil-jobs": 1,
-    "stadt-frankfurt-jobs": 90,
+    "stadt-frankfurt-jobs": 97,
     "stadt-wiesbaden-jobs": 19,
     "stadt-darmstadt-jobs": 30,
     "stadt-offenbach-jobs": 15,
@@ -574,6 +574,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-ead112bc7d247b",
+      "title": "Sachbearbeiter :in Geodaten-Projekte (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Grünflächenamt",
+      "deadline": "03.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Geodaten-Projekte-wmd-de-j11424.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-18"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-862fd6ce071ff8",
       "title": "Sachbearbeiter :in Rechnungsführung und Buchhaltung (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -958,6 +974,22 @@
       "first_seen": "2026-12-17"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-9f4088f99c7705",
+      "title": "Stellvertretende :n Leiter :in der Stabsstelle Kirchliche Angelegenheiten (Amtsrätin:Amtsrat) (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Kassen- und Steueramt",
+      "deadline": "06.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Stellvertretende-n-Leiter-in-der-Stabsstelle-Kirchliche-An-de-j11619.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-18"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-2d1852cba8dbbe",
       "title": "Technische:n Angestellte:n (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1150,6 +1182,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-07f0b0049ec2f8",
+      "title": "Leiter :in (w/m/d) der Abteilung Finanzen und Controlling",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r, Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugend- und Sozialamt",
+      "deadline": "10.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-wmd-der-Abteilung-Finanzen-und-Controlling-de-j11592.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-18"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-9d6927f2384c78",
       "title": "Leiter :in der Abteilung Finanz- und Rechnungswesen (Magistratsoberätin:Magistratsoberrat) (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1326,6 +1374,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-kassel-jobs-0c54fc53f1b9a7",
+      "title": "Leiter/in Abteilung Betrieb der Kindertagesbetreuung (w/m/d)",
+      "employer": "Stadt Kassel",
+      "location": "Kassel",
+      "employment_type": "Vollzeit/Teilzeit",
+      "contract_type": "unbefristet",
+      "pay_grade": "",
+      "department": "Amt Kindertagesbetreuung Kassel",
+      "deadline": "10. Januar 2027",
+      "reference": "",
+      "source_name": "Stadt Kassel",
+      "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-die-Abteilung-Betrieb-der-Kindertagesbetreuung-w-m-d-59-.php",
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-18"
+    },
+    {
       "item_id": "stadt-offenbach-jobs-ab161257f472ba",
       "title": "Forstwirt*in Stadtwald Offenbach (m/w/d)",
       "employer": "Stadt Offenbach am Main",
@@ -1470,10 +1534,26 @@
       "first_seen": "2026-12-15"
     },
     {
-      "item_id": "hessen-mobil-jobs-7175290403748d",
-      "title": "Sachbearbeiterin / Sachbearbeiter (w/m/d) mit den Schwerpunkten Interne Revision",
+      "item_id": "stadt-frankfurt-jobs-6db1a713b84fac",
+      "title": "Sozialarbeiter:in oder Sozialpädagogin:Sozialpädagoge (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Gesundheitsamt",
+      "deadline": "11.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sozialarbeiterin-oder-SozialpaedagoginSozialpaedagoge-wmd-de-j11564.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-18"
+    },
+    {
+      "item_id": "hessen-mobil-jobs-a96506923da9e0",
+      "title": "Bauaufseherin / Bauaufseher oder Technikerin / Techniker (w/m/d) als Bauwartin / Bauwart",
       "employer": "Hessen Mobil",
-      "location": "Wiesbaden (Zentrale) Bewerbungsfrist: 13.01.2027 Kennziffer: S1 24/2 S1 24_2.Interne Revision_wd (PDF/381.69 KB) Öffnet sich in einem neuen Fenster Bauingenieurin / Bauingenieur (w/m/d) für die Realisierung von Straßenbauprojekten Standort: Darmstadt",
+      "location": "Straßenmeisterei Gersfeld, Hünfeld und Neuhof (im Verbund) Bewerbungsfrist: 10. Januar 2027 Kennziffer: UI 26/39 UI 26/39_Bauaufseherin / Bauaufseher oder Technikerin / Techniker (w/m/d) als Bauwartin / Bauwart (PDF/313.29 KB) Öffnet sich in einem neuen Fenster Sachbearbeiterin / Sachbearbeiter (w/m/d) mit den Schwerpunkten Interne Revision ... und Organisationsentwicklung Standort: Wiesbaden (Zentrale) Bewerbungsfrist: 13.01.2027 Kennziffer: S1 24/2 S1 24_2.Interne Revision_wd (PDF/381.69 KB) Öffnet sich in einem neuen Fenster Bauingenieurin / Bauingenieur (w/m/d) für die Realisierung von Straßenbauprojekten Standort: Darmstadt",
       "employment_type": "",
       "contract_type": "",
       "pay_grade": "",
@@ -1483,7 +1563,7 @@
       "source_name": "Hessen Mobil",
       "source_url": "https://mobil.hessen.de/sites/mobil.hessen.de/files/2026-12/bauing-streckenbau_darmstadt_pb_25_22.pdf",
       "source_id": "hessen-mobil-jobs",
-      "first_seen": "2026-12-16"
+      "first_seen": "2026-12-18"
     },
     {
       "item_id": "stadt-darmstadt-jobs-824ac200f2d5ab",
@@ -1774,6 +1854,22 @@
       "first_seen": "2026-12-16"
     },
     {
+      "item_id": "stadt-kassel-jobs-e8aebe9727598d",
+      "title": "Sachbearbeiter/in für den Bereich Jugendhilfeplanung (w/m/d)",
+      "employer": "Stadt Kassel",
+      "location": "Kassel",
+      "employment_type": "Vollzeit/Teilzeit",
+      "contract_type": "unbefristet",
+      "pay_grade": "",
+      "department": "Jugendamt",
+      "deadline": "17. Januar 2027",
+      "reference": "",
+      "source_name": "Stadt Kassel",
+      "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sachbearbeiterin-Sachbearbeiter-fuer-den-Bereich-Jugendhilfeplanung-w-m-d-51-.php",
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-18"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-979da7eb3e6c8b",
       "title": "Leiter:in des Referats technische Prüfungen (Hochbau)",
       "employer": "Stadt Frankfurt am Main",
@@ -1788,6 +1884,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Leiterin-des-Referats-technische-Pruefungen-Hochbau-de-j11680.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-16"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-fabda5403ef5f1",
+      "title": "Leiter:in des Referats technische Prüfungen (Tiefbau)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Revisionsamt",
+      "deadline": "18.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Leiterin-des-Referats-technische-Pruefungen-Tiefbau-de-j11682.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-18"
     },
     {
       "item_id": "stadt-frankfurt-jobs-61af1058866621",
@@ -1822,6 +1934,22 @@
       "first_seen": "2026-12-17"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-08cdd9695274d8",
+      "title": "Landschaftsarchitekt :in Projektsteuerung Kinderspielanlagen (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Grünflächenamt",
+      "deadline": "24.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Landschaftsarchitekt-in-Projektsteuerung-Kinderspielanlage-de-j11697.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-18"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-b8d76067245de4",
       "title": "Leiter: in Haushalt und Controlling (Amtsrat:Amtsrätin) (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1836,6 +1964,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-Haushalt-und-Controlling-AmtsratAmtsraetin-wmd-de-j11657.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-937af6418a3b8d",
+      "title": "Leiter:in der Sachrate Ausschreibungen (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Grünflächenamt",
+      "deadline": "24.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Leiterin-der-Sachrate-Ausschreibungen-wmd-de-j11677.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-18"
     },
     {
       "item_id": "stadt-frankfurt-jobs-82a6437048c47c",
