@@ -92,8 +92,8 @@ def _render_home(day_iso: str, all_items: list[NewsItem], items: list[NewsItem])
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {head_meta(
-    title="Hessen Aktuell | Regionale Nachrichten",
-    description="Hessen Aktuell bündelt regionale Meldungen aus Kassel, Frankfurt, Darmstadt, Wiesbaden und Hessen.",
+    title="Hessen Aktuell | Nachrichten & Öffentliche Jobs",
+    description="Regionale Meldungen (8 Themen) und öffentliche Stellenangebote aus Kassel, Frankfurt, Wiesbaden, Darmstadt und Hessen – kompakt & ohne Paywall.",
     prefix="./",
     canonical_path="/",
 )}
