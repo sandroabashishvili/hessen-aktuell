@@ -129,7 +129,11 @@ const applyJobFilters = ({ resetPage = false, scrollToResults = false } = {}) =>
   const sortMode = jobSort?.value || "default";
 
   const orderedCards = [...jobCards].sort((a, b) => {
-    if (sortMode === "deadline") {
+    if (sortMode === "default") {
+      const fa = a.dataset.jobFirstSeen || "0000-00-00";
+      const fb = b.dataset.jobFirstSeen || "0000-00-00";
+      if (fa !== fb) return fb.localeCompare(fa);
+    } else if (sortMode === "deadline") {
       const da = a.dataset.jobDeadline || "9999-12-31";
       const db = b.dataset.jobDeadline || "9999-12-31";
       if (da !== db) return da.localeCompare(db);

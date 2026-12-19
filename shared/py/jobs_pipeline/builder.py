@@ -420,9 +420,14 @@ def _render_page(
 def _decorate_jobs(
     jobs: list[JobItem],
 ) -> list[tuple[JobItem, str, str, str, int]]:
+    ordered = sorted(
+        enumerate(jobs),
+        key=lambda pair: (pair[1].first_seen or "", -pair[0]),
+        reverse=True,
+    )
     return [
-        (job, *_classify_job(job), _job_city_label(job.location), index)
-        for index, job in enumerate(jobs)
+        (job, *_classify_job(job), _job_city_label(job.location), new_index)
+        for new_index, (_orig_idx, job) in enumerate(ordered)
     ]
 
 
