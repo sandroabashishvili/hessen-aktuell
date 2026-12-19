@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-18 17:30:10 UTC",
-  "generated_at_local": "2026-12-18 18:30:07 Europe/Berlin",
+  "generated_at_utc": "2026-12-18 21:09:11 UTC",
+  "generated_at_local": "2026-12-18 22:09:09 Europe/Berlin",
   "mode": "official_source_adapters",
   "count": 182,
   "source_counts": {
@@ -2094,38 +2094,6 @@
       "first_seen": "2026-12-17"
     },
     {
-      "item_id": "stadt-offenbach-jobs-db3148eea2be84",
-      "title": "Ausbildung Brandmeister*innen / Laufbahn des mittleren feuerwehrtechnischen Dienstes (m/w/d)",
-      "employer": "Stadt Offenbach am Main",
-      "location": "Offenbach",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "A 7 HBesO",
-      "department": "Feuerwehr",
-      "deadline": "31.01.2027",
-      "reference": "",
-      "source_name": "Stadt Offenbach",
-      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2201&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs",
-      "first_seen": "2026-12-17"
-    },
-    {
-      "item_id": "stadt-offenbach-jobs-78e364129405b8",
-      "title": "Ausbildung Brandoberinspektoranwärter*innen / Laufbahn des gehobenen feuerwehrtechnischen Dienstes (m/w/d)",
-      "employer": "Stadt Offenbach am Main",
-      "location": "Offenbach",
-      "employment_type": "",
-      "contract_type": "",
-      "pay_grade": "AW A 9 g.D.",
-      "department": "Feuerwehr",
-      "deadline": "31.01.2027",
-      "reference": "",
-      "source_name": "Stadt Offenbach",
-      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2202&site=stellenbeschreibung",
-      "source_id": "stadt-offenbach-jobs",
-      "first_seen": "2026-12-17"
-    },
-    {
       "item_id": "stadt-offenbach-jobs-9cadce05f4aa36",
       "title": "Ausbildung Fachinformatiker*in Systemintegration (m/w/d)",
       "employer": "Stadt Offenbach am Main",
@@ -2252,6 +2220,38 @@
       "source_url": "https://karriere.darmstadt.de/Fachoberschulpraktikum-Form-A-Wirtschaft-Verwaltung-wmd-de-j3070.html",
       "source_id": "stadt-darmstadt-jobs",
       "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-offenbach-jobs-db3148eea2be84",
+      "title": "Ausbildung Brandmeister*innen / Laufbahn des mittleren feuerwehrtechnischen Dienstes (m/w/d)",
+      "employer": "Stadt Offenbach am Main",
+      "location": "Offenbach",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "A 7 HBesO",
+      "department": "Feuerwehr",
+      "deadline": "25.04.2027",
+      "reference": "",
+      "source_name": "Stadt Offenbach",
+      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2201&site=stellenbeschreibung",
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-17"
+    },
+    {
+      "item_id": "stadt-offenbach-jobs-78e364129405b8",
+      "title": "Ausbildung Brandoberinspektoranwärter*innen / Laufbahn des gehobenen feuerwehrtechnischen Dienstes (m/w/d)",
+      "employer": "Stadt Offenbach am Main",
+      "location": "Offenbach",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "AW A 9 g.D.",
+      "department": "Feuerwehr",
+      "deadline": "25.04.2027",
+      "reference": "",
+      "source_name": "Stadt Offenbach",
+      "source_url": "https://karriere.offenbach.de/index.php?stellenid=2202&site=stellenbeschreibung",
+      "source_id": "stadt-offenbach-jobs",
+      "first_seen": "2026-12-17"
     },
     {
       "item_id": "stadt-offenbach-jobs-94e6535c7aa397",
