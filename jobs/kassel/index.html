@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../../shared/assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="../../manifest.webmanifest">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Jobs in Kassel – Öffentlicher Dienst & Stellenangebote | Hessen Aktuell", "description": "Aktuelle Stellenangebote im öffentlichen Dienst in Kassel aus offiziellen Arbeitgeberportalen: Verwaltung, IT, Gesundheit, Bau und Kultur mit direktem Bewerbungslink.", "url": "https://sandro-abashishvili.de/hessen-aktuell/jobs/kassel/", "mainEntity": {"@type": "ItemList", "numberOfItems": 11, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Leiterin/Leiter für die Abteilung Umweltplanung (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-die-Abteilung-Umweltplanung-w-m-d-67-.php"}, {"@type": "ListItem", "position": 2, "name": "Leiter/in Sachgebiet Objektplanung und Innenräume (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-das-Sachgebiet-Objektplanung-und-Innenraeume-w-m-d-65-.php"}, {"@type": "ListItem", "position": 3, "name": "Sozialarb./Sozialpäd. Eingliederungshilfe (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sozialarbeiterin-bzw.Sozialpaedagogin-Sozialarbeiter-bzw.Sozialpaedagogen-fuer-den-Bereich-Eingliederungshilfe-w-m-d-51-.php"}, {"@type": "ListItem", "position": 4, "name": "Sozialarb./Sozialpäd. Tagesgruppe Süd (w)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sozialarbeiterin-bzw.eine-Sozialpaedagogin-fuer-die-Tagesgruppe-Sued-w-51-.php"}, {"@type": "ListItem", "position": 5, "name": "Stellv. Leitung Kindertagesstätte Landaustraße (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Stellvertretende-Leitung-fuer-die-Kindertagesstaette-Landaustrasse-w-m-d-59-.php"}, {"@type": "ListItem", "position": 6, "name": "Stellvertretende Leitung für den Hort Niederzwehren (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Stellvertretende-Leitung-fuer-den-Hort-Niederzwehren-w-m-d-59-.php"}, {"@type": "ListItem", "position": 7, "name": "Sachbearbeiterin/Sachbearbeiter Finanzwesen (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sachbearbeiterin-Sachbearbeiter-Finanzwesen-w-m-d-59.php"}, {"@type": "ListItem", "position": 8, "name": "Fachärztin/Facharzt bzw. Ärztin/Arzt (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Fachaerztin-Facharzt-fuer-Kinder-und-Jugendmedizin-oder-Aerztin-Arzt-mit-Erfahrung-im-Bereich-der-Kinder-und-Jugendmedizin-w-m-d-53-.php"}, {"@type": "ListItem", "position": 9, "name": "Leiter/in Abteilung Betrieb der Kindertagesbetreuung (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-die-Abteilung-Betrieb-der-Kindertagesbetreuung-w-m-d-59-.php"}, {"@type": "ListItem", "position": 10, "name": "Bauleiter/in bzw. Planer/in für Elektrotechnik (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Bauleiterin-bzw.Planerin-Bauleiter-bzw.Planer-fuer-Elektrotechnik-w-m-d-65-.php"}, {"@type": "ListItem", "position": 11, "name": "Sachbearbeiter/in für den Bereich Jugendhilfeplanung (w/m/d)", "url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sachbearbeiterin-Sachbearbeiter-fuer-den-Bereich-Jugendhilfeplanung-w-m-d-51-.php"}]}}</script>
-  <link rel="stylesheet" href="../../shared/css/styles.css?v=20261215f">
+  <link rel="stylesheet" href="../../shared/css/styles.css?v=20261219a">
 </head>
 <body data-page="jobs-city">
   <header class="site-header">
@@ -129,6 +129,14 @@
 
         </select>
       </label>
+      <label>
+        <span>Sortierung</span>
+        <select id="job-sort">
+          <option value="default">Neueste zuerst</option>
+          <option value="deadline">Frist bald ablaufend</option>
+          <option value="title">Titel (A–Z)</option>
+        </select>
+      </label>
       <button id="job-filter-reset" class="jobs-filter-reset" type="button">Zurücksetzen</button>
     </section>
 
@@ -143,7 +151,10 @@
         <article class="story-card job-card"
           data-job-city="kassel"
           data-job-category="natur &amp; handwerk"
-          data-job-search="leiterin/leiter fur die abteilung umweltplanung (w/m/d) stadt kassel kassel umwelt- und gartenamt natur &amp; handwerk">
+          data-job-search="leiterin/leiter fur die abteilung umweltplanung (w/m/d) stadt kassel kassel umwelt- und gartenamt natur &amp; handwerk"
+          data-job-title="leiterin/leiter fur die abteilung umweltplanung (w/m/d)"
+          data-job-deadline="2026-12-20"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-die-Abteilung-Umweltplanung-w-m-d-67-.php" rel="nofollow noopener" target="_blank" aria-label="Leiterin/Leiter für die Abteilung Umweltplanung (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-natur-handwerk.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -161,7 +172,10 @@
         <article class="story-card job-card"
           data-job-city="kassel"
           data-job-category="weitere bereiche"
-          data-job-search="leiter/in sachgebiet objektplanung und innenraume (w/m/d) stadt kassel kassel amt fur hochbau und gebaudebewirtschaftung weitere bereiche">
+          data-job-search="leiter/in sachgebiet objektplanung und innenraume (w/m/d) stadt kassel kassel amt fur hochbau und gebaudebewirtschaftung weitere bereiche"
+          data-job-title="leiter/in sachgebiet objektplanung und innenraume (w/m/d)"
+          data-job-deadline="2026-12-31"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-das-Sachgebiet-Objektplanung-und-Innenraeume-w-m-d-65-.php" rel="nofollow noopener" target="_blank" aria-label="Leiter/in Sachgebiet Objektplanung und Innenräume (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -179,7 +193,10 @@
         <article class="story-card job-card"
           data-job-city="kassel"
           data-job-category="gesundheit &amp; soziales"
-          data-job-search="sozialarb./sozialpad. eingliederungshilfe (w/m/d) stadt kassel kassel jugendamt gesundheit &amp; soziales">
+          data-job-search="sozialarb./sozialpad. eingliederungshilfe (w/m/d) stadt kassel kassel jugendamt gesundheit &amp; soziales"
+          data-job-title="sozialarb./sozialpad. eingliederungshilfe (w/m/d)"
+          data-job-deadline="2026-12-31"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sozialarbeiterin-bzw.Sozialpaedagogin-Sozialarbeiter-bzw.Sozialpaedagogen-fuer-den-Bereich-Eingliederungshilfe-w-m-d-51-.php" rel="nofollow noopener" target="_blank" aria-label="Sozialarb./Sozialpäd. Eingliederungshilfe (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-gesundheit-soziales.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -197,7 +214,10 @@
         <article class="story-card job-card"
           data-job-city="kassel"
           data-job-category="gesundheit &amp; soziales"
-          data-job-search="sozialarb./sozialpad. tagesgruppe sud (w) stadt kassel kassel jugendamt gesundheit &amp; soziales">
+          data-job-search="sozialarb./sozialpad. tagesgruppe sud (w) stadt kassel kassel jugendamt gesundheit &amp; soziales"
+          data-job-title="sozialarb./sozialpad. tagesgruppe sud (w)"
+          data-job-deadline="2026-12-31"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sozialarbeiterin-bzw.eine-Sozialpaedagogin-fuer-die-Tagesgruppe-Sued-w-51-.php" rel="nofollow noopener" target="_blank" aria-label="Sozialarb./Sozialpäd. Tagesgruppe Süd (w) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-gesundheit-soziales-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -215,7 +235,10 @@
         <article class="story-card job-card"
           data-job-city="kassel"
           data-job-category="gesundheit &amp; soziales"
-          data-job-search="stellv. leitung kindertagesstatte landaustrasse (w/m/d) stadt kassel kassel amt kindertagesbetreuung kassel gesundheit &amp; soziales">
+          data-job-search="stellv. leitung kindertagesstatte landaustrasse (w/m/d) stadt kassel kassel amt kindertagesbetreuung kassel gesundheit &amp; soziales"
+          data-job-title="stellv. leitung kindertagesstatte landaustrasse (w/m/d)"
+          data-job-deadline="2027-01-03"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Stellvertretende-Leitung-fuer-die-Kindertagesstaette-Landaustrasse-w-m-d-59-.php" rel="nofollow noopener" target="_blank" aria-label="Stellv. Leitung Kindertagesstätte Landaustraße (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-gesundheit-soziales.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -233,7 +256,10 @@
         <article class="story-card job-card"
           data-job-city="kassel"
           data-job-category="verwaltung &amp; organisation"
-          data-job-search="stellvertretende leitung fur den hort niederzwehren (w/m/d) stadt kassel kassel amt kindertagesbetreuung kassel verwaltung &amp; organisation">
+          data-job-search="stellvertretende leitung fur den hort niederzwehren (w/m/d) stadt kassel kassel amt kindertagesbetreuung kassel verwaltung &amp; organisation"
+          data-job-title="stellvertretende leitung fur den hort niederzwehren (w/m/d)"
+          data-job-deadline="2027-01-03"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Stellvertretende-Leitung-fuer-den-Hort-Niederzwehren-w-m-d-59-.php" rel="nofollow noopener" target="_blank" aria-label="Stellvertretende Leitung für den Hort Niederzwehren (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -251,7 +277,10 @@
         <article class="story-card job-card"
           data-job-city="kassel"
           data-job-category="verwaltung &amp; organisation"
-          data-job-search="sachbearbeiterin/sachbearbeiter finanzwesen (w/m/d) stadt kassel kassel amt kindertagesbetreuung kassel verwaltung &amp; organisation">
+          data-job-search="sachbearbeiterin/sachbearbeiter finanzwesen (w/m/d) stadt kassel kassel amt kindertagesbetreuung kassel verwaltung &amp; organisation"
+          data-job-title="sachbearbeiterin/sachbearbeiter finanzwesen (w/m/d)"
+          data-job-deadline="2027-01-08"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sachbearbeiterin-Sachbearbeiter-Finanzwesen-w-m-d-59.php" rel="nofollow noopener" target="_blank" aria-label="Sachbearbeiterin/Sachbearbeiter Finanzwesen (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -269,7 +298,10 @@
         <article class="story-card job-card"
           data-job-city="kassel"
           data-job-category="gesundheit &amp; soziales"
-          data-job-search="facharztin/facharzt bzw. arztin/arzt (w/m/d) stadt kassel kassel gesundheitsamt region kassel gesundheit &amp; soziales">
+          data-job-search="facharztin/facharzt bzw. arztin/arzt (w/m/d) stadt kassel kassel gesundheitsamt region kassel gesundheit &amp; soziales"
+          data-job-title="facharztin/facharzt bzw. arztin/arzt (w/m/d)"
+          data-job-deadline="2027-01-10"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Fachaerztin-Facharzt-fuer-Kinder-und-Jugendmedizin-oder-Aerztin-Arzt-mit-Erfahrung-im-Bereich-der-Kinder-und-Jugendmedizin-w-m-d-53-.php" rel="nofollow noopener" target="_blank" aria-label="Fachärztin/Facharzt bzw. Ärztin/Arzt (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-gesundheit-soziales-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -287,7 +319,10 @@
         <article class="story-card job-card" hidden
           data-job-city="kassel"
           data-job-category="weitere bereiche"
-          data-job-search="leiter/in abteilung betrieb der kindertagesbetreuung (w/m/d) stadt kassel kassel amt kindertagesbetreuung kassel weitere bereiche">
+          data-job-search="leiter/in abteilung betrieb der kindertagesbetreuung (w/m/d) stadt kassel kassel amt kindertagesbetreuung kassel weitere bereiche"
+          data-job-title="leiter/in abteilung betrieb der kindertagesbetreuung (w/m/d)"
+          data-job-deadline="2027-01-10"
+          data-job-first-seen="2026-12-18">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Leiterin-Leiter-fuer-die-Abteilung-Betrieb-der-Kindertagesbetreuung-w-m-d-59-.php" rel="nofollow noopener" target="_blank" aria-label="Leiter/in Abteilung Betrieb der Kindertagesbetreuung (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -305,7 +340,10 @@
         <article class="story-card job-card" hidden
           data-job-city="kassel"
           data-job-category="weitere bereiche"
-          data-job-search="bauleiter/in bzw. planer/in fur elektrotechnik (w/m/d) stadt kassel kassel amt hochbau und gebaudebewirtschaftung weitere bereiche">
+          data-job-search="bauleiter/in bzw. planer/in fur elektrotechnik (w/m/d) stadt kassel kassel amt hochbau und gebaudebewirtschaftung weitere bereiche"
+          data-job-title="bauleiter/in bzw. planer/in fur elektrotechnik (w/m/d)"
+          data-job-deadline="2027-01-17"
+          data-job-first-seen="2026-12-16">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Bauleiterin-bzw.Planerin-Bauleiter-bzw.Planer-fuer-Elektrotechnik-w-m-d-65-.php" rel="nofollow noopener" target="_blank" aria-label="Bauleiter/in bzw. Planer/in für Elektrotechnik (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -323,7 +361,10 @@
         <article class="story-card job-card" hidden
           data-job-city="kassel"
           data-job-category="gesundheit &amp; soziales"
-          data-job-search="sachbearbeiter/in fur den bereich jugendhilfeplanung (w/m/d) stadt kassel kassel jugendamt gesundheit &amp; soziales">
+          data-job-search="sachbearbeiter/in fur den bereich jugendhilfeplanung (w/m/d) stadt kassel kassel jugendamt gesundheit &amp; soziales"
+          data-job-title="sachbearbeiter/in fur den bereich jugendhilfeplanung (w/m/d)"
+          data-job-deadline="2027-01-17"
+          data-job-first-seen="2026-12-18">
           <a class="story-media story-media-generated job-media" href="https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Sachbearbeiterin-Sachbearbeiter-fuer-den-Bereich-Jugendhilfeplanung-w-m-d-51-.php" rel="nofollow noopener" target="_blank" aria-label="Sachbearbeiter/in für den Bereich Jugendhilfeplanung (w/m/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-gesundheit-soziales.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -340,9 +381,11 @@
       </div>
       <p class="jobs-empty" id="jobs-empty" hidden>Zurzeit sind keine automatisch erfassten Stellen in Kassel verfügbar. Bitte prüfen Sie später erneut die Übersicht.</p>
       <nav class="jobs-pagination" id="job-pagination" aria-label="Seitennavigation">
+        <button id="job-page-first" type="button" aria-label="Erste Seite">« Erste</button>
         <button id="job-page-prev" type="button">← Zurück</button>
         <span id="job-page-status">Seite 1</span>
         <button id="job-page-next" type="button">Weiter →</button>
+        <button id="job-page-last" type="button" aria-label="Letzte Seite">Letzte »</button>
       </nav>
     </section>
 

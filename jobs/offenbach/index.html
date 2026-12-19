@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../../shared/assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="../../manifest.webmanifest">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Jobs in Offenbach – Öffentlicher Dienst & Stellenangebote | Hessen Aktuell", "description": "Aktuelle Stellenangebote im öffentlichen Dienst in Offenbach aus offiziellen Arbeitgeberportalen: Verwaltung, IT, Gesundheit, Bau und Kultur mit direktem Bewerbungslink.", "url": "https://sandro-abashishvili.de/hessen-aktuell/jobs/offenbach/", "mainEntity": {"@type": "ItemList", "numberOfItems": 15, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Referatsleitung Finanzmanagement (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2177&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 2, "name": "Spezialist*in Personalhaushalt, -controlling und Stellenbewertung (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2189&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 3, "name": "Forstwirt*in Stadtwald Offenbach (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2183&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 4, "name": "Mitarbeiter*in Beschaffung und Organisation (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2199&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 5, "name": "Sachbearbeiter*in Innenrevision und Steuerrecht (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2196&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 6, "name": "Sachbearbeiter*in Leistungen für Bildung und Teilhabe (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2193&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 7, "name": "Volljurist*in Rechtsamt (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2187&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 8, "name": "Sachgebietsleitung Kund*innenberatung Bürgerbüro (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2200&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 9, "name": "Sozialarbeiter*in / Sozialpädagog*in Eingliederungshilfe (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2198&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 10, "name": "Ausbildung Fachinformatiker*in Systemintegration (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2197&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 11, "name": "Duales Studium Public Administration (Bachelor of Arts) (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2190&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 12, "name": "Ausbildung Brandmeister*innen / Laufbahn des mittleren feuerwehrtechnischen Dienstes (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2201&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 13, "name": "Ausbildung Brandoberinspektoranwärter*innen / Laufbahn des gehobenen feuerwehrtechnischen Dienstes (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2202&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 14, "name": "Berufspraktikant*innen (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2194&site=stellenbeschreibung"}, {"@type": "ListItem", "position": 15, "name": "Praxisintegrierte vergütete Ausbildung zum*zur Erzieher*in (m/w/d)", "url": "https://karriere.offenbach.de/index.php?stellenid=2195&site=stellenbeschreibung"}]}}</script>
-  <link rel="stylesheet" href="../../shared/css/styles.css?v=20261215f">
+  <link rel="stylesheet" href="../../shared/css/styles.css?v=20261219a">
 </head>
 <body data-page="jobs-city">
   <header class="site-header">
@@ -130,6 +130,14 @@
 
         </select>
       </label>
+      <label>
+        <span>Sortierung</span>
+        <select id="job-sort">
+          <option value="default">Neueste zuerst</option>
+          <option value="deadline">Frist bald ablaufend</option>
+          <option value="title">Titel (A–Z)</option>
+        </select>
+      </label>
       <button id="job-filter-reset" class="jobs-filter-reset" type="button">Zurücksetzen</button>
     </section>
 
@@ -144,7 +152,10 @@
         <article class="story-card job-card"
           data-job-city="offenbach"
           data-job-category="verwaltung &amp; organisation"
-          data-job-search="referatsleitung finanzmanagement (m/w/d) stadt offenbach am main offenbach amt fur planen und bauen verwaltung &amp; organisation">
+          data-job-search="referatsleitung finanzmanagement (m/w/d) stadt offenbach am main offenbach amt fur planen und bauen verwaltung &amp; organisation"
+          data-job-title="referatsleitung finanzmanagement (m/w/d)"
+          data-job-deadline="2026-12-20"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2177&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Referatsleitung Finanzmanagement (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -162,7 +173,10 @@
         <article class="story-card job-card"
           data-job-city="offenbach"
           data-job-category="weitere bereiche"
-          data-job-search="spezialist*in personalhaushalt, -controlling und stellenbewertung (m/w/d) stadt offenbach am main offenbach personalamt weitere bereiche">
+          data-job-search="spezialist*in personalhaushalt, -controlling und stellenbewertung (m/w/d) stadt offenbach am main offenbach personalamt weitere bereiche"
+          data-job-title="spezialist*in personalhaushalt, -controlling und stellenbewertung (m/w/d)"
+          data-job-deadline="2026-12-20"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2189&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Spezialist*in Personalhaushalt, -controlling und Stellenbewertung (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -180,7 +194,10 @@
         <article class="story-card job-card"
           data-job-city="offenbach"
           data-job-category="natur &amp; handwerk"
-          data-job-search="forstwirt*in stadtwald offenbach (m/w/d) stadt offenbach am main offenbach wirtschaftsforderung und liegenschaften natur &amp; handwerk">
+          data-job-search="forstwirt*in stadtwald offenbach (m/w/d) stadt offenbach am main offenbach wirtschaftsforderung und liegenschaften natur &amp; handwerk"
+          data-job-title="forstwirt*in stadtwald offenbach (m/w/d)"
+          data-job-deadline="2027-01-10"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2183&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Forstwirt*in Stadtwald Offenbach (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-natur-handwerk.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -198,7 +215,10 @@
         <article class="story-card job-card"
           data-job-city="offenbach"
           data-job-category="gesundheit &amp; soziales"
-          data-job-search="mitarbeiter*in beschaffung und organisation (m/w/d) stadt offenbach am main offenbach stadtgesundheitsamt gesundheit &amp; soziales">
+          data-job-search="mitarbeiter*in beschaffung und organisation (m/w/d) stadt offenbach am main offenbach stadtgesundheitsamt gesundheit &amp; soziales"
+          data-job-title="mitarbeiter*in beschaffung und organisation (m/w/d)"
+          data-job-deadline="2027-01-10"
+          data-job-first-seen="2026-12-17">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2199&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Mitarbeiter*in Beschaffung und Organisation (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-gesundheit-soziales.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -216,7 +236,10 @@
         <article class="story-card job-card"
           data-job-city="offenbach"
           data-job-category="verwaltung &amp; organisation"
-          data-job-search="sachbearbeiter*in innenrevision und steuerrecht (m/w/d) stadt offenbach am main offenbach kammerei, kasse und steuern verwaltung &amp; organisation">
+          data-job-search="sachbearbeiter*in innenrevision und steuerrecht (m/w/d) stadt offenbach am main offenbach kammerei, kasse und steuern verwaltung &amp; organisation"
+          data-job-title="sachbearbeiter*in innenrevision und steuerrecht (m/w/d)"
+          data-job-deadline="2027-01-10"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2196&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Sachbearbeiter*in Innenrevision und Steuerrecht (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -234,7 +257,10 @@
         <article class="story-card job-card"
           data-job-city="offenbach"
           data-job-category="gesundheit &amp; soziales"
-          data-job-search="sachbearbeiter*in leistungen fur bildung und teilhabe (m/w/d) stadt offenbach am main offenbach sozialamt gesundheit &amp; soziales">
+          data-job-search="sachbearbeiter*in leistungen fur bildung und teilhabe (m/w/d) stadt offenbach am main offenbach sozialamt gesundheit &amp; soziales"
+          data-job-title="sachbearbeiter*in leistungen fur bildung und teilhabe (m/w/d)"
+          data-job-deadline="2027-01-10"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2193&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Sachbearbeiter*in Leistungen für Bildung und Teilhabe (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-gesundheit-soziales-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -252,7 +278,10 @@
         <article class="story-card job-card"
           data-job-city="offenbach"
           data-job-category="weitere bereiche"
-          data-job-search="volljurist*in rechtsamt (m/w/d) stadt offenbach am main offenbach rechtsamt weitere bereiche">
+          data-job-search="volljurist*in rechtsamt (m/w/d) stadt offenbach am main offenbach rechtsamt weitere bereiche"
+          data-job-title="volljurist*in rechtsamt (m/w/d)"
+          data-job-deadline="2027-01-10"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2187&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Volljurist*in Rechtsamt (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -270,7 +299,10 @@
         <article class="story-card job-card"
           data-job-city="offenbach"
           data-job-category="verwaltung &amp; organisation"
-          data-job-search="sachgebietsleitung kund*innenberatung burgerburo (m/w/d) stadt offenbach am main offenbach burgerburo verwaltung &amp; organisation">
+          data-job-search="sachgebietsleitung kund*innenberatung burgerburo (m/w/d) stadt offenbach am main offenbach burgerburo verwaltung &amp; organisation"
+          data-job-title="sachgebietsleitung kund*innenberatung burgerburo (m/w/d)"
+          data-job-deadline="2027-01-24"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2200&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Sachgebietsleitung Kund*innenberatung Bürgerbüro (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-verwaltung.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -288,7 +320,10 @@
         <article class="story-card job-card" hidden
           data-job-city="offenbach"
           data-job-category="gesundheit &amp; soziales"
-          data-job-search="sozialarbeiter*in / sozialpadagog*in eingliederungshilfe (m/w/d) stadt offenbach am main offenbach jugendamt gesundheit &amp; soziales">
+          data-job-search="sozialarbeiter*in / sozialpadagog*in eingliederungshilfe (m/w/d) stadt offenbach am main offenbach jugendamt gesundheit &amp; soziales"
+          data-job-title="sozialarbeiter*in / sozialpadagog*in eingliederungshilfe (m/w/d)"
+          data-job-deadline="2027-01-24"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2198&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Sozialarbeiter*in / Sozialpädagog*in Eingliederungshilfe (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-gesundheit-soziales.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -306,7 +341,10 @@
         <article class="story-card job-card" hidden
           data-job-city="offenbach"
           data-job-category="studium &amp; einstieg"
-          data-job-search="ausbildung fachinformatiker*in systemintegration (m/w/d) stadt offenbach am main offenbach hauptamt studium &amp; einstieg">
+          data-job-search="ausbildung fachinformatiker*in systemintegration (m/w/d) stadt offenbach am main offenbach hauptamt studium &amp; einstieg"
+          data-job-title="ausbildung fachinformatiker*in systemintegration (m/w/d)"
+          data-job-deadline="2027-01-31"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2197&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Ausbildung Fachinformatiker*in Systemintegration (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-studium-einstieg.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -324,7 +362,10 @@
         <article class="story-card job-card" hidden
           data-job-city="offenbach"
           data-job-category="studium &amp; einstieg"
-          data-job-search="duales studium public administration (bachelor of arts) (m/w/d) stadt offenbach am main offenbach wechselnde amter studium &amp; einstieg">
+          data-job-search="duales studium public administration (bachelor of arts) (m/w/d) stadt offenbach am main offenbach wechselnde amter studium &amp; einstieg"
+          data-job-title="duales studium public administration (bachelor of arts) (m/w/d)"
+          data-job-deadline="2027-01-31"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2190&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Duales Studium Public Administration (Bachelor of Arts) (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-studium-einstieg-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -342,7 +383,10 @@
         <article class="story-card job-card" hidden
           data-job-city="offenbach"
           data-job-category="studium &amp; einstieg"
-          data-job-search="ausbildung brandmeister*innen / laufbahn des mittleren feuerwehrtechnischen dienstes (m/w/d) stadt offenbach am main offenbach feuerwehr studium &amp; einstieg">
+          data-job-search="ausbildung brandmeister*innen / laufbahn des mittleren feuerwehrtechnischen dienstes (m/w/d) stadt offenbach am main offenbach feuerwehr studium &amp; einstieg"
+          data-job-title="ausbildung brandmeister*innen / laufbahn des mittleren feuerwehrtechnischen dienstes (m/w/d)"
+          data-job-deadline="2027-04-25"
+          data-job-first-seen="2026-12-17">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2201&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Ausbildung Brandmeister*innen / Laufbahn des mittleren feuerwehrtechnischen Dienstes (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-studium-einstieg.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -360,7 +404,10 @@
         <article class="story-card job-card" hidden
           data-job-city="offenbach"
           data-job-category="studium &amp; einstieg"
-          data-job-search="ausbildung brandoberinspektoranwarter*innen / laufbahn des gehobenen feuerwehrtechnischen dienstes (m/w/d) stadt offenbach am main offenbach feuerwehr studium &amp; einstieg">
+          data-job-search="ausbildung brandoberinspektoranwarter*innen / laufbahn des gehobenen feuerwehrtechnischen dienstes (m/w/d) stadt offenbach am main offenbach feuerwehr studium &amp; einstieg"
+          data-job-title="ausbildung brandoberinspektoranwarter*innen / laufbahn des gehobenen feuerwehrtechnischen dienstes (m/w/d)"
+          data-job-deadline="2027-04-25"
+          data-job-first-seen="2026-12-17">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2202&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Ausbildung Brandoberinspektoranwärter*innen / Laufbahn des gehobenen feuerwehrtechnischen Dienstes (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-studium-einstieg-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -378,7 +425,10 @@
         <article class="story-card job-card" hidden
           data-job-city="offenbach"
           data-job-category="studium &amp; einstieg"
-          data-job-search="berufspraktikant*innen (m/w/d) stadt offenbach am main offenbach eko (eigenbetrieb kindertagesstatten offenbach) studium &amp; einstieg">
+          data-job-search="berufspraktikant*innen (m/w/d) stadt offenbach am main offenbach eko (eigenbetrieb kindertagesstatten offenbach) studium &amp; einstieg"
+          data-job-title="berufspraktikant*innen (m/w/d)"
+          data-job-deadline="2027-05-31"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2194&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Berufspraktikant*innen (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-studium-einstieg.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -396,7 +446,10 @@
         <article class="story-card job-card" hidden
           data-job-city="offenbach"
           data-job-category="studium &amp; einstieg"
-          data-job-search="praxisintegrierte vergutete ausbildung zum*zur erzieher*in (m/w/d) stadt offenbach am main offenbach eko (eigenbetrieb kindertagesstatten offenbach) studium &amp; einstieg">
+          data-job-search="praxisintegrierte vergutete ausbildung zum*zur erzieher*in (m/w/d) stadt offenbach am main offenbach eko (eigenbetrieb kindertagesstatten offenbach) studium &amp; einstieg"
+          data-job-title="praxisintegrierte vergutete ausbildung zum*zur erzieher*in (m/w/d)"
+          data-job-deadline="2027-05-31"
+          data-job-first-seen="2026-12-15">
           <a class="story-media story-media-generated job-media" href="https://karriere.offenbach.de/index.php?stellenid=2195&amp;site=stellenbeschreibung" rel="nofollow noopener" target="_blank" aria-label="Praxisintegrierte vergütete Ausbildung zum*zur Erzieher*in (m/w/d) – Originalausschreibung">
             <img src="../../shared/assets/jobs/jobs-studium-einstieg-02.webp" alt="" loading="lazy" decoding="async" width="960" height="540">
             <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>
@@ -413,9 +466,11 @@
       </div>
       <p class="jobs-empty" id="jobs-empty" hidden>Zurzeit sind keine automatisch erfassten Stellen in Offenbach verfügbar. Bitte prüfen Sie später erneut die Übersicht.</p>
       <nav class="jobs-pagination" id="job-pagination" aria-label="Seitennavigation">
+        <button id="job-page-first" type="button" aria-label="Erste Seite">« Erste</button>
         <button id="job-page-prev" type="button">← Zurück</button>
         <span id="job-page-status">Seite 1</span>
         <button id="job-page-next" type="button">Weiter →</button>
+        <button id="job-page-last" type="button" aria-label="Letzte Seite">Letzte »</button>
       </nav>
     </section>
 

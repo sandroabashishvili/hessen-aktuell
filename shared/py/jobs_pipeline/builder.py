@@ -372,6 +372,14 @@ def _render_page(
 {category_options}
         </select>
       </label>
+      <label>
+        <span>Sortierung</span>
+        <select id="job-sort">
+          <option value="default">Neueste zuerst</option>
+          <option value="deadline">Frist bald ablaufend</option>
+          <option value="title">Titel (A–Z)</option>
+        </select>
+      </label>
       <button id="job-filter-reset" class="jobs-filter-reset" type="button">Zurücksetzen</button>
     </section>
 
@@ -386,9 +394,11 @@ def _render_page(
       </div>
       <p class="jobs-empty" id="jobs-empty" hidden>{empty_message}</p>
       <nav class="jobs-pagination" id="job-pagination" aria-label="Seitennavigation">
+        <button id="job-page-first" type="button" aria-label="Erste Seite">« Erste</button>
         <button id="job-page-prev" type="button">← Zurück</button>
         <span id="job-page-status">Seite 1</span>
         <button id="job-page-next" type="button">Weiter →</button>
+        <button id="job-page-last" type="button" aria-label="Letzte Seite">Letzte »</button>
       </nav>
     </section>
 
@@ -525,6 +535,14 @@ def _render_city_page(
 {''.join(f'          <option value="{escape(_filter_value(category), quote=True)}">{escape(category)}</option>\n' for category in categories)}
         </select>
       </label>
+      <label>
+        <span>Sortierung</span>
+        <select id="job-sort">
+          <option value="default">Neueste zuerst</option>
+          <option value="deadline">Frist bald ablaufend</option>
+          <option value="title">Titel (A–Z)</option>
+        </select>
+      </label>
       <button id="job-filter-reset" class="jobs-filter-reset" type="button">Zurücksetzen</button>
     </section>
 
@@ -539,9 +557,11 @@ def _render_city_page(
       </div>
       <p class="jobs-empty" id="jobs-empty"{'' if not jobs else ' hidden'}>{escape(empty_message)}</p>
       <nav class="jobs-pagination" id="job-pagination" aria-label="Seitennavigation">
+        <button id="job-page-first" type="button" aria-label="Erste Seite">« Erste</button>
         <button id="job-page-prev" type="button">← Zurück</button>
         <span id="job-page-status">Seite 1</span>
         <button id="job-page-next" type="button">Weiter →</button>
+        <button id="job-page-last" type="button" aria-label="Letzte Seite">Letzte »</button>
       </nav>
     </section>
 
@@ -637,6 +657,28 @@ def _render_job_cards(
     return "\n".join(rendered)
 
 
+_GERMAN_MONTH_NUMS = {
+    "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
+    "mai": 5, "juni": 6, "juli": 7, "august": 8,
+    "september": 9, "oktober": 10, "november": 11, "dezember": 12,
+}
+
+
+def _deadline_sort_key(raw: str) -> str:
+    text = (raw or "").strip()
+    if not text:
+        return "9999-12-31"
+    m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b", text)
+    if m:
+        return f"{int(m.group(3)):04d}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    m_de = re.search(r"\b(\d{1,2})\.\s*([A-Za-zÄÖÜäöüß]+)\s+(\d{4})\b", text)
+    if m_de:
+        month = _GERMAN_MONTH_NUMS.get(m_de.group(2).lower())
+        if month:
+            return f"{int(m_de.group(3)):04d}-{month:02d}-{int(m_de.group(1)):02d}"
+    return "9999-12-31"
+
+
 def _job_card(
     job: JobItem,
     category: str,
@@ -671,7 +713,7 @@ def _job_card(
         if job.department
         else ""
     )
-    clean_title = re.sub(r"\s+([:*_](?:in|innen|r)\b)", r"\1", job.title or "", flags=re.IGNORECASE)
+    clean_title = re.sub(r"\s*([:*_])\s*(in|innen|r)\b", r"\1\2", job.title or "", flags=re.IGNORECASE)
     image_name = _job_image_name(job, category, visual_topic, index)
     img_src = f"{prefix}shared/assets/jobs/{escape(image_name, quote=True)}"
     ai_badge = '\n            <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>'
@@ -683,11 +725,15 @@ def _job_card(
     )
     meta_html = f'\n            <div class="meta-row job-meta-row">{freshness_html}</div>' if freshness_html else ""
     hidden_attribute = " hidden" if initially_hidden else ""
+    deadline_iso = _deadline_sort_key(job.deadline)
     return f"""
         <article class="story-card job-card"{hidden_attribute}
           data-job-city="{escape(_filter_value(filter_city), quote=True)}"
           data-job-category="{escape(_filter_value(category), quote=True)}"
-          data-job-search="{escape(_filter_value(search_text), quote=True)}">
+          data-job-search="{escape(_filter_value(search_text), quote=True)}"
+          data-job-title="{escape(_filter_value(clean_title), quote=True)}"
+          data-job-deadline="{escape(deadline_iso, quote=True)}"
+          data-job-first-seen="{escape(job.first_seen or '', quote=True)}">
           <a class="story-media story-media-generated job-media" href="{escape(job.source_url, quote=True)}" rel="nofollow noopener" target="_blank" aria-label="{escape(clean_title, quote=True)} – Originalausschreibung">
             <img src="{img_src}" alt="" loading="lazy" decoding="async" {img_dims}>{ai_badge}
           </a>

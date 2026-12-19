@@ -87,18 +87,25 @@ siteNav?.querySelectorAll("a").forEach((link) => {
 const jobSearch = document.getElementById("job-search");
 const jobCity = document.getElementById("job-city");
 const jobCategory = document.getElementById("job-category");
+const jobSort = document.getElementById("job-sort");
 const jobReset = document.getElementById("job-filter-reset");
 const jobList = document.getElementById("jobs-list");
 const jobCards = Array.from(document.querySelectorAll("[data-job-search]"));
+jobCards.forEach((card, idx) => {
+  card.dataset.jobOrder = String(idx);
+});
 const jobResultCount = document.getElementById("job-result-count");
 const jobResultLabel = document.getElementById("job-result-label");
 const jobEmpty = document.getElementById("jobs-empty");
 const jobPagination = document.getElementById("job-pagination");
+const jobPageFirst = document.getElementById("job-page-first");
 const jobPagePrev = document.getElementById("job-page-prev");
 const jobPageNext = document.getElementById("job-page-next");
+const jobPageLast = document.getElementById("job-page-last");
 const jobPageStatus = document.getElementById("job-page-status");
 const jobPageSize = Number(jobList?.dataset.pageSize || 8);
 let jobCurrentPage = 1;
+let jobTotalPages = 1;
 
 const normalizeFilterText = (value) =>
   value
@@ -119,20 +126,37 @@ const applyJobFilters = ({ resetPage = false, scrollToResults = false } = {}) =>
   const query = normalizeFilterText(jobSearch?.value || "");
   const city = jobCity?.value || "";
   const category = jobCategory?.value || "";
-  const matchingCards = jobCards.filter((card) => {
+  const sortMode = jobSort?.value || "default";
+
+  const orderedCards = [...jobCards].sort((a, b) => {
+    if (sortMode === "deadline") {
+      const da = a.dataset.jobDeadline || "9999-12-31";
+      const db = b.dataset.jobDeadline || "9999-12-31";
+      if (da !== db) return da.localeCompare(db);
+    } else if (sortMode === "title") {
+      const ta = a.dataset.jobTitle || "";
+      const tb = b.dataset.jobTitle || "";
+      const cmp = ta.localeCompare(tb, "de");
+      if (cmp !== 0) return cmp;
+    }
+    return Number(a.dataset.jobOrder || 0) - Number(b.dataset.jobOrder || 0);
+  });
+  orderedCards.forEach((card) => jobList.appendChild(card));
+
+  const matchingCards = orderedCards.filter((card) => {
     const matchesQuery = !query || card.dataset.jobSearch.includes(query);
     const matchesCity = !city || card.dataset.jobCity === city;
     const matchesCategory = !category || card.dataset.jobCategory === category;
     return matchesQuery && matchesCity && matchesCategory;
   });
   const totalMatches = matchingCards.length;
-  const totalPages = Math.max(1, Math.ceil(totalMatches / jobPageSize));
-  jobCurrentPage = Math.min(jobCurrentPage, totalPages);
+  jobTotalPages = Math.max(1, Math.ceil(totalMatches / jobPageSize));
+  jobCurrentPage = Math.min(Math.max(1, jobCurrentPage), jobTotalPages);
   const pageStart = (jobCurrentPage - 1) * jobPageSize;
   const pageCards = new Set(
     matchingCards.slice(pageStart, pageStart + jobPageSize)
   );
-  jobCards.forEach((card) => {
+  orderedCards.forEach((card) => {
     card.hidden = !pageCards.has(card);
   });
 
@@ -150,13 +174,19 @@ const applyJobFilters = ({ resetPage = false, scrollToResults = false } = {}) =>
     jobPagination.hidden = totalMatches <= jobPageSize;
   }
   if (jobPageStatus) {
-    jobPageStatus.textContent = `Seite ${jobCurrentPage} von ${totalPages}`;
+    jobPageStatus.textContent = `Seite ${jobCurrentPage} von ${jobTotalPages}`;
+  }
+  if (jobPageFirst) {
+    jobPageFirst.disabled = jobCurrentPage <= 1;
   }
   if (jobPagePrev) {
     jobPagePrev.disabled = jobCurrentPage <= 1;
   }
   if (jobPageNext) {
-    jobPageNext.disabled = jobCurrentPage >= totalPages;
+    jobPageNext.disabled = jobCurrentPage >= jobTotalPages;
+  }
+  if (jobPageLast) {
+    jobPageLast.disabled = jobCurrentPage >= jobTotalPages;
   }
   if (scrollToResults) {
     document.querySelector(".jobs-result-line")?.scrollIntoView({
@@ -170,21 +200,31 @@ if (jobList) {
   jobSearch?.addEventListener("input", () => applyJobFilters({ resetPage: true }));
   jobCity?.addEventListener("change", () => applyJobFilters({ resetPage: true }));
   jobCategory?.addEventListener("change", () => applyJobFilters({ resetPage: true }));
+  jobSort?.addEventListener("change", () => applyJobFilters({ resetPage: true }));
 
   jobReset?.addEventListener("click", () => {
     if (jobSearch) jobSearch.value = "";
     if (jobCity) jobCity.value = "";
     if (jobCategory) jobCategory.value = "";
+    if (jobSort) jobSort.value = "default";
     applyJobFilters({ resetPage: true });
     jobSearch?.focus();
   });
 
+  jobPageFirst?.addEventListener("click", () => {
+    jobCurrentPage = 1;
+    applyJobFilters({ scrollToResults: true });
+  });
   jobPagePrev?.addEventListener("click", () => {
     jobCurrentPage -= 1;
     applyJobFilters({ scrollToResults: true });
   });
   jobPageNext?.addEventListener("click", () => {
     jobCurrentPage += 1;
+    applyJobFilters({ scrollToResults: true });
+  });
+  jobPageLast?.addEventListener("click", () => {
+    jobCurrentPage = jobTotalPages;
     applyJobFilters({ scrollToResults: true });
   });
 
