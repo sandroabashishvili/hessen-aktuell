@@ -56,6 +56,7 @@ def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[
         encoding="utf-8",
     )
     _prune_archive_history(resolved, keep_days=ARCHIVE_RETENTION_DAYS)
+    _purge_resolved_missing_person_notices(resolved, current_items=items)
     _prune_diagnostics_and_logs(resolved.project_root)
     if items and not os.environ.get("HESSEN_SKIP_AI_IMAGES"):
         _generate_local_news_illustrations(items, resolved)
@@ -70,13 +71,12 @@ def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[
         items,
         archive_counts=_load_archive_counts(resolved, current_day=day_iso, current_count=len(items)),
     )
-    history_items = _load_unique_news_items(resolved, current_items=items)
     home_index_path = HomeIndexBuilder().build(
         resolved.project_root,
         day_iso,
         items,
         resolved.max_home_items,
-        count_items=history_items,
+        count_items=items,
     )
     city_builder = CityPageBuilder()
     city_names = _known_city_names()
@@ -114,6 +114,66 @@ def _known_city_names() -> list[str]:
         if source.city and source.city.lower() != "hessen"
     }
     return sorted(cities)
+
+
+_MISSING_RETRACT_TERMS = (
+    "rücknahme",
+    "ruecknahme",
+    "wohlbehalten",
+    "aufgefunden",
+    "entwarnung",
+    "erledigt",
+    "wieder da",
+)
+_MISSING_SEARCH_TERMS = ("vermisst", "vermisstenfahndung", "fahndung nach")
+
+
+def _purge_resolved_missing_person_notices(
+    config: HessenNewsPipelineConfig,
+    *,
+    current_items: list[NewsItem],
+) -> int:
+    """Remove prior missing-person notices from stored archives when a police retraction arrives."""
+    retracted_cities: set[str] = set()
+    for item in current_items:
+        blob = f"{item.title} {item.summary}".lower()
+        if any(t in blob for t in _MISSING_RETRACT_TERMS) and any(
+            m in blob for m in ("vermisst", "fahndung", "suchmeldung")
+        ):
+            retracted_cities.add((item.city or "").strip().lower())
+    if not retracted_cities or not config.data_dir.is_dir():
+        return 0
+    removed_total = 0
+    for json_path in sorted(config.data_dir.glob("news_items_*.json")):
+        try:
+            payload = json.loads(json_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        raw_items = payload.get("items")
+        if not isinstance(raw_items, list):
+            continue
+        kept: list[dict[str, object]] = []
+        changed = False
+        for entry in raw_items:
+            if not isinstance(entry, dict):
+                continue
+            blob = f"{entry.get('title', '')} {entry.get('summary', '')}".lower()
+            city = str(entry.get("city") or "").strip().lower()
+            is_missing = any(m in blob for m in _MISSING_SEARCH_TERMS)
+            is_retraction = any(t in blob for t in _MISSING_RETRACT_TERMS)
+            if is_missing and not is_retraction and (city in retracted_cities or "" in retracted_cities):
+                changed = True
+                removed_total += 1
+                continue
+            kept.append(entry)
+        if changed:
+            payload["items"] = kept
+            payload["count"] = len(kept)
+            json_path.write_text(
+                json.dumps(payload, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+    return removed_total
 
 
 def _rebuild_stored_daily_archives(

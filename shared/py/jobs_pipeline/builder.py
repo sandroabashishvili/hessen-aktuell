@@ -40,9 +40,12 @@ CATEGORY_RULES = (
         (
             "administrator",
             "client ",
+            "cyber",
             "datenanal",
             "digital",
             "dv-",
+            "geodaten",
+            "gis",
             "informat",
             "it-",
             "ki-",
@@ -148,12 +151,18 @@ CATEGORY_RULES = (
         "Verwaltung & Organisation",
         "politics",
         (
+            "controlling",
+            "finanz",
+            "haushalt",
+            "kasse",
             "leitung",
             "fachassist",
             "jobcenter",
+            "ordnungsamt",
             "projektmanager",
             "sachbearbeit",
             "sekretariat",
+            "stadtpolizei",
             "standesbeam",
             "steuer",
             "verwaltung",
@@ -684,6 +693,17 @@ def _deadline_sort_key(raw: str) -> str:
     return "9999-12-31"
 
 
+def _format_german_deadline(raw: str) -> str:
+    text = (raw or "").strip()
+    if not text:
+        return ""
+    iso = _deadline_sort_key(text)
+    if iso != "9999-12-31":
+        year, month, day = iso.split("-")
+        return f"{day}.{month}.{year}"
+    return text
+
+
 def _job_card(
     job: JobItem,
     category: str,
@@ -704,12 +724,13 @@ def _job_card(
             category,
         )
     )
+    formatted_deadline = _format_german_deadline(job.deadline)
     details = [
         job.location,
         job.employment_type,
         job.contract_type,
         job.pay_grade,
-        f"Frist: {job.deadline}" if job.deadline else "",
+        f"Frist: {formatted_deadline}" if formatted_deadline else "",
         f"Kennziffer: {job.reference}" if job.reference else "",
     ]
     detail_line = " · ".join(escape(value) for value in details if value)
@@ -718,7 +739,7 @@ def _job_card(
         if job.department
         else ""
     )
-    clean_title = re.sub(r"\s*([:*_])\s*(in|innen|r)\b", r"\1\2", job.title or "", flags=re.IGNORECASE)
+    clean_title = re.sub(r"\s*([:*_])\s*(in|innen|r|n)\b", r"\1\2", job.title or "", flags=re.IGNORECASE)
     image_name = _job_image_name(job, category, visual_topic, index)
     img_src = f"{prefix}shared/assets/jobs/{escape(image_name, quote=True)}"
     ai_badge = '\n            <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>'
@@ -753,11 +774,15 @@ def _job_card(
 
 
 def _classify_job(job: JobItem) -> tuple[str, str]:
-    haystack = _filter_value(
+    title_haystack = _filter_value(job.title)
+    for category, visual_topic, keywords in CATEGORY_RULES:
+        if any(_filter_value(keyword) in title_haystack for keyword in keywords):
+            return category, visual_topic
+    full_haystack = _filter_value(
         " ".join((job.title, job.department, job.reference))
     )
     for category, visual_topic, keywords in CATEGORY_RULES:
-        if any(_filter_value(keyword) in haystack for keyword in keywords):
+        if any(_filter_value(keyword) in full_haystack for keyword in keywords):
             return category, visual_topic
     return DEFAULT_CATEGORY, DEFAULT_VISUAL_TOPIC
 
