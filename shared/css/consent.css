@@ -39,7 +39,9 @@
   color: #f5faf7;
   cursor: pointer;
 }
-.consent-accept { border-color: #cbea83; background: #cbea83; color: #13211d; }
+.consent-button:hover,
+.consent-button:focus-visible { border-color: rgb(255 255 255 / 55%); background: rgb(255 255 255 / 10%); }
+.consent-accept { border-color: rgb(255 255 255 / 28%); background: transparent; color: #f5faf7; }
 
 @media (max-width: 720px) {
   .consent-banner { grid-template-columns: 1fr; }
