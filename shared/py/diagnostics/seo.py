@@ -48,7 +48,11 @@ class _HeadParser(HTMLParser):
                 self.keys.add(prop)
             if name == "twitter:card" and content:
                 self.keys.add("twitter:card")
-        if tag == "link" and attr_map.get("rel") == "canonical" and attr_map.get("href"):
+        if (
+            tag == "link"
+            and attr_map.get("rel") == "canonical"
+            and attr_map.get("href")
+        ):
             self.keys.add("canonical")
 
     def handle_endtag(self, tag: str) -> None:
@@ -76,7 +80,9 @@ def run_seo_diagnostics() -> dict[str, object]:
     }
     output_path = _report_path(project_root, now)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return {**report, "report_path": str(output_path)}
 
 
@@ -93,7 +99,9 @@ def _check_html(project_root: Path, html_path: Path) -> list[SeoCheck]:
         if key in present:
             checks.append(SeoCheck(source_file, key, "ok", "present"))
         else:
-            checks.append(SeoCheck(source_file, key, "missing", "missing SEO head field"))
+            checks.append(
+                SeoCheck(source_file, key, "missing", "missing SEO head field")
+            )
     return checks
 
 
@@ -111,4 +119,10 @@ def _public_html_pages(project_root: Path) -> list[Path]:
 
 
 def _report_path(project_root: Path, now: datetime) -> Path:
-    return project_root / "shared" / "data" / "diagnostics" / f"seo_report_{now:%Y-%m-%d}.json"
+    return (
+        project_root
+        / "shared"
+        / "data"
+        / "diagnostics"
+        / f"seo_report_{now:%Y-%m-%d}.json"
+    )

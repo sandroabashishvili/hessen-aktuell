@@ -6,7 +6,11 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from shared.py.jobs_pipeline.builder import JOB_IMAGE_POOLS, _classify_job, _render_job_cards
+from shared.py.jobs_pipeline.builder import (
+    JOB_IMAGE_POOLS,
+    _classify_job,
+    _render_job_cards,
+)
 from shared.py.jobs_pipeline.models import JobItem
 from shared.py.jobs_pipeline.orchestrator import _attach_first_seen_dates
 from shared.py.news_pipeline.adapters import (
@@ -28,51 +32,85 @@ from shared.py.news_pipeline.topic_builder import TOPIC_COVERS
 class HessenPipelineTests(unittest.TestCase):
     def test_topic_classification_handles_edge_cases(self) -> None:
         self.assertEqual(
-            _map_general_topic("POL-WI: Einbrecher zugange - Autoaufbrecher in der Straße", "Politics"),
+            _map_general_topic(
+                "POL-WI: Einbrecher zugange - Autoaufbrecher in der Straße", "Politics"
+            ),
             "Police",
         )
         self.assertEqual(
-            _map_general_topic("Letzte Eisdisco des Jahres auf der Henkell-Kunsteisbahn", "Politics"),
+            _map_general_topic(
+                "Letzte Eisdisco des Jahres auf der Henkell-Kunsteisbahn", "Politics"
+            ),
             "Events",
         )
         self.assertEqual(
-            _map_kassel_category("", "Verwaltung in Weihnachtsferien eingeschränkt erreichbar", "Politics"),
+            _map_kassel_category(
+                "",
+                "Verwaltung in Weihnachtsferien eingeschränkt erreichbar",
+                "Politics",
+            ),
             "Politics",
         )
         self.assertEqual(
-            _map_landkreis_topic("Landkreis-Veterinäramt: Tiere sind kein Weihnachtsgeschenk", "Politics"),
+            _map_landkreis_topic(
+                "Landkreis-Veterinäramt: Tiere sind kein Weihnachtsgeschenk", "Politics"
+            ),
             "Environment",
         )
         self.assertEqual(
-            _map_landkreis_topic("Kreisklinik Hofgeismar: Fünf neue OP-Tische angeschafft", "Politics"),
+            _map_landkreis_topic(
+                "Kreisklinik Hofgeismar: Fünf neue OP-Tische angeschafft", "Politics"
+            ),
             "Health",
         )
         self.assertEqual(
-            _map_general_topic("Magistrat beschließt Darmstadts Beteiligung am hessischen Telenotarztsystem", "Politics"),
+            _map_general_topic(
+                "Magistrat beschließt Darmstadts Beteiligung am hessischen Telenotarztsystem",
+                "Politics",
+            ),
             "Health",
         )
         self.assertEqual(
-            _map_general_topic("Vorsicht vor unseriösen Smart-Meter-Angeboten", "Economy"),
+            _map_general_topic(
+                "Vorsicht vor unseriösen Smart-Meter-Angeboten", "Economy"
+            ),
             "Safety",
         )
         self.assertEqual(
-            _map_general_topic("Der Lerchesberg wird Frankfurts erstes Energiewendeviertel", "Transport"),
+            _map_general_topic(
+                "Der Lerchesberg wird Frankfurts erstes Energiewendeviertel",
+                "Transport",
+            ),
             "Environment",
         )
         self.assertEqual(
-            _map_general_topic("Europas digitales Herz: Zukunftsagenda Rechenzentren stärkt Wettbewerbsfähigkeit", "Politics"),
+            _map_general_topic(
+                "Europas digitales Herz: Zukunftsagenda Rechenzentren stärkt Wettbewerbsfähigkeit",
+                "Politics",
+            ),
             "Economy",
         )
         self.assertEqual(
-            _map_general_topic("U5 verkürzt: Neuer Fahrplan für die Straßenbahn ab Sonntag", "Politics"),
+            _map_general_topic(
+                "U5 verkürzt: Neuer Fahrplan für die Straßenbahn ab Sonntag", "Politics"
+            ),
             "Transport",
         )
 
     def test_all_eight_topic_covers_exist(self) -> None:
-        topics_dir = Path(__file__).resolve().parents[1] / "shared" / "assets" / "news" / "topics"
+        topics_dir = (
+            Path(__file__).resolve().parents[1]
+            / "shared"
+            / "assets"
+            / "news"
+            / "topics"
+        )
         self.assertEqual(len(TOPIC_COVERS), 8)
         for topic, filename in TOPIC_COVERS.items():
-            self.assertTrue((topics_dir / filename).is_file(), f"Missing cover for {topic}: {filename}")
+            self.assertTrue(
+                (topics_dir / filename).is_file(),
+                f"Missing cover for {topic}: {filename}",
+            )
 
     def test_wire_prefix_and_title_sanitization(self) -> None:
         raw = "Wiesbaden (ots) - 1. Einbrecher zugange, Wiesbaden (pl)Im Verlauf des Abends..."
@@ -81,7 +119,9 @@ class HessenPipelineTests(unittest.TestCase):
         self.assertNotIn("(pl)", cleaned)
         self.assertIn("Im Verlauf", cleaned)
         self.assertEqual(
-            _preview_text("(de) Gestern Abend soll ein Zeuge den Notruf gewählt haben."),
+            _preview_text(
+                "(de) Gestern Abend soll ein Zeuge den Notruf gewählt haben."
+            ),
             "Gestern Abend soll ein Zeuge den Notruf gewählt haben.",
         )
 
@@ -123,22 +163,42 @@ class HessenPipelineTests(unittest.TestCase):
         self.assertIn("fresh-yesterday", yest_html)
         self.assertIn("Gestern", yest_html)
 
-        older_html = format_german_freshness("2026-12-10", reference_day=ref, older_prefix="Seit ")
+        older_html = format_german_freshness(
+            "2026-12-10", reference_day=ref, older_prefix="Seit "
+        )
         self.assertNotIn("fresh-badge", older_html)
         self.assertIn("Seit 10.12.2026", older_html)
 
     def test_jobs_first_seen_persistence_and_retention(self) -> None:
         job_a = JobItem(
-            item_id="job-a", title="IT Admin", employer="Stadt Kassel", location="Kassel",
-            employment_type="Vollzeit", contract_type="Unbefristet", pay_grade="TVöD E11",
-            department="IT", deadline="31.12.2026", reference="1",
-            source_name="Stadt Kassel", source_url="https://example.org/a", source_id="kassel",
+            item_id="job-a",
+            title="IT Admin",
+            employer="Stadt Kassel",
+            location="Kassel",
+            employment_type="Vollzeit",
+            contract_type="Unbefristet",
+            pay_grade="TVöD E11",
+            department="IT",
+            deadline="31.12.2026",
+            reference="1",
+            source_name="Stadt Kassel",
+            source_url="https://example.org/a",
+            source_id="kassel",
         )
         job_b = JobItem(
-            item_id="job-b", title="Bauingenieur", employer="Stadt Frankfurt", location="Frankfurt",
-            employment_type="Vollzeit", contract_type="Unbefristet", pay_grade="TVöD E12",
-            department="Bauamt", deadline="31.12.2026", reference="2",
-            source_name="Stadt Frankfurt", source_url="https://example.org/b", source_id="ffm",
+            item_id="job-b",
+            title="Bauingenieur",
+            employer="Stadt Frankfurt",
+            location="Frankfurt",
+            employment_type="Vollzeit",
+            contract_type="Unbefristet",
+            pay_grade="TVöD E12",
+            department="Bauamt",
+            deadline="31.12.2026",
+            reference="2",
+            source_name="Stadt Frankfurt",
+            source_url="https://example.org/b",
+            source_id="ffm",
         )
         with tempfile.TemporaryDirectory() as tmp:
             seen_path = Path(tmp) / "jobs_seen_dates.json"
@@ -146,7 +206,9 @@ class HessenPipelineTests(unittest.TestCase):
                 json.dumps({"job-a": "2026-12-14", "expired-ancient": "2026-01-01"}),
                 encoding="utf-8",
             )
-            enriched = _attach_first_seen_dates([job_a, job_b], seen_path, today_iso="2026-12-15")
+            enriched = _attach_first_seen_dates(
+                [job_a, job_b], seen_path, today_iso="2026-12-15"
+            )
             by_id = {j.item_id: j.first_seen for j in enriched}
             self.assertEqual(by_id["job-a"], "2026-12-14")
             self.assertEqual(by_id["job-b"], "2026-12-15")
@@ -161,9 +223,13 @@ class HessenPipelineTests(unittest.TestCase):
             diag.mkdir(parents=True)
             logs.mkdir(parents=True)
             for day in range(1, 16):
-                (diag / f"seo_report_2026-12-{day:02d}.json").write_text("{}", encoding="utf-8")
+                (diag / f"seo_report_2026-12-{day:02d}.json").write_text(
+                    "{}", encoding="utf-8"
+                )
             for idx in range(1, 22):
-                (logs / f"update_2026-12-{idx:02d}_17-30-00.log").write_text("ok\n", encoding="utf-8")
+                (logs / f"update_2026-12-{idx:02d}_17-30-00.log").write_text(
+                    "ok\n", encoding="utf-8"
+                )
             _prune_diagnostics_and_logs(root)
             self.assertEqual(len(list(diag.glob("seo_report_*.json"))), 7)
             self.assertEqual(len(list(logs.glob("update_*.log"))), 14)
@@ -173,7 +239,9 @@ class HessenPipelineTests(unittest.TestCase):
         for category, pool in JOB_IMAGE_POOLS.items():
             self.assertEqual(len(pool), 2, f"Expected 2 photos for {category}")
             for filename in pool:
-                self.assertTrue((assets_dir / filename).is_file(), f"Missing {filename}")
+                self.assertTrue(
+                    (assets_dir / filename).is_file(), f"Missing {filename}"
+                )
 
         sample_jobs = [
             (
@@ -224,13 +292,18 @@ class HessenPipelineTests(unittest.TestCase):
 
     def test_evergreen_sitemap_excludes_rolling_daily_archives(self) -> None:
         from shared.py.news_pipeline.sitemap_builder import _public_html_pages
+
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "index.html").write_text("<html></html>", encoding="utf-8")
             (root / "archive").mkdir()
-            (root / "archive" / "index.html").write_text("<html></html>", encoding="utf-8")
+            (root / "archive" / "index.html").write_text(
+                "<html></html>", encoding="utf-8"
+            )
             (root / "archive" / "2026-12-15").mkdir()
-            (root / "archive" / "2026-12-15" / "index.html").write_text("<html></html>", encoding="utf-8")
+            (root / "archive" / "2026-12-15" / "index.html").write_text(
+                "<html></html>", encoding="utf-8"
+            )
             rels = {p.relative_to(root).as_posix() for p in _public_html_pages(root)}
             self.assertIn("index.html", rels)
             self.assertIn("archive/index.html", rels)

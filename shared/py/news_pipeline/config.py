@@ -20,5 +20,7 @@ def load_config() -> HessenNewsPipelineConfig:
         project_root=project_root,
         data_dir=project_root / "shared" / "data" / "news",
         archive_dir=project_root / "archive",
-        site_base_url=os.environ.get("HESSEN_AKTUELL_BASE_URL", "http://localhost:8090"),
+        site_base_url=os.environ.get(
+            "HESSEN_AKTUELL_BASE_URL", "http://localhost:8090"
+        ),
     )

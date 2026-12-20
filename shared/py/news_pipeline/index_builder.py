@@ -18,12 +18,42 @@ from .models import NewsItem
 
 
 HOME_SERVICE_CARDS: tuple[tuple[str, str, str, str], ...] = (
-    ("Notfälle", "Warnungen & Wetter", "Warnportal des Bundes, DWD, BBK und BSI.", "service/#warnungen-notfaelle"),
-    ("Verwaltung", "Behörden & Städte", "Hessen.de, Verwaltungsportal und Stadtportale.", "service/#behoerden-verwaltung"),
-    ("Sicherheit", "Polizei & Onlinewache", "Polizei Hessen, Onlinewache und BKA-Hinweise.", "service/#polizei-sicherheit"),
-    ("Gesundheit", "116117 & Verbraucher", "Ärztlicher Bereitschaftsdienst und Beratung.", "service/#gesundheit-verbraucher"),
-    ("Mobilität", "RMV, Bahn & Straßen", "ÖPNV-Verbindungen, Störungen und Baustellen.", "service/#verkehr-mobilitaet"),
-    ("Alltag", "Arbeit, Familie & Bildung", "Arbeitsagentur, Familienportal und Hochschulen.", "service/#arbeit-familie-integration"),
+    (
+        "Notfälle",
+        "Warnungen & Wetter",
+        "Warnportal des Bundes, DWD, BBK und BSI.",
+        "service/#warnungen-notfaelle",
+    ),
+    (
+        "Verwaltung",
+        "Behörden & Städte",
+        "Hessen.de, Verwaltungsportal und Stadtportale.",
+        "service/#behoerden-verwaltung",
+    ),
+    (
+        "Sicherheit",
+        "Polizei & Onlinewache",
+        "Polizei Hessen, Onlinewache und BKA-Hinweise.",
+        "service/#polizei-sicherheit",
+    ),
+    (
+        "Gesundheit",
+        "116117 & Verbraucher",
+        "Ärztlicher Bereitschaftsdienst und Beratung.",
+        "service/#gesundheit-verbraucher",
+    ),
+    (
+        "Mobilität",
+        "RMV, Bahn & Straßen",
+        "ÖPNV-Verbindungen, Störungen und Baustellen.",
+        "service/#verkehr-mobilitaet",
+    ),
+    (
+        "Alltag",
+        "Arbeit, Familie & Bildung",
+        "Arbeitsagentur, Familienportal und Hochschulen.",
+        "service/#arbeit-familie-integration",
+    ),
 )
 
 
@@ -51,14 +81,26 @@ class HomeIndexBuilder:
 def _select_home_items(items: list[NewsItem], max_items: int) -> list[NewsItem]:
     dated_items = sorted(
         items,
-        key=lambda item: (item.published_date or "", item.city, item.source_name, item.title),
+        key=lambda item: (
+            item.published_date or "",
+            item.city,
+            item.source_name,
+            item.title,
+        ),
         reverse=True,
     )
     selected: list[NewsItem] = []
     selected_ids: set[str] = set()
 
     for city in ("Frankfurt", "Kassel", "Wiesbaden", "Darmstadt", "Hessen"):
-        city_item = next((item for item in dated_items if item.city == city and item.item_id not in selected_ids), None)
+        city_item = next(
+            (
+                item
+                for item in dated_items
+                if item.city == city and item.item_id not in selected_ids
+            ),
+            None,
+        )
         if not city_item:
             continue
         selected.append(city_item)
@@ -82,7 +124,16 @@ def _render_home(day_iso: str, all_items: list[NewsItem], items: list[NewsItem])
     city_cards = _city_photo_cards(grouped_counts(all_items, "city"))
     topic_chips = _topic_chips(
         grouped_counts(all_items, "topic"),
-        ("Politics", "Transport", "Police", "Economy", "Health", "Environment", "Events", "Safety"),
+        (
+            "Politics",
+            "Transport",
+            "Police",
+            "Economy",
+            "Health",
+            "Environment",
+            "Events",
+            "Safety",
+        ),
     )
     service_cards = _home_service_cards()
     total_count = len(all_items)
@@ -91,28 +142,32 @@ def _render_home(day_iso: str, all_items: list[NewsItem], items: list[NewsItem])
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{head_meta(
-    title="Hessen Aktuell | Nachrichten & Öffentliche Jobs",
-    description="Regionale Meldungen (8 Themen) und öffentliche Stellenangebote aus Kassel, Frankfurt, Wiesbaden, Darmstadt und Hessen – kompakt & ohne Paywall.",
-    prefix="./",
-    canonical_path="/",
-)}
+{
+        head_meta(
+            title="Hessen Aktuell | Nachrichten & Öffentliche Jobs",
+            description="Regionale Meldungen (8 Themen) und öffentliche Stellenangebote aus Kassel, Frankfurt, Wiesbaden, Darmstadt und Hessen – kompakt & ohne Paywall.",
+            prefix="./",
+            canonical_path="/",
+        )
+    }
   <link rel="stylesheet" href="./shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="home">
   <header class="site-header">
-{brand_mark('./')}
+{brand_mark("./")}
     <p class="eyebrow">Hessen Aktuell · Stand {escape(day_iso)}</p>
     <h1><a class="hero-link" href="./">Hessen Nachrichten</a></h1>
     <p class="lede">Regionale Meldungen und öffentliche Stellenangebote aus Kassel, Frankfurt, Wiesbaden und Darmstadt.</p>
-{page_nav('./')}
+{page_nav("./")}
   </header>
   <main class="page-shell" aria-label="Startseite">
     <section class="page-hero-banner" aria-label="Regionalportal Hessen">
       <img src="./shared/assets/brand/hessen-hero.webp" alt="Blick über die hessische Landschaft" loading="eager" fetchpriority="high" decoding="async" width="1400" height="788">
       <div class="page-hero-banner__content">
         <div>
-          <p class="page-hero-banner__kicker">Regionalüberblick · {total_count} aktuelle Meldungen</p>
+          <p class="page-hero-banner__kicker">Regionalüberblick · {
+        total_count
+    } aktuelle Meldungen</p>
           <h2 class="page-hero-banner__title">Verlässliche Quellen aus ganz Hessen an einem Ort</h2>
           <p class="page-hero-banner__sub">Städte, Themen, öffentliche Stellenangebote und das tägliche Archiv — kompakt, klar und ohne Paywall.</p>
         </div>
@@ -205,7 +260,7 @@ def _render_home(day_iso: str, all_items: list[NewsItem], items: list[NewsItem])
       </section>
     </div>
   </main>
-{site_footer('./')}
+{site_footer("./")}
   <script src="./shared/js/main.js"></script>
 </body>
 </html>

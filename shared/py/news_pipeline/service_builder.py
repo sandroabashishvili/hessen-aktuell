@@ -26,66 +26,186 @@ SERVICE_CATEGORIES: tuple[ServiceCategory, ...] = (
         title="Warnungen & Notfälle",
         description="Offizielle Warnungen, Bevölkerungsschutz und digitale Sicherheit.",
         links=(
-            ServiceLink("Warnportal des Bundes", "Aktuelle amtliche Warnungen für Deutschland.", "https://warnung.bund.de/"),
-            ServiceLink("Bundesamt für Bevölkerungsschutz", "Vorsorge, Warnung und Kriseninformationen.", "https://www.bbk.bund.de/"),
-            ServiceLink("Deutscher Wetterdienst", "Wetterwarnungen, Wetterlage und Unwetterinformationen.", "https://www.dwd.de/"),
-            ServiceLink("BSI", "Informationen zu Cybersicherheit und sicherem digitalen Alltag.", "https://www.bsi.bund.de/"),
+            ServiceLink(
+                "Warnportal des Bundes",
+                "Aktuelle amtliche Warnungen für Deutschland.",
+                "https://warnung.bund.de/",
+            ),
+            ServiceLink(
+                "Bundesamt für Bevölkerungsschutz",
+                "Vorsorge, Warnung und Kriseninformationen.",
+                "https://www.bbk.bund.de/",
+            ),
+            ServiceLink(
+                "Deutscher Wetterdienst",
+                "Wetterwarnungen, Wetterlage und Unwetterinformationen.",
+                "https://www.dwd.de/",
+            ),
+            ServiceLink(
+                "BSI",
+                "Informationen zu Cybersicherheit und sicherem digitalen Alltag.",
+                "https://www.bsi.bund.de/",
+            ),
         ),
     ),
     ServiceCategory(
         title="Behörden & Verwaltung",
         description="Zentrale Portale für Bundes-, Landes- und Stadtverwaltung.",
         links=(
-            ServiceLink("Verwaltung Bund", "Bundesweites Verwaltungsportal für Leistungen und Behörden.", "https://verwaltung.bund.de/"),
-            ServiceLink("Hessen.de", "Offizielles Portal des Landes Hessen.", "https://www.hessen.de/"),
-            ServiceLink("Verwaltungsportal Hessen", "Verwaltungsleistungen und Zuständigkeiten in Hessen.", "https://verwaltungsportal.hessen.de/"),
-            ServiceLink("Stadt Kassel", "Offizielle Informationen und Dienstleistungen der Stadt Kassel.", "https://www.kassel.de/"),
-            ServiceLink("Stadt Frankfurt", "Offizielles Stadtportal Frankfurt am Main.", "https://frankfurt.de/"),
-            ServiceLink("Stadt Darmstadt", "Offizielles Portal der Wissenschaftsstadt Darmstadt.", "https://www.darmstadt.de/"),
-            ServiceLink("Stadt Wiesbaden", "Offizielles Portal der Landeshauptstadt Wiesbaden.", "https://www.wiesbaden.de/"),
+            ServiceLink(
+                "Verwaltung Bund",
+                "Bundesweites Verwaltungsportal für Leistungen und Behörden.",
+                "https://verwaltung.bund.de/",
+            ),
+            ServiceLink(
+                "Hessen.de",
+                "Offizielles Portal des Landes Hessen.",
+                "https://www.hessen.de/",
+            ),
+            ServiceLink(
+                "Verwaltungsportal Hessen",
+                "Verwaltungsleistungen und Zuständigkeiten in Hessen.",
+                "https://verwaltungsportal.hessen.de/",
+            ),
+            ServiceLink(
+                "Stadt Kassel",
+                "Offizielle Informationen und Dienstleistungen der Stadt Kassel.",
+                "https://www.kassel.de/",
+            ),
+            ServiceLink(
+                "Stadt Frankfurt",
+                "Offizielles Stadtportal Frankfurt am Main.",
+                "https://frankfurt.de/",
+            ),
+            ServiceLink(
+                "Stadt Darmstadt",
+                "Offizielles Portal der Wissenschaftsstadt Darmstadt.",
+                "https://www.darmstadt.de/",
+            ),
+            ServiceLink(
+                "Stadt Wiesbaden",
+                "Offizielles Portal der Landeshauptstadt Wiesbaden.",
+                "https://www.wiesbaden.de/",
+            ),
         ),
     ),
     ServiceCategory(
         title="Polizei & Sicherheit",
         description="Polizeiliche Informationen, Onlinewache und bundesweite Sicherheitsbehörden.",
         links=(
-            ServiceLink("Polizei Hessen", "Offizielle Informationen der hessischen Polizei.", "https://www.polizei.hessen.de/"),
-            ServiceLink("Onlinewache Hessen", "Digitale Kontaktstelle der hessischen Polizei.", "https://www.polizei.hessen.de/onlinewache/"),
-            ServiceLink("BKA", "Bundeskriminalamt: Lagebilder, Prävention und Warnhinweise.", "https://www.bka.de/"),
-            ServiceLink("Presseportal Blaulicht", "Pressemitteilungen von Polizei und Rettungsdiensten.", "https://www.presseportal.de/blaulicht/"),
+            ServiceLink(
+                "Polizei Hessen",
+                "Offizielle Informationen der hessischen Polizei.",
+                "https://www.polizei.hessen.de/",
+            ),
+            ServiceLink(
+                "Onlinewache Hessen",
+                "Digitale Kontaktstelle der hessischen Polizei.",
+                "https://www.polizei.hessen.de/onlinewache/",
+            ),
+            ServiceLink(
+                "BKA",
+                "Bundeskriminalamt: Lagebilder, Prävention und Warnhinweise.",
+                "https://www.bka.de/",
+            ),
+            ServiceLink(
+                "Presseportal Blaulicht",
+                "Pressemitteilungen von Polizei und Rettungsdiensten.",
+                "https://www.presseportal.de/blaulicht/",
+            ),
         ),
     ),
     ServiceCategory(
         title="Gesundheit & Verbraucher",
         description="Gesundheitsinformationen, ärztlicher Bereitschaftsdienst und Verbraucherschutz.",
         links=(
-            ServiceLink("116117", "Ärztlicher Bereitschaftsdienst und Patientenservice.", "https://www.116117.de/"),
-            ServiceLink("Gesund.bund.de", "Gesundheitsinformationen des Bundesministeriums für Gesundheit.", "https://www.gesund.bund.de/"),
-            ServiceLink("Gesundheit Hessen", "Gesundheitsthemen des Landes Hessen.", "https://soziales.hessen.de/gesundheit"),
-            ServiceLink("Verbraucherzentrale Hessen", "Beratung und Informationen für Verbraucherinnen und Verbraucher.", "https://www.verbraucherzentrale-hessen.de/"),
+            ServiceLink(
+                "116117",
+                "Ärztlicher Bereitschaftsdienst und Patientenservice.",
+                "https://www.116117.de/",
+            ),
+            ServiceLink(
+                "Gesund.bund.de",
+                "Gesundheitsinformationen des Bundesministeriums für Gesundheit.",
+                "https://www.gesund.bund.de/",
+            ),
+            ServiceLink(
+                "Gesundheit Hessen",
+                "Gesundheitsthemen des Landes Hessen.",
+                "https://soziales.hessen.de/gesundheit",
+            ),
+            ServiceLink(
+                "Verbraucherzentrale Hessen",
+                "Beratung und Informationen für Verbraucherinnen und Verbraucher.",
+                "https://www.verbraucherzentrale-hessen.de/",
+            ),
         ),
     ),
     ServiceCategory(
         title="Verkehr & Mobilität",
         description="ÖPNV, Bahn, Straßenverkehr und Mobilitätsinformationen für Hessen.",
         links=(
-            ServiceLink("RMV", "Rhein-Main-Verkehrsverbund: Verbindungen, Tickets und Störungen.", "https://www.rmv.de/"),
-            ServiceLink("Deutsche Bahn", "Bahnverbindungen, Fahrpläne und Reiseinformationen.", "https://www.bahn.de/"),
-            ServiceLink("Mobilität Hessen", "Mobilitätsportal des Landes Hessen.", "https://mobil.hessen.de/"),
-            ServiceLink("Hessen Mobil", "Straßen, Baustellen und Verkehrsinfrastruktur in Hessen.", "https://www.hessenmobil.de/"),
-            ServiceLink("VGF Frankfurt", "U-Bahn, Straßenbahn und Verkehrsmeldungen in Frankfurt.", "https://www.vgf-ffm.de/"),
+            ServiceLink(
+                "RMV",
+                "Rhein-Main-Verkehrsverbund: Verbindungen, Tickets und Störungen.",
+                "https://www.rmv.de/",
+            ),
+            ServiceLink(
+                "Deutsche Bahn",
+                "Bahnverbindungen, Fahrpläne und Reiseinformationen.",
+                "https://www.bahn.de/",
+            ),
+            ServiceLink(
+                "Mobilität Hessen",
+                "Mobilitätsportal des Landes Hessen.",
+                "https://mobil.hessen.de/",
+            ),
+            ServiceLink(
+                "Hessen Mobil",
+                "Straßen, Baustellen und Verkehrsinfrastruktur in Hessen.",
+                "https://www.hessenmobil.de/",
+            ),
+            ServiceLink(
+                "VGF Frankfurt",
+                "U-Bahn, Straßenbahn und Verkehrsmeldungen in Frankfurt.",
+                "https://www.vgf-ffm.de/",
+            ),
         ),
     ),
     ServiceCategory(
         title="Arbeit, Familie & Integration",
         description="Arbeitssuche, Zuwanderung, Familie und Bildungsinformationen.",
         links=(
-            ServiceLink("Bundesagentur für Arbeit", "Jobsuche, Arbeitslosmeldung, Ausbildung und Beratung.", "https://www.arbeitsagentur.de/"),
-            ServiceLink("Make it in Germany", "Offizielles Portal für Fachkräfte aus dem Ausland.", "https://www.make-it-in-germany.com/"),
-            ServiceLink("BAMF", "Migration, Aufenthalt, Integration und Sprachkurse.", "https://www.bamf.de/"),
-            ServiceLink("Familienportal", "Leistungen und Informationen für Familien.", "https://www.familienportal.de/"),
-            ServiceLink("Kultusministerium Hessen", "Schule, Bildung und Unterricht in Hessen.", "https://kultus.hessen.de/"),
-            ServiceLink("Hochschulkompass", "Studiengänge und Hochschulen in Deutschland.", "https://www.hochschulkompass.de/"),
+            ServiceLink(
+                "Bundesagentur für Arbeit",
+                "Jobsuche, Arbeitslosmeldung, Ausbildung und Beratung.",
+                "https://www.arbeitsagentur.de/",
+            ),
+            ServiceLink(
+                "Make it in Germany",
+                "Offizielles Portal für Fachkräfte aus dem Ausland.",
+                "https://www.make-it-in-germany.com/",
+            ),
+            ServiceLink(
+                "BAMF",
+                "Migration, Aufenthalt, Integration und Sprachkurse.",
+                "https://www.bamf.de/",
+            ),
+            ServiceLink(
+                "Familienportal",
+                "Leistungen und Informationen für Familien.",
+                "https://www.familienportal.de/",
+            ),
+            ServiceLink(
+                "Kultusministerium Hessen",
+                "Schule, Bildung und Unterricht in Hessen.",
+                "https://kultus.hessen.de/",
+            ),
+            ServiceLink(
+                "Hochschulkompass",
+                "Studiengänge und Hochschulen in Deutschland.",
+                "https://www.hochschulkompass.de/",
+            ),
         ),
     ),
 )
@@ -109,34 +229,38 @@ class ServicePageBuilder:
 
 
 def _render_service_page() -> str:
-    category_sections = "\n".join(_render_category(category) for category in SERVICE_CATEGORIES)
+    category_sections = "\n".join(
+        _render_category(category) for category in SERVICE_CATEGORIES
+    )
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{head_meta(
-    title="Nützliche Links | Hessen Aktuell",
-    description="Nützliche offizielle Links für Alltag, Behörden, Sicherheit, Gesundheit, Verkehr und Leben in Hessen.",
-    prefix="../",
-    canonical_path="/service/",
-)}
+{
+        head_meta(
+            title="Nützliche Links | Hessen Aktuell",
+            description="Nützliche offizielle Links für Alltag, Behörden, Sicherheit, Gesundheit, Verkehr und Leben in Hessen.",
+            prefix="../",
+            canonical_path="/service/",
+        )
+    }
   <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="service">
   <header class="site-header">
-{brand_mark('../')}
+{brand_mark("../")}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../service/">Nützliche Links</a></h1>
     <p class="lede">Offizielle Links für Behörden, Verkehr, Gesundheit, Sicherheit und Alltag in Hessen.</p>
-{page_nav('../')}
+{page_nav("../")}
   </header>
   <main class="page-shell">
     <div class="service-directory-grid">
 {category_sections}
     </div>
   </main>
-{site_footer('../')}
+{site_footer("../")}
   <script src="../shared/js/main.js"></script>
 </body>
 </html>
@@ -173,7 +297,9 @@ def _render_link_card(link: ServiceLink) -> str:
 
 
 def _render_category_banner(category: ServiceCategory) -> str:
-    asset_rel = SERVICE_BANNERS.get(category.title, "shared/assets/news/topics/politics-01.webp")
+    asset_rel = SERVICE_BANNERS.get(
+        category.title, "shared/assets/news/topics/politics-01.webp"
+    )
     return (
         f'      <div class="service-banner">'
         f'<img src="../{escape(asset_rel, quote=True)}" '

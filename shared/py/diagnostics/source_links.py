@@ -36,27 +36,69 @@ def run_source_link_diagnostics() -> dict[str, object]:
     }
     output_path = _report_path(now)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return {**report, "report_path": str(output_path)}
 
 
 def _check_source(source) -> SourceLinkCheck:
-    request = Request(source.url, method="HEAD", headers={"User-Agent": DEFAULT_USER_AGENT})
+    request = Request(
+        source.url, method="HEAD", headers={"User-Agent": DEFAULT_USER_AGENT}
+    )
     try:
         with urlopen(request, timeout=12) as response:
             code = response.status
     except HTTPError as exc:
         code = exc.code
     except (URLError, TimeoutError, OSError) as exc:
-        return SourceLinkCheck(source.source_id, source.name, source.city, source.url, "broken", None, type(exc).__name__)
+        return SourceLinkCheck(
+            source.source_id,
+            source.name,
+            source.city,
+            source.url,
+            "broken",
+            None,
+            type(exc).__name__,
+        )
 
     if 200 <= code < 400:
-        return SourceLinkCheck(source.source_id, source.name, source.city, source.url, "ok", code, "reachable")
+        return SourceLinkCheck(
+            source.source_id,
+            source.name,
+            source.city,
+            source.url,
+            "ok",
+            code,
+            "reachable",
+        )
     if code in {401, 403, 405, 429}:
-        return SourceLinkCheck(source.source_id, source.name, source.city, source.url, "warning", code, "reachable but restricted")
-    return SourceLinkCheck(source.source_id, source.name, source.city, source.url, "broken", code, "unexpected HTTP status")
+        return SourceLinkCheck(
+            source.source_id,
+            source.name,
+            source.city,
+            source.url,
+            "warning",
+            code,
+            "reachable but restricted",
+        )
+    return SourceLinkCheck(
+        source.source_id,
+        source.name,
+        source.city,
+        source.url,
+        "broken",
+        code,
+        "unexpected HTTP status",
+    )
 
 
 def _report_path(now: datetime) -> Path:
     project_root = Path(__file__).resolve().parents[3]
-    return project_root / "shared" / "data" / "diagnostics" / f"source_link_report_{now:%Y-%m-%d}.json"
+    return (
+        project_root
+        / "shared"
+        / "data"
+        / "diagnostics"
+        / f"source_link_report_{now:%Y-%m-%d}.json"
+    )

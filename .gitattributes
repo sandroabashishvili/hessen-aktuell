@@ -1,0 +1,9 @@
+# Mark generated static site output so GitHub Linguist highlights the Python source code
+index.html linguist-generated=true
+sitemap.xml linguist-generated=true
+archive/** linguist-generated=true
+cities/** linguist-generated=true
+topics/** linguist-generated=true
+jobs/** linguist-generated=true
+service/** linguist-generated=true
+shared/data/** linguist-generated=true

@@ -132,9 +132,9 @@ def parse_hessen_mobil_jobs(html: str, source: JobSource) -> list[JobItem]:
     seen: set[str] = set()
     pattern = re.compile(
         r'<button[^>]+aria-label="(?P<title>[^"]+)"'
-        r'.{0,9000}?<p><strong>Standort:</strong>\s*(?P<location>.*?)'
-        r'<br><strong>Bewerbungsfrist:</strong>\s*(?P<deadline>.*?)'
-        r'<br><strong>Kennziffer:</strong>\s*(?P<reference>.*?)</p>'
+        r".{0,9000}?<p><strong>Standort:</strong>\s*(?P<location>.*?)"
+        r"<br><strong>Bewerbungsfrist:</strong>\s*(?P<deadline>.*?)"
+        r"<br><strong>Kennziffer:</strong>\s*(?P<reference>.*?)</p>"
         r'.{0,5000}?<a[^>]+href="(?P<href>[^"]+)"',
         flags=re.S,
     )
@@ -152,7 +152,8 @@ def parse_hessen_mobil_jobs(html: str, source: JobSource) -> list[JobItem]:
                 item_id=_job_id(source.source_id, stable_key),
                 title=title,
                 employer=source.employer,
-                location=_clean_text(match.group("location")) or source.default_location,
+                location=_clean_text(match.group("location"))
+                or source.default_location,
                 employment_type="",
                 contract_type="",
                 pay_grade="",
@@ -218,9 +219,7 @@ def parse_rexx_jobs(
             else _department_from_title(title)
         )
         employment_type = (
-            _clean_text(columns.get(employment_column, ""))
-            if employment_column
-            else ""
+            _clean_text(columns.get(employment_column, "")) if employment_column else ""
         )
         jobs.append(
             JobItem(
@@ -284,12 +283,16 @@ def parse_offenbach_jobs(html: str, source: JobSource) -> list[JobItem]:
 
 
 def parse_giessen_jobs(html: str, source: JobSource) -> list[JobItem]:
-    starts = list(re.finditer(r'<h2 class="toggler-title">(.*?)</h2>', html, flags=re.S))
+    starts = list(
+        re.finditer(r'<h2 class="toggler-title">(.*?)</h2>', html, flags=re.S)
+    )
     jobs: list[JobItem] = []
     seen: set[str] = set()
     for index, title_match in enumerate(starts):
-        segment_end = starts[index + 1].start() if index + 1 < len(starts) else len(html)
-        segment = html[title_match.start():segment_end]
+        segment_end = (
+            starts[index + 1].start() if index + 1 < len(starts) else len(html)
+        )
+        segment = html[title_match.start() : segment_end]
         apply_match = re.search(
             r'<a href="([^"]*karriere\.giessen\.de/jobposting/[^"]+)"[^>]*>Jetzt bewerben</a>',
             segment,
@@ -358,11 +361,13 @@ def _clean_text(value: str) -> str:
 
 def _canonical_job_url(url: str) -> str:
     parsed = urlsplit(url)
-    query = urlencode([
-        (key, value)
-        for key, value in parse_qsl(parsed.query, keep_blank_values=True)
-        if key.casefold() != "sid"
-    ])
+    query = urlencode(
+        [
+            (key, value)
+            for key, value in parse_qsl(parsed.query, keep_blank_values=True)
+            if key.casefold() != "sid"
+        ]
+    )
     return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, query, ""))
 
 

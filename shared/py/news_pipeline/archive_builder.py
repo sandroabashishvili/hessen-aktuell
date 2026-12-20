@@ -36,15 +36,26 @@ class ArchiveBuilder:
         target.write_text(_render_day(day_iso, items), encoding="utf-8")
         return target
 
-    def build_index(self, archive_dir: Path, day_iso: str, items: list[NewsItem], archive_counts: dict[str, int] | None = None) -> Path:
+    def build_index(
+        self,
+        archive_dir: Path,
+        day_iso: str,
+        items: list[NewsItem],
+        archive_counts: dict[str, int] | None = None,
+    ) -> Path:
         archive_dir.mkdir(parents=True, exist_ok=True)
         target = archive_dir / "index.html"
-        target.write_text(_render_index(day_iso, items, archive_counts or {day_iso: len(items)}), encoding="utf-8")
+        target.write_text(
+            _render_index(day_iso, items, archive_counts or {day_iso: len(items)}),
+            encoding="utf-8",
+        )
         return target
 
 
 def _render_day(day_iso: str, items: list[NewsItem]) -> str:
-    ordered_items = sorted(items, key=lambda item: (item.published_date, item.item_id), reverse=True)
+    ordered_items = sorted(
+        items, key=lambda item: (item.published_date, item.item_id), reverse=True
+    )
     cards = "\n".join(story_card_list(ordered_items, "../../"))
     city_counts = grouped_counts(ordered_items, "city")
     topic_counts = grouped_counts(ordered_items, "topic")
@@ -53,22 +64,24 @@ def _render_day(day_iso: str, items: list[NewsItem]) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{head_meta(
-    title=f"Archiv {day_iso} | Hessen Aktuell",
-    description=f"Regionale Nachrichten im Hessen Aktuell Archiv für {day_iso}.",
-    prefix="../../",
-    canonical_path=f"/archive/{day_iso}/",
-)}
+{
+        head_meta(
+            title=f"Archiv {day_iso} | Hessen Aktuell",
+            description=f"Regionale Nachrichten im Hessen Aktuell Archiv für {day_iso}.",
+            prefix="../../",
+            canonical_path=f"/archive/{day_iso}/",
+        )
+    }
   <meta name="robots" content="noindex, follow">
   <link rel="stylesheet" href="../../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="archive-day">
   <header class="site-header">
-{brand_mark('../../')}
+{brand_mark("../../")}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="./">Archiv {day_iso}</a></h1>
     <p class="lede">Alle regionalen Meldungen dieses Tages aus den aktiven hessischen Quellen.</p>
-{page_nav('../../')}
+{page_nav("../../")}
   </header>
   <main class="page-shell">
     <section class="hero-grid">
@@ -80,7 +93,9 @@ def _render_day(day_iso: str, items: list[NewsItem]) -> str:
       <aside class="panel urgent-panel">
         <p class="section-label">Überblick</p>
         <p class="story-summary">Städte: {_format_counts(city_counts)}</p>
-        <p class="story-summary">Themen: {_format_counts(topic_counts, translate_topics=True)}</p>
+        <p class="story-summary">Themen: {
+        _format_counts(topic_counts, translate_topics=True)
+    }</p>
       </aside>
     </section>
     <section class="panel">
@@ -95,14 +110,16 @@ def _render_day(day_iso: str, items: list[NewsItem]) -> str:
       </div>
     </section>
   </main>
-{site_footer('../../')}
+{site_footer("../../")}
   <script src="../../shared/js/main.js"></script>
 </body>
 </html>
 """
 
 
-def _render_index(day_iso: str, items: list[NewsItem], archive_counts: dict[str, int]) -> str:
+def _render_index(
+    day_iso: str, items: list[NewsItem], archive_counts: dict[str, int]
+) -> str:
     description = "Archivübersicht für regionale Nachrichten von Hessen Aktuell."
     archive_cards = _archive_cards(archive_counts)
     return f"""<!DOCTYPE html>
@@ -110,21 +127,23 @@ def _render_index(day_iso: str, items: list[NewsItem], archive_counts: dict[str,
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{head_meta(
-    title="Archiv | Hessen Aktuell",
-    description=description,
-    prefix="../",
-    canonical_path="/archive/",
-)}
+{
+        head_meta(
+            title="Archiv | Hessen Aktuell",
+            description=description,
+            prefix="../",
+            canonical_path="/archive/",
+        )
+    }
   <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="archive-index">
   <header class="site-header">
-{brand_mark('../')}
+{brand_mark("../")}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../archive/">Archiv</a></h1>
     <p class="lede">Archivierte Tagesausgaben der letzten Tage — sortiert nach Datum, Stadt und Thema.</p>
-{page_nav('../')}
+{page_nav("../")}
   </header>
   <main class="page-shell">
     <section class="panel">
@@ -140,7 +159,7 @@ def _render_index(day_iso: str, items: list[NewsItem], archive_counts: dict[str,
       </div>
     </section>
   </main>
-{site_footer('../')}
+{site_footer("../")}
   <script src="../shared/js/main.js"></script>
 </body>
 </html>

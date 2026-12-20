@@ -41,9 +41,7 @@ def run_jobs_diagnostics() -> dict[str, object]:
         notices.append(f"empty sources: {', '.join(empty_sources)}")
 
     item_ids = [
-        str(item.get("item_id", ""))
-        for item in items
-        if isinstance(item, dict)
+        str(item.get("item_id", "")) for item in items if isinstance(item, dict)
     ]
     duplicate_ids = len(item_ids) - len(set(item_ids))
     if duplicate_ids:

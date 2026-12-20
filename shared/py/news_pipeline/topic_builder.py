@@ -42,7 +42,9 @@ TOPIC_DESCRIPTIONS: dict[str, str] = {
 
 
 class TopicPageBuilder:
-    def build_all(self, project_root: Path, day_iso: str, items: list[NewsItem]) -> dict[str, str]:
+    def build_all(
+        self, project_root: Path, day_iso: str, items: list[NewsItem]
+    ) -> dict[str, str]:
         topics = _known_topics(items)
         topic_paths = {
             topic: str(self.build(project_root, topic, day_iso, items))
@@ -51,7 +53,9 @@ class TopicPageBuilder:
         topic_paths["index"] = str(self.build_index(project_root, topics, items))
         return topic_paths
 
-    def build(self, project_root: Path, topic: str, day_iso: str, items: list[NewsItem]) -> Path:
+    def build(
+        self, project_root: Path, topic: str, day_iso: str, items: list[NewsItem]
+    ) -> Path:
         target = project_root / "topics" / _slug(topic) / "index.html"
         topic_items = sorted(
             (item for item in items if item.topic.lower() == topic.lower()),
@@ -62,7 +66,9 @@ class TopicPageBuilder:
         target.write_text(_render_topic(topic, day_iso, topic_items), encoding="utf-8")
         return target
 
-    def build_index(self, project_root: Path, topics: list[str], items: list[NewsItem]) -> Path:
+    def build_index(
+        self, project_root: Path, topics: list[str], items: list[NewsItem]
+    ) -> Path:
         target = project_root / "topics" / "index.html"
         target.write_text(_render_index(topics, items), encoding="utf-8")
         return target
@@ -81,21 +87,25 @@ def _render_topic(topic: str, day_iso: str, items: list[NewsItem]) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{head_meta(
-    title=f"{topic_label} | Hessen Aktuell",
-    description=description,
-    prefix="../../",
-    canonical_path=f"/topics/{_slug(topic)}/",
-)}
+{
+        head_meta(
+            title=f"{topic_label} | Hessen Aktuell",
+            description=description,
+            prefix="../../",
+            canonical_path=f"/topics/{_slug(topic)}/",
+        )
+    }
   <link rel="stylesheet" href="../../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="topic-{escape(_slug(topic))}">
   <header class="site-header">
-{brand_mark('../../')}
+{brand_mark("../../")}
     <p class="eyebrow">Hessen Aktuell</p>
-    <h1><a class="hero-link" href="../../topics/{escape(_slug(topic))}/">{escape(topic_label)}</a></h1>
+    <h1><a class="hero-link" href="../../topics/{escape(_slug(topic))}/">{
+        escape(topic_label)
+    }</a></h1>
     <p class="lede">{escape(description)}</p>
-{page_nav('../../')}
+{page_nav("../../")}
   </header>
   <main class="page-shell" aria-label="{escape(topic_label)} Themenseite">
     <section class="panel lead-panel">
@@ -107,7 +117,7 @@ def _render_topic(topic: str, day_iso: str, items: list[NewsItem]) -> str:
     </section>
 {feed_section}
   </main>
-{site_footer('../../')}
+{site_footer("../../")}
   <script src="../../shared/js/main.js"></script>
 </body>
 </html>
@@ -131,28 +141,32 @@ def _render_feed_section(topic: str, feed_cards: str) -> str:
 
 
 def _render_index(topics: list[str], items: list[NewsItem]) -> str:
-    cards = "\n".join(_topic_route(topic, _count_items(topic, items)) for topic in topics)
+    cards = "\n".join(
+        _topic_route(topic, _count_items(topic, items)) for topic in topics
+    )
     description = "Themenübersicht für Hessen Aktuell mit Politik, Verkehr, Polizei, Wirtschaft, Gesundheit & Soziales, Energie & Umwelt, Veranstaltungen und Sicherheit."
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{head_meta(
-    title="Themenmeldungen | Hessen Aktuell",
-    description=description,
-    prefix="../",
-    canonical_path="/topics/",
-)}
+{
+        head_meta(
+            title="Themenmeldungen | Hessen Aktuell",
+            description=description,
+            prefix="../",
+            canonical_path="/topics/",
+        )
+    }
   <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="topics-index">
   <header class="site-header">
-{brand_mark('../')}
+{brand_mark("../")}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../topics/">Themenmeldungen</a></h1>
     <p class="lede">Alle hessischen Meldungen übersichtlich nach acht Themenbereichen sortiert.</p>
-{page_nav('../')}
+{page_nav("../")}
   </header>
   <main class="page-shell">
     <section class="panel">
@@ -167,7 +181,7 @@ def _render_index(topics: list[str], items: list[NewsItem]) -> str:
       </div>
     </section>
   </main>
-{site_footer('../')}
+{site_footer("../")}
   <script src="../shared/js/main.js"></script>
 </body>
 </html>

@@ -28,8 +28,7 @@ def collect_jobs() -> tuple[list[JobItem], dict[str, int]]:
     source_counts: dict[str, int] = {}
     for source in sorted(JOB_SOURCES, key=lambda item: item.priority):
         source_jobs = [
-            job for job in collect_source_jobs(source)
-            if not _is_expired(job.deadline)
+            job for job in collect_source_jobs(source) if not _is_expired(job.deadline)
         ]
         source_counts[source.source_id] = len(source_jobs)
         jobs.extend(source_jobs)
@@ -42,7 +41,11 @@ def _deduplicate(jobs: list[JobItem]) -> list[JobItem]:
         unique[job.item_id] = job
     return sorted(
         unique.values(),
-        key=lambda job: (_deadline_date(job.deadline) or date.max, job.location, job.title),
+        key=lambda job: (
+            _deadline_date(job.deadline) or date.max,
+            job.location,
+            job.title,
+        ),
     )
 
 

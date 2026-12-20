@@ -40,7 +40,9 @@ def run_source_freshness_diagnostics() -> dict[str, object]:
     }
     output_path = _report_path(now)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return {**report, "report_path": str(output_path)}
 
 
@@ -95,7 +97,13 @@ def _check_source(source, day_iso: str) -> SourceFreshnessCheck:
 
 def _report_path(now: datetime) -> Path:
     project_root = Path(__file__).resolve().parents[3]
-    return project_root / "shared" / "data" / "diagnostics" / f"source_freshness_report_{now:%Y-%m-%d}.json"
+    return (
+        project_root
+        / "shared"
+        / "data"
+        / "diagnostics"
+        / f"source_freshness_report_{now:%Y-%m-%d}.json"
+    )
 
 
 def _age_days(latest_date: str, day_iso: str) -> int | None:

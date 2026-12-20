@@ -46,7 +46,9 @@ def _print_human_summary(
         print("Freshness notices:")
         for check in stale:
             age = "-" if check.get("age_days") is None else f"{check['age_days']}d"
-            print(f"- {check['source_id']}: latest {check['latest_date'] or '-'} ({age}); {check['note']}")
+            print(
+                f"- {check['source_id']}: latest {check['latest_date'] or '-'} ({age}); {check['note']}"
+            )
     print(
         "Content balance: "
         f"{content_balance['total_items']} items, "
@@ -73,11 +75,7 @@ def _print_human_summary(
         f"{result['sitemap']['missing']} missing, "
         f"robots {'ok' if result['sitemap']['robots_exists'] else 'missing'}"
     )
-    print(
-        "SEO meta: "
-        f"{result['seo']['ok']} ok, "
-        f"{result['seo']['missing']} missing"
-    )
+    print(f"SEO meta: {result['seo']['ok']} ok, {result['seo']['missing']} missing")
     print(
         "Site quality: "
         f"{result['site_quality']['pages_checked']} pages, "
@@ -110,7 +108,9 @@ def main() -> None:
     sitemap = run_sitemap_diagnostics()
     seo = run_seo_diagnostics()
     site_quality = run_site_quality_diagnostics()
-    effective_broken_source_links = _effective_broken_source_links(source_links, source_freshness)
+    effective_broken_source_links = _effective_broken_source_links(
+        source_links, source_freshness
+    )
     result = {
         "source_links": {
             "total": source_links["total"],
@@ -193,8 +193,9 @@ def main() -> None:
         print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
-
-def _effective_broken_source_links(source_links: dict[str, object], source_freshness: dict[str, object]) -> int:
+def _effective_broken_source_links(
+    source_links: dict[str, object], source_freshness: dict[str, object]
+) -> int:
     parser_verified_ids = {
         check["source_id"]
         for check in source_freshness["checks"]
@@ -205,7 +206,7 @@ def _effective_broken_source_links(source_links: dict[str, object], source_fresh
         for check in source_links["checks"]
         if check["status"] == "broken" and check["source_id"] not in parser_verified_ids
     )
+
+
 if __name__ == "__main__":
     main()
-
-

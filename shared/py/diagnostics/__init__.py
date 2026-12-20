@@ -1,2 +1,1 @@
 """Diagnostics for Hessen Aktuell."""
-

@@ -27,11 +27,15 @@ ARCHIVE_RETENTION_DAYS = 10
 DIAGNOSTICS_RETENTION_DAYS = 7
 AUTOMATION_LOG_RETENTION = 14
 MAX_CRON_LOG_LINES = 600
-DEFAULT_ILLUSTRATOR_SCRIPT = Path.home() / "workspace_tools" / "video_studio" / "run_illustrate.sh"
+DEFAULT_ILLUSTRATOR_SCRIPT = (
+    Path.home() / "workspace_tools" / "video_studio" / "run_illustrate.sh"
+)
 MAX_DAILY_AI_NEWS_IMAGES = 60
 
 
-def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[str, str | int]:
+def run_news_generation(
+    config: HessenNewsPipelineConfig | None = None,
+) -> dict[str, str | int]:
     resolved = config or load_config()
     local_now = datetime.now(ZoneInfo("Europe/Berlin"))
     day_iso = local_now.strftime("%Y-%m-%d")
@@ -44,8 +48,12 @@ def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[
         json.dumps(
             {
                 "day_iso": day_iso,
-                "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
-                "generated_at_local": local_now.strftime("%Y-%m-%d %H:%M:%S Europe/Berlin"),
+                "generated_at_utc": datetime.now(timezone.utc).strftime(
+                    "%Y-%m-%d %H:%M:%S UTC"
+                ),
+                "generated_at_local": local_now.strftime(
+                    "%Y-%m-%d %H:%M:%S Europe/Berlin"
+                ),
                 "mode": "source_adapter_mvp",
                 "count": len(items),
                 "items": [asdict(item) for item in items],
@@ -69,7 +77,9 @@ def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[
         resolved.archive_dir,
         day_iso,
         items,
-        archive_counts=_load_archive_counts(resolved, current_day=day_iso, current_count=len(items)),
+        archive_counts=_load_archive_counts(
+            resolved, current_day=day_iso, current_count=len(items)
+        ),
     )
     home_index_path = HomeIndexBuilder().build(
         resolved.project_root,
@@ -84,11 +94,15 @@ def run_news_generation(config: HessenNewsPipelineConfig | None = None) -> dict[
         city: str(city_builder.build(resolved.project_root, city, day_iso, items))
         for city in city_names
     }
-    city_paths["index"] = str(city_builder.build_index(resolved.project_root, city_names, items))
+    city_paths["index"] = str(
+        city_builder.build_index(resolved.project_root, city_names, items)
+    )
     topic_paths = TopicPageBuilder().build_all(resolved.project_root, day_iso, items)
     service_path = ServicePageBuilder().build(resolved.project_root)
     jobs_result = run_jobs_generation(resolved.project_root)
-    sitemap_result = build_sitemap(resolved.project_root, base_url=resolved.site_base_url)
+    sitemap_result = build_sitemap(
+        resolved.project_root, base_url=resolved.site_base_url
+    )
 
     return {
         "mode": "source_adapter_mvp",
@@ -161,7 +175,11 @@ def _purge_resolved_missing_person_notices(
             city = str(entry.get("city") or "").strip().lower()
             is_missing = any(m in blob for m in _MISSING_SEARCH_TERMS)
             is_retraction = any(t in blob for t in _MISSING_RETRACT_TERMS)
-            if is_missing and not is_retraction and (city in retracted_cities or "" in retracted_cities):
+            if (
+                is_missing
+                and not is_retraction
+                and (city in retracted_cities or "" in retracted_cities)
+            ):
                 changed = True
                 removed_total += 1
                 continue
@@ -237,7 +255,9 @@ def _load_archive_counts(
 
 def _prune_archive_history(config: HessenNewsPipelineConfig, *, keep_days: int) -> None:
     json_paths = sorted(config.data_dir.glob("news_items_*.json"), reverse=True)
-    keep_stems = {path.stem.removeprefix("news_items_") for path in json_paths[:keep_days]}
+    keep_stems = {
+        path.stem.removeprefix("news_items_") for path in json_paths[:keep_days]
+    }
     for old_json_path in json_paths[keep_days:]:
         old_json_path.unlink(missing_ok=True)
 
@@ -252,24 +272,34 @@ def _prune_archive_history(config: HessenNewsPipelineConfig, *, keep_days: int) 
             shutil.rmtree(archive_day_dir)
 
 
-def _generate_local_news_illustrations(items: list[NewsItem], config: HessenNewsPipelineConfig) -> None:
+def _generate_local_news_illustrations(
+    items: list[NewsItem], config: HessenNewsPipelineConfig
+) -> None:
     """Invoke Universal Video Studio's local GPU illustrator for priority Hessen stories (fail-open)."""
     script = DEFAULT_ILLUSTRATOR_SCRIPT
     if not script.is_file():
         return
     priority_items = _select_home_items(items, MAX_DAILY_AI_NEWS_IMAGES)
     out_dir = config.project_root / "shared" / "assets" / "news" / "items"
-    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
-        json.dump({"items": [asdict(it) for it in priority_items]}, tf, ensure_ascii=False)
+    with tempfile.NamedTemporaryFile(
+        "w", suffix=".json", encoding="utf-8", delete=False
+    ) as tf:
+        json.dump(
+            {"items": [asdict(it) for it in priority_items]}, tf, ensure_ascii=False
+        )
         tmp_path = Path(tf.name)
     try:
         subprocess.run(
             [
                 str(script),
-                "--input", str(tmp_path),
-                "--output-dir", str(out_dir),
-                "--site-type", "hessen_news",
-                "--max-items", str(MAX_DAILY_AI_NEWS_IMAGES),
+                "--input",
+                str(tmp_path),
+                "--output-dir",
+                str(out_dir),
+                "--site-type",
+                "hessen_news",
+                "--max-items",
+                str(MAX_DAILY_AI_NEWS_IMAGES),
                 "--non-blocking",
             ],
             check=False,
@@ -281,7 +311,9 @@ def _generate_local_news_illustrations(items: list[NewsItem], config: HessenNews
         tmp_path.unlink(missing_ok=True)
 
 
-def _prune_unused_item_images(config: HessenNewsPipelineConfig, *, current_items: list[NewsItem]) -> None:
+def _prune_unused_item_images(
+    config: HessenNewsPipelineConfig, *, current_items: list[NewsItem]
+) -> None:
     items_dir = config.project_root / "shared" / "assets" / "news" / "items"
     if not items_dir.is_dir():
         return
@@ -309,9 +341,13 @@ def _prune_diagnostics_and_logs(project_root: Path) -> None:
         cron_log = diag_dir / "hessen_publish_cron.log"
         if cron_log.is_file() and cron_log.stat().st_size > 200_000:
             try:
-                lines = cron_log.read_text(encoding="utf-8", errors="replace").splitlines()
+                lines = cron_log.read_text(
+                    encoding="utf-8", errors="replace"
+                ).splitlines()
                 if len(lines) > MAX_CRON_LOG_LINES:
-                    cron_log.write_text("\n".join(lines[-MAX_CRON_LOG_LINES:]) + "\n", encoding="utf-8")
+                    cron_log.write_text(
+                        "\n".join(lines[-MAX_CRON_LOG_LINES:]) + "\n", encoding="utf-8"
+                    )
             except OSError:
                 pass
 

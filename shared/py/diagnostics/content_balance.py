@@ -14,7 +14,9 @@ def run_content_balance_diagnostics() -> dict[str, object]:
     items = _load_items(latest_news)
     city_counts = Counter(item.get("city", "") for item in items if item.get("city"))
     topic_counts = Counter(item.get("topic", "") for item in items if item.get("topic"))
-    source_counts = Counter(item.get("source_name", "") for item in items if item.get("source_name"))
+    source_counts = Counter(
+        item.get("source_name", "") for item in items if item.get("source_name")
+    )
     report = {
         "generated_at": now.strftime("%Y-%m-%d %H:%M:%S Europe/Berlin"),
         "news_path": str(latest_news) if latest_news else "",
@@ -28,7 +30,9 @@ def run_content_balance_diagnostics() -> dict[str, object]:
     }
     output_path = _report_path(project_root, now)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return {**report, "report_path": str(output_path)}
 
 
@@ -53,7 +57,9 @@ def _top_item(counter: Counter[str]) -> dict[str, object]:
     return {"name": name, "count": count}
 
 
-def _status(total_items: int, city_counts: Counter[str], source_counts: Counter[str]) -> str:
+def _status(
+    total_items: int, city_counts: Counter[str], source_counts: Counter[str]
+) -> str:
     if total_items == 0:
         return "empty"
     top_city = city_counts.most_common(1)[0][1] if city_counts else 0
@@ -64,4 +70,10 @@ def _status(total_items: int, city_counts: Counter[str], source_counts: Counter[
 
 
 def _report_path(project_root: Path, now: datetime) -> Path:
-    return project_root / "shared" / "data" / "diagnostics" / f"content_balance_report_{now:%Y-%m-%d}.json"
+    return (
+        project_root
+        / "shared"
+        / "data"
+        / "diagnostics"
+        / f"content_balance_report_{now:%Y-%m-%d}.json"
+    )

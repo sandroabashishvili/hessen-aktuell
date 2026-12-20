@@ -21,13 +21,17 @@ CSS_VERSION = "20261219a"
 
 
 def ai_item_image_filename(source_url: str, item_id: str = "", title: str = "") -> str:
-    identity = (source_url or "").strip() or (item_id or "").strip() or (title or "").strip()
+    identity = (
+        (source_url or "").strip() or (item_id or "").strip() or (title or "").strip()
+    )
     key = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:12]
     return f"ai_{key}.webp"
 
 
 def head_meta(*, title: str, description: str, prefix: str, canonical_path: str) -> str:
-    canonical = canonical_path if canonical_path.startswith("/") else f"/{canonical_path}"
+    canonical = (
+        canonical_path if canonical_path.startswith("/") else f"/{canonical_path}"
+    )
     canonical_url = _absolute_site_url(canonical)
     social_image_url = _absolute_site_url(DEFAULT_SOCIAL_IMAGE)
     structured_data = json.dumps(
@@ -65,7 +69,9 @@ def head_meta(*, title: str, description: str, prefix: str, canonical_path: str)
 
 
 def _absolute_site_url(path: str) -> str:
-    base_url = os.environ.get("HESSEN_AKTUELL_BASE_URL", "http://localhost:8090").rstrip("/")
+    base_url = os.environ.get(
+        "HESSEN_AKTUELL_BASE_URL", "http://localhost:8090"
+    ).rstrip("/")
     clean_path = path if path.startswith("/") else f"/{path}"
     return f"{base_url}{clean_path}"
 
@@ -186,7 +192,9 @@ def story_card(
     used_images: set[str] | None = None,
     eager: bool = False,
 ) -> str:
-    media_html = _story_media(item, prefix, visual_index, used_images=used_images, eager=eager)
+    media_html = _story_media(
+        item, prefix, visual_index, used_images=used_images, eager=eager
+    )
     summary = _public_summary(item)
     title = _public_title(item.title)
     summary_html = f"\n          <p>{escape(summary)}</p>" if summary else ""
@@ -203,7 +211,9 @@ def story_card(
         </article>"""
 
 
-def story_card_list(items: list[NewsItem], prefix: str = "./", eager_first: bool = False) -> list[str]:
+def story_card_list(
+    items: list[NewsItem], prefix: str = "./", eager_first: bool = False
+) -> list[str]:
     topic_counts: dict[str, int] = {}
     used_images: set[str] = set()
     cards: list[str] = []
@@ -212,7 +222,13 @@ def story_card_list(items: list[NewsItem], prefix: str = "./", eager_first: bool
         visual_index = topic_counts.get(topic_key, 0)
         topic_counts[topic_key] = visual_index + 1
         cards.append(
-            story_card(item, prefix, visual_index, used_images=used_images, eager=(eager_first and idx == 0))
+            story_card(
+                item,
+                prefix,
+                visual_index,
+                used_images=used_images,
+                eager=(eager_first and idx == 0),
+            )
         )
     return cards
 
@@ -223,7 +239,9 @@ def city_photo_asset_path(city: str) -> str | None:
     return f"shared/assets/cities/{slug}.webp" if candidate.is_file() else None
 
 
-def city_route_media(city: str, prefix: str, fallback_topic: str, fallback_image: str) -> str:
+def city_route_media(
+    city: str, prefix: str, fallback_topic: str, fallback_image: str
+) -> str:
     rel = city_photo_asset_path(city)
     if rel:
         return (
@@ -301,7 +319,11 @@ def _story_media(
     eager: bool = False,
 ) -> str:
     topic_class = _topic_class(item.topic)
-    load_attrs = 'loading="eager" fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    load_attrs = (
+        'loading="eager" fetchpriority="high" decoding="async"'
+        if eager
+        else 'loading="lazy" decoding="async"'
+    )
     if item.media_type == "youtube" and item.media_url:
         return (
             f'<div class="story-media story-media-youtube">'
@@ -347,7 +369,16 @@ def _story_media(
 
 def _topic_class(topic: str) -> str:
     normalized = topic.strip().lower()
-    if normalized in {"police", "transport", "events", "economy", "politics", "safety", "health", "environment"}:
+    if normalized in {
+        "police",
+        "transport",
+        "events",
+        "economy",
+        "politics",
+        "safety",
+        "health",
+        "environment",
+    }:
         return f"story-media-{normalized}"
     return "story-media-general"
 
@@ -361,8 +392,13 @@ def _pick_non_repeating_topic_image(
     candidates = list(_topic_image_candidates(normalized))
     if not candidates:
         return None
-    start = visual_index % len(candidates) if visual_index is not None else (
-        int(hashlib.sha1(item.item_id.encode("utf-8")).hexdigest()[:8], 16) % len(candidates)
+    start = (
+        visual_index % len(candidates)
+        if visual_index is not None
+        else (
+            int(hashlib.sha1(item.item_id.encode("utf-8")).hexdigest()[:8], 16)
+            % len(candidates)
+        )
     )
     rotated = candidates[start:] + candidates[:start]
     if used_images is not None:
@@ -383,21 +419,30 @@ def _topic_image_name(topic: str, stable_key: str) -> str | None:
 
 
 def _topic_image_candidates(normalized_topic: str) -> tuple[str, ...]:
-    webp = tuple(path.name for path in sorted(TOPIC_IMAGE_DIR.glob(f"{normalized_topic}-*.webp")))
+    webp = tuple(
+        path.name for path in sorted(TOPIC_IMAGE_DIR.glob(f"{normalized_topic}-*.webp"))
+    )
     if webp:
         return webp
-    return tuple(path.name for path in sorted(TOPIC_IMAGE_DIR.glob(f"{normalized_topic}-*.png")))
+    return tuple(
+        path.name for path in sorted(TOPIC_IMAGE_DIR.glob(f"{normalized_topic}-*.png"))
+    )
 
 
 def _public_summary(item: NewsItem) -> str:
-    if item.summary.startswith("Source watch entry for ") or "The MVP stores attribution" in item.summary:
+    if (
+        item.summary.startswith("Source watch entry for ")
+        or "The MVP stores attribution" in item.summary
+    ):
         return (
             f"Aktuelle Meldungen zu {display_topic(item.topic)} in {item.city}. "
             "Die Karte verweist auf die vollständige Originalmeldung mit weiteren Details."
         )
     summary = item.summary.strip()
     summary = re.sub(r"^\([a-z]{2,4}\)\s+", "", summary, flags=re.IGNORECASE)
-    summary = re.sub(r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s/]{1,35}\s*\(ots\)\s*[-–—:]\s*", "", summary)
+    summary = re.sub(
+        r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s/]{1,35}\s*\(ots\)\s*[-–—:]\s*", "", summary
+    )
     summary = re.sub(r"^\d+\.\s+", "", summary)
     summary = re.sub(r"\(([a-z]{1,4})\)([A-ZÄÖÜ])", r" \2", summary)
     summary = re.sub(r"\s+", " ", summary).strip()

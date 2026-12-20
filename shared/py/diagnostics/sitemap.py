@@ -43,7 +43,11 @@ def run_sitemap_diagnostics() -> dict[str, object]:
         if route in sitemap_routes:
             checks.append(SitemapCheck(route, "ok", "covered by sitemap"))
         else:
-            checks.append(SitemapCheck(route, "missing", "public HTML route is missing from sitemap"))
+            checks.append(
+                SitemapCheck(
+                    route, "missing", "public HTML route is missing from sitemap"
+                )
+            )
 
     report = {
         "generated_at": now.strftime("%Y-%m-%d %H:%M:%S Europe/Berlin"),
@@ -56,7 +60,9 @@ def run_sitemap_diagnostics() -> dict[str, object]:
     }
     output_path = _report_path(project_root, now)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return {**report, "report_path": str(output_path)}
 
 
@@ -78,7 +84,11 @@ def _public_html_pages(project_root: Path) -> list[Path]:
         rel_parts = path.relative_to(project_root).parts
         if set(rel_parts).intersection(ignored_parts):
             continue
-        if len(rel_parts) >= 3 and rel_parts[0] == "archive" and _ARCHIVE_DAY_RE.match(rel_parts[1]):
+        if (
+            len(rel_parts) >= 3
+            and rel_parts[0] == "archive"
+            and _ARCHIVE_DAY_RE.match(rel_parts[1])
+        ):
             continue
         pages.append(path)
     return sorted(pages)
@@ -104,4 +114,10 @@ def _base_path() -> str:
 
 
 def _report_path(project_root: Path, now: datetime) -> Path:
-    return project_root / "shared" / "data" / "diagnostics" / f"sitemap_report_{now:%Y-%m-%d}.json"
+    return (
+        project_root
+        / "shared"
+        / "data"
+        / "diagnostics"
+        / f"sitemap_report_{now:%Y-%m-%d}.json"
+    )

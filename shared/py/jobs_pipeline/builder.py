@@ -238,24 +238,17 @@ class JobsPageBuilder:
             prefix="../",
         )
         active_sources = [
-            source for source in JOB_SOURCES
-            if source_counts.get(source.source_id, 0)
+            source for source in JOB_SOURCES if source_counts.get(source.source_id, 0)
         ]
-        source_summary = (
-            f"{len(active_sources)} offizielle Arbeitgeberportale"
-        )
+        source_summary = f"{len(active_sources)} offizielle Arbeitgeberportale"
         source_names = ", ".join(source.name for source in active_sources)
         cities = sorted(
             {filter_city for _, _, _, filter_city, _ in decorated_jobs if filter_city},
             key=str.casefold,
         )
-        category_counts = Counter(
-            category for _, category, _, _, _ in decorated_jobs
-        )
+        category_counts = Counter(category for _, category, _, _, _ in decorated_jobs)
         categories = sorted(category_counts, key=str.casefold)
-        city_counts = Counter(
-            filter_city for _, _, _, filter_city, _ in decorated_jobs
-        )
+        city_counts = Counter(filter_city for _, _, _, filter_city, _ in decorated_jobs)
         featured_cities = [
             (city, slug, city_counts.get(city, 0))
             for city, slug in FEATURED_JOB_CITIES
@@ -276,10 +269,7 @@ class JobsPageBuilder:
             encoding="utf-8",
         )
         for city, slug in FEATURED_JOB_CITIES:
-            city_jobs = [
-                item for item in decorated_jobs
-                if item[3] == city
-            ]
+            city_jobs = [item for item in decorated_jobs if item[3] == city]
             _write_city_page(
                 output_dir=output_dir,
                 city=city,
@@ -317,8 +307,7 @@ def _render_page(
         for category in categories
     )
     portal_links = " · ".join(
-        _portal_link(name, url)
-        for name, _, url in FALLBACK_JOB_PORTALS
+        _portal_link(name, url) for name, _, url in FALLBACK_JOB_PORTALS
     )
     empty_message = (
         "Aktuell passen keine Stellen zu dieser Auswahl."
@@ -346,8 +335,8 @@ def _render_page(
     <p class="eyebrow">Offizielle Quellen · Direkte Bewerbung</p>
     <h1><a class="hero-link" href="../jobs/">Jobs in Hessen</a></h1>
     <p class="lede">Öffentliche Stellenangebote in Hessen nach Ort und Bereich filtern — direkte Bewerbung beim Arbeitgeber.</p>
-{page_nav('../')}
-{brand_mark('../')}
+{page_nav("../")}
+{brand_mark("../")}
   </header>
   <main class="page-shell jobs-page" aria-label="Jobs in Hessen">
     <section class="page-hero-banner" aria-label="Öffentlicher Dienst in Hessen">
@@ -419,7 +408,7 @@ def _render_page(
 
     <p class="jobs-disclaimer">Hessen Aktuell speichert keine Bewerbungsdaten und übernimmt keine vollständigen Ausschreibungstexte. Verbindlich sind Angaben und Fristen beim jeweiligen Arbeitgeber.</p>
   </main>
-{site_footer('../')}
+{site_footer("../")}
   <script src="../shared/js/main.js"></script>
 </body>
 </html>
@@ -455,7 +444,9 @@ def _write_city_page(
         decorated_jobs,
         prefix="../../",
     )
-    city_categories = sorted({category for _, category, _, _, _ in decorated_jobs}, key=str.casefold)
+    city_categories = sorted(
+        {category for _, category, _, _, _ in decorated_jobs}, key=str.casefold
+    )
     city_dir.joinpath("index.html").write_text(
         _render_city_page(
             city=city,
@@ -511,8 +502,8 @@ def _render_city_page(
     <p class="eyebrow">Offizielle Quellen · Direkte Bewerbung</p>
     <h1><a class="hero-link" href="./">Jobs in {escape(city)}</a></h1>
     <p class="lede">Aktuelle kommunale und öffentliche Stellenangebote für {escape(city)} kompakt an einem Ort.</p>
-{page_nav('../../')}
-{brand_mark('../../')}
+{page_nav("../../")}
+{brand_mark("../../")}
   </header>
   <main class="page-shell jobs-page" aria-label="Jobs in {escape(city)}">
     <section class="page-hero-banner" aria-label="Jobs in {escape(city)}">
@@ -546,7 +537,7 @@ def _render_city_page(
         <span>Bereich</span>
         <select id="job-category">
           <option value="">Alle Bereiche</option>
-{''.join(f'          <option value="{escape(_filter_value(category), quote=True)}">{escape(category)}</option>\n' for category in categories)}
+{"".join(f'          <option value="{escape(_filter_value(category), quote=True)}">{escape(category)}</option>\n' for category in categories)}
         </select>
       </label>
       <label>
@@ -569,7 +560,7 @@ def _render_city_page(
       <div class="story-stack story-grid jobs-grid" id="jobs-list" data-page-size="{PAGE_SIZE}">
 {cards}
       </div>
-      <p class="jobs-empty" id="jobs-empty"{'' if not jobs else ' hidden'}>{escape(empty_message)}</p>
+      <p class="jobs-empty" id="jobs-empty"{"" if not jobs else " hidden"}>{escape(empty_message)}</p>
       <nav class="jobs-pagination" id="job-pagination" aria-label="Seitennavigation">
         <button id="job-page-first" type="button" aria-label="Erste Seite">« Erste</button>
         <button id="job-page-prev" type="button">← Zurück</button>
@@ -581,7 +572,7 @@ def _render_city_page(
 
     <p class="jobs-disclaimer">Hessen Aktuell speichert keine Bewerbungsdaten. Verbindlich sind ausschließlich die Angaben und Fristen in der verlinkten Originalausschreibung.</p>
   </main>
-{site_footer('../../')}
+{site_footer("../../")}
   <script src="../../shared/js/main.js"></script>
 </body>
 </html>
@@ -654,7 +645,9 @@ def _render_job_cards(
 ) -> str:
     seen_per_category: Counter[str] = Counter()
     rendered: list[str] = []
-    for position, (job, category, visual_topic, filter_city, _index) in enumerate(decorated_jobs):
+    for position, (job, category, visual_topic, filter_city, _index) in enumerate(
+        decorated_jobs
+    ):
         category_slot = seen_per_category[category]
         seen_per_category[category] += 1
         rendered.append(
@@ -672,9 +665,19 @@ def _render_job_cards(
 
 
 _GERMAN_MONTH_NUMS = {
-    "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
-    "mai": 5, "juni": 6, "juli": 7, "august": 8,
-    "september": 9, "oktober": 10, "november": 11, "dezember": 12,
+    "januar": 1,
+    "februar": 2,
+    "märz": 3,
+    "maerz": 3,
+    "april": 4,
+    "mai": 5,
+    "juni": 6,
+    "juli": 7,
+    "august": 8,
+    "september": 9,
+    "oktober": 10,
+    "november": 11,
+    "dezember": 12,
 }
 
 
@@ -739,7 +742,9 @@ def _job_card(
         if job.department
         else ""
     )
-    clean_title = re.sub(r"\s*([:*_])\s*(in|innen|r|n)\b", r"\1\2", job.title or "", flags=re.IGNORECASE)
+    clean_title = re.sub(
+        r"\s*([:*_])\s*(in|innen|r|n)\b", r"\1\2", job.title or "", flags=re.IGNORECASE
+    )
     image_name = _job_image_name(job, category, visual_topic, index)
     img_src = f"{prefix}shared/assets/jobs/{escape(image_name, quote=True)}"
     ai_badge = '\n            <span class="story-ai-badge" aria-hidden="true">KI-Symbolbild</span>'
@@ -749,7 +754,11 @@ def _job_card(
         today_label="Heute neu",
         older_prefix="Seit ",
     )
-    meta_html = f'\n            <div class="meta-row job-meta-row">{freshness_html}</div>' if freshness_html else ""
+    meta_html = (
+        f'\n            <div class="meta-row job-meta-row">{freshness_html}</div>'
+        if freshness_html
+        else ""
+    )
     hidden_attribute = " hidden" if initially_hidden else ""
     deadline_iso = _deadline_sort_key(job.deadline)
     return f"""
@@ -759,7 +768,7 @@ def _job_card(
           data-job-search="{escape(_filter_value(search_text), quote=True)}"
           data-job-title="{escape(_filter_value(clean_title), quote=True)}"
           data-job-deadline="{escape(deadline_iso, quote=True)}"
-          data-job-first-seen="{escape(job.first_seen or '', quote=True)}">
+          data-job-first-seen="{escape(job.first_seen or "", quote=True)}">
           <a class="story-media story-media-generated job-media" href="{escape(job.source_url, quote=True)}" rel="nofollow noopener" target="_blank" aria-label="{escape(clean_title, quote=True)} – Originalausschreibung">
             <img src="{img_src}" alt="" loading="lazy" decoding="async" {img_dims}>{ai_badge}
           </a>
@@ -778,9 +787,7 @@ def _classify_job(job: JobItem) -> tuple[str, str]:
     for category, visual_topic, keywords in CATEGORY_RULES:
         if any(_filter_value(keyword) in title_haystack for keyword in keywords):
             return category, visual_topic
-    full_haystack = _filter_value(
-        " ".join((job.title, job.department, job.reference))
-    )
+    full_haystack = _filter_value(" ".join((job.title, job.department, job.reference)))
     for category, visual_topic, keywords in CATEGORY_RULES:
         if any(_filter_value(keyword) in full_haystack for keyword in keywords):
             return category, visual_topic
@@ -812,7 +819,7 @@ def _job_city_label(location: str) -> str:
     if lowered.startswith("sm "):
         return cleaned[3:]
     if lowered.startswith("wahlweise "):
-        choices = cleaned[len("wahlweise "):].replace(" oder ", " / ")
+        choices = cleaned[len("wahlweise ") :].replace(" oder ", " / ")
         return choices[:1].upper() + choices[1:]
     # Keep the location filter compact and avoid near-duplicate city entries.
     if lowered.startswith("kassel /"):

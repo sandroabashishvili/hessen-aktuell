@@ -6,7 +6,9 @@ from pathlib import Path
 from .models import NewsSource
 
 
-REGISTRY_PATH = Path(__file__).resolve().parents[3] / "shared" / "data" / "source_registry.json"
+REGISTRY_PATH = (
+    Path(__file__).resolve().parents[3] / "shared" / "data" / "source_registry.json"
+)
 
 
 def load_sources() -> tuple[NewsSource, ...]:

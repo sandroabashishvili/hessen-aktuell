@@ -63,7 +63,9 @@ def run_internal_link_diagnostics() -> dict[str, object]:
     }
     output_path = _report_path(project_root, now)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    output_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return {**report, "report_path": str(output_path)}
 
 
@@ -76,16 +78,22 @@ def _check_html_file(project_root: Path, html_path: Path) -> list[InternalLinkCh
     return checks
 
 
-def _check_link(project_root: Path, html_path: Path, tag: str, attr: str, raw_url: str) -> InternalLinkCheck:
+def _check_link(
+    project_root: Path, html_path: Path, tag: str, attr: str, raw_url: str
+) -> InternalLinkCheck:
     clean_url = raw_url.strip()
     source_file = _relative(project_root, html_path)
     if _should_skip(clean_url):
-        return InternalLinkCheck(source_file, tag, attr, clean_url, "", "skipped", "external or non-file URL")
+        return InternalLinkCheck(
+            source_file, tag, attr, clean_url, "", "skipped", "external or non-file URL"
+        )
 
     parsed = urlparse(clean_url)
     local_path = unquote(parsed.path)
     if not local_path:
-        return InternalLinkCheck(source_file, tag, attr, clean_url, "", "skipped", "empty local path")
+        return InternalLinkCheck(
+            source_file, tag, attr, clean_url, "", "skipped", "empty local path"
+        )
 
     if local_path.startswith("/"):
         resolved = project_root / local_path.lstrip("/")
@@ -94,14 +102,38 @@ def _check_link(project_root: Path, html_path: Path, tag: str, attr: str, raw_ur
 
     resolved = resolved.resolve()
     if not _is_inside(project_root, resolved):
-        return InternalLinkCheck(source_file, tag, attr, clean_url, str(resolved), "broken", "resolves outside project")
+        return InternalLinkCheck(
+            source_file,
+            tag,
+            attr,
+            clean_url,
+            str(resolved),
+            "broken",
+            "resolves outside project",
+        )
 
     target = resolved / "index.html" if clean_url.rstrip().endswith("/") else resolved
     if target.is_dir():
         target = target / "index.html"
     if target.exists():
-        return InternalLinkCheck(source_file, tag, attr, clean_url, _relative(project_root, target), "ok", "reachable")
-    return InternalLinkCheck(source_file, tag, attr, clean_url, _relative(project_root, target), "broken", "missing local target")
+        return InternalLinkCheck(
+            source_file,
+            tag,
+            attr,
+            clean_url,
+            _relative(project_root, target),
+            "ok",
+            "reachable",
+        )
+    return InternalLinkCheck(
+        source_file,
+        tag,
+        attr,
+        clean_url,
+        _relative(project_root, target),
+        "broken",
+        "missing local target",
+    )
 
 
 def _should_skip(url: str) -> bool:
@@ -130,4 +162,10 @@ def _relative(project_root: Path, path: Path) -> str:
 
 
 def _report_path(project_root: Path, now: datetime) -> Path:
-    return project_root / "shared" / "data" / "diagnostics" / f"internal_link_report_{now:%Y-%m-%d}.json"
+    return (
+        project_root
+        / "shared"
+        / "data"
+        / "diagnostics"
+        / f"internal_link_report_{now:%Y-%m-%d}.json"
+    )

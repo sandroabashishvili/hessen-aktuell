@@ -40,7 +40,9 @@ def _attach_first_seen_dates(
         enriched.append(replace(job, first_seen=first_seen))
 
     # Keep active jobs plus recently seen jobs within retention window
-    cutoff = (date.fromisoformat(today_iso) - timedelta(days=SEEN_RETENTION_DAYS)).isoformat()
+    cutoff = (
+        date.fromisoformat(today_iso) - timedelta(days=SEEN_RETENTION_DAYS)
+    ).isoformat()
     pruned = {
         k: v
         for k, v in stored.items()
@@ -68,14 +70,20 @@ def run_jobs_generation(project_root: Path | None = None) -> dict[str, object]:
     raw_jobs, source_counts = collect_jobs()
     data_dir = root / "shared" / "data" / "jobs"
     data_dir.mkdir(parents=True, exist_ok=True)
-    jobs = _attach_first_seen_dates(raw_jobs, data_dir / "jobs_seen_dates.json", today_iso=today_iso)
+    jobs = _attach_first_seen_dates(
+        raw_jobs, data_dir / "jobs_seen_dates.json", today_iso=today_iso
+    )
 
     data_path = data_dir / "jobs_latest.json"
     data_path.write_text(
         json.dumps(
             {
-                "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
-                "generated_at_local": local_now.strftime("%Y-%m-%d %H:%M:%S Europe/Berlin"),
+                "generated_at_utc": datetime.now(timezone.utc).strftime(
+                    "%Y-%m-%d %H:%M:%S UTC"
+                ),
+                "generated_at_local": local_now.strftime(
+                    "%Y-%m-%d %H:%M:%S Europe/Berlin"
+                ),
                 "mode": "official_source_adapters",
                 "count": len(jobs),
                 "source_counts": source_counts,

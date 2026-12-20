@@ -39,7 +39,9 @@ CITY_VISUALS: dict[str, tuple[str, str]] = {
 
 
 class CityPageBuilder:
-    def build(self, project_root: Path, city: str, day_iso: str, items: list[NewsItem]) -> Path:
+    def build(
+        self, project_root: Path, city: str, day_iso: str, items: list[NewsItem]
+    ) -> Path:
         target = project_root / "cities" / city.lower() / "index.html"
         city_items = sorted(
             (item for item in items if item.city.lower() == city.lower()),
@@ -50,7 +52,9 @@ class CityPageBuilder:
         target.write_text(_render_city(city, day_iso, city_items), encoding="utf-8")
         return target
 
-    def build_index(self, project_root: Path, cities: list[str], items: list[NewsItem]) -> Path:
+    def build_index(
+        self, project_root: Path, cities: list[str], items: list[NewsItem]
+    ) -> Path:
         target = project_root / "cities" / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(_render_index(cities, items), encoding="utf-8")
@@ -63,7 +67,9 @@ def _render_city(city: str, day_iso: str, items: list[NewsItem]) -> str:
     lead_card = rendered_cards[0] if lead else _empty_state(city)
     feed_items = items[1:9]
     feed_section = _render_feed_section(city, rendered_cards[1:]) if feed_items else ""
-    description = f"Regionale Nachrichten aus {city} mit lokalen Meldungen, Themen und Archiv."
+    description = (
+        f"Regionale Nachrichten aus {city} mit lokalen Meldungen, Themen und Archiv."
+    )
     city_desc = CITY_DESCRIPTIONS.get(city, description)
     hero_rel = city_photo_asset_path(city)
     hero_banner = (
@@ -90,21 +96,27 @@ def _render_city(city: str, day_iso: str, items: list[NewsItem]) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{head_meta(
-    title=f"{city} Nachrichten | Hessen Aktuell",
-    description=description,
-    prefix="../../",
-    canonical_path=f"/cities/{city.lower()}/",
-)}
+{
+        head_meta(
+            title=f"{city} Nachrichten | Hessen Aktuell",
+            description=description,
+            prefix="../../",
+            canonical_path=f"/cities/{city.lower()}/",
+        )
+    }
   <link rel="stylesheet" href="../../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="city-{escape(city.lower())}">
   <header class="site-header">
-{brand_mark('../../')}
+{brand_mark("../../")}
     <p class="eyebrow">Hessen Aktuell</p>
-    <h1><a class="hero-link" href="../../cities/{escape(city.lower())}/">{escape(city)}</a></h1>
-    <p class="lede">Aktuelle Meldungen und offizielle Quellen aus {escape(city)} kompakt an einem Ort.</p>
-{page_nav('../../')}
+    <h1><a class="hero-link" href="../../cities/{escape(city.lower())}/">{
+        escape(city)
+    }</a></h1>
+    <p class="lede">Aktuelle Meldungen und offizielle Quellen aus {
+        escape(city)
+    } kompakt an einem Ort.</p>
+{page_nav("../../")}
   </header>
   <main class="page-shell" aria-label="{escape(city)} Stadtseite">
 {hero_banner}    <section class="panel lead-panel">
@@ -116,7 +128,7 @@ def _render_city(city: str, day_iso: str, items: list[NewsItem]) -> str:
     </section>
 {feed_section}
   </main>
-{site_footer('../../')}
+{site_footer("../../")}
   <script src="../../shared/js/main.js"></script>
 </body>
 </html>
@@ -157,21 +169,23 @@ def _render_index(cities: list[str], items: list[NewsItem]) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{head_meta(
-    title="Stadtmeldungen | Hessen Aktuell",
-    description=description,
-    prefix="../",
-    canonical_path="/cities/",
-)}
+{
+        head_meta(
+            title="Stadtmeldungen | Hessen Aktuell",
+            description=description,
+            prefix="../",
+            canonical_path="/cities/",
+        )
+    }
   <link rel="stylesheet" href="../shared/css/styles.css?v={CSS_VERSION}">
 </head>
 <body data-page="cities-index">
   <header class="site-header">
-{brand_mark('../')}
+{brand_mark("../")}
     <p class="eyebrow">Hessen Aktuell</p>
     <h1><a class="hero-link" href="../cities/">Stadtmeldungen</a></h1>
     <p class="lede">Regionale Meldungen nach Stadt — Kassel, Frankfurt, Darmstadt und Wiesbaden im Überblick.</p>
-{page_nav('../')}
+{page_nav("../")}
   </header>
   <main class="page-shell">
     <section class="panel">
@@ -186,7 +200,7 @@ def _render_index(cities: list[str], items: list[NewsItem]) -> str:
       </div>
     </section>
   </main>
-{site_footer('../')}
+{site_footer("../")}
   <script src="../shared/js/main.js"></script>
 </body>
 </html>
@@ -195,10 +209,12 @@ def _render_index(cities: list[str], items: list[NewsItem]) -> str:
 
 def _city_route(city: str, count: int) -> str:
     description = CITY_DESCRIPTIONS.get(city, "Regionale Meldungen.")
-    visual_topic, image_name = CITY_VISUALS.get(city, (CITY_TOPICS.get(city, "Politics"), "politics-01.webp"))
+    visual_topic, image_name = CITY_VISUALS.get(
+        city, (CITY_TOPICS.get(city, "Politics"), "politics-01.webp")
+    )
     return (
         f'        <a class="route-card" href="./{escape(city.lower())}/">'
-        f'{city_route_media(city, "../", visual_topic, image_name)}'
+        f"{city_route_media(city, '../', visual_topic, image_name)}"
         f"<strong>{escape(city)}</strong>"
         f"<span>{escape(description)} {count} Meldungen.</span>"
         "</a>"

@@ -35,7 +35,10 @@ def collect_source_items(source: NewsSource, day_iso: str) -> list[NewsItem]:
         return collect_darmstadt_presse_items(source, day_iso)
     if source.source_id == "polizei-darmstadt-presse":
         return collect_presseportal_darmstadt_items(source, day_iso)
-    if source.source_id in {"hessen-government-presse", "hessen-economy-transport-presse"}:
+    if source.source_id in {
+        "hessen-government-presse",
+        "hessen-economy-transport-presse",
+    }:
         return collect_hessen_press_items(source, day_iso)
     return []
 
@@ -62,7 +65,9 @@ def collect_landkreis_kassel_items(source: NewsSource, day_iso: str) -> list[New
     return parse_landkreis_kassel_items(html, source, day_iso)
 
 
-def collect_polizei_nordhessen_items(source: NewsSource, day_iso: str) -> list[NewsItem]:
+def collect_polizei_nordhessen_items(
+    source: NewsSource, day_iso: str
+) -> list[NewsItem]:
     xml = fetch_text("https://www.presseportal.de/rss/dienststelle_44143.rss2?langid=1")
     if xml:
         items = parse_rss_items(xml, source, day_iso)
@@ -74,21 +79,27 @@ def collect_polizei_nordhessen_items(source: NewsSource, day_iso: str) -> list[N
     return parse_polizei_nordhessen_items(html, source, day_iso)
 
 
-def collect_presseportal_frankfurt_items(source: NewsSource, day_iso: str) -> list[NewsItem]:
+def collect_presseportal_frankfurt_items(
+    source: NewsSource, day_iso: str
+) -> list[NewsItem]:
     xml = fetch_text("https://www.presseportal.de/rss/dienststelle_4970.rss2?langid=1")
     if not xml:
         return []
     return parse_rss_items(xml, source, day_iso)
 
 
-def collect_presseportal_wiesbaden_items(source: NewsSource, day_iso: str) -> list[NewsItem]:
+def collect_presseportal_wiesbaden_items(
+    source: NewsSource, day_iso: str
+) -> list[NewsItem]:
     xml = fetch_text("https://www.presseportal.de/rss/polizei/r/Wiesbaden.rss2")
     if not xml:
         return []
     return parse_rss_items(xml, source, day_iso)
 
 
-def collect_presseportal_darmstadt_items(source: NewsSource, day_iso: str) -> list[NewsItem]:
+def collect_presseportal_darmstadt_items(
+    source: NewsSource, day_iso: str
+) -> list[NewsItem]:
     xml = fetch_text("https://www.presseportal.de/rss/polizei/r/Darmstadt.rss2")
     if not xml:
         return []
@@ -130,14 +141,18 @@ def collect_hessen_press_items(source: NewsSource, day_iso: str) -> list[NewsIte
     return parse_hessen_press_items(html, source, day_iso)
 
 
-def parse_stadt_kassel_items(html: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_stadt_kassel_items(
+    html: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     section = _extract_pressemitteilungen_section(html)
     if not section:
         return []
 
     items: list[NewsItem] = []
     seen_urls: set[str] = set()
-    for raw_item in re.findall(r'<li class="SP-TeaserList__item">(.*?)</li>', section, re.S):
+    for raw_item in re.findall(
+        r'<li class="SP-TeaserList__item">(.*?)</li>', section, re.S
+    ):
         item = _parse_stadt_kassel_teaser(raw_item, source, fallback_day_iso)
         if not item or item.source_url in seen_urls:
             continue
@@ -148,14 +163,18 @@ def parse_stadt_kassel_items(html: str, source: NewsSource, fallback_day_iso: st
     return items
 
 
-def parse_landkreis_kassel_items(html: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_landkreis_kassel_items(
+    html: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     section = _extract_landkreis_search_result_section(html)
     if not section:
         return []
 
     items: list[NewsItem] = []
     seen_urls: set[str] = set()
-    for raw_item in re.findall(r'<li class="SP-TeaserList__item">(.*?)</li>', section, re.S):
+    for raw_item in re.findall(
+        r'<li class="SP-TeaserList__item">(.*?)</li>', section, re.S
+    ):
         item = _parse_landkreis_kassel_teaser(raw_item, source, fallback_day_iso)
         if not item or item.source_url in seen_urls:
             continue
@@ -166,14 +185,18 @@ def parse_landkreis_kassel_items(html: str, source: NewsSource, fallback_day_iso
     return items
 
 
-def parse_polizei_nordhessen_items(html: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_polizei_nordhessen_items(
+    html: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     section = _extract_polizei_list_section(html)
     if not section:
         return []
 
     items: list[NewsItem] = []
     seen_urls: set[str] = set()
-    for raw_item in re.findall(r'<div class="article">(.*?)</article>\s*</div>', section, re.S):
+    for raw_item in re.findall(
+        r'<div class="article">(.*?)</article>\s*</div>', section, re.S
+    ):
         item = _parse_polizei_nordhessen_teaser(raw_item, source, fallback_day_iso)
         if not item or item.source_url in seen_urls:
             continue
@@ -184,7 +207,9 @@ def parse_polizei_nordhessen_items(html: str, source: NewsSource, fallback_day_i
     return items
 
 
-def parse_rss_items(xml: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_rss_items(
+    xml: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     try:
         root = ET.fromstring(xml)
     except ET.ParseError:
@@ -201,7 +226,11 @@ def parse_rss_items(xml: str, source: NewsSource, fallback_day_iso: str) -> list
             continue
         seen_urls.add(link)
         published_day = _normalize_rss_day(pub_date, fallback_day_iso)
-        topic = "Police" if source.topic == "Police" else _map_general_topic(f"{title} {description}", source.topic)
+        topic = (
+            "Police"
+            if source.topic == "Police"
+            else _map_general_topic(f"{title} {description}", source.topic)
+        )
         item = _build_item(
             source=source,
             published_day=published_day,
@@ -217,7 +246,9 @@ def parse_rss_items(xml: str, source: NewsSource, fallback_day_iso: str) -> list
     return items
 
 
-def parse_landkreis_kassel_rss_items(xml: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_landkreis_kassel_rss_items(
+    xml: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     try:
         root = ET.fromstring(xml)
     except ET.ParseError:
@@ -251,14 +282,25 @@ def parse_landkreis_kassel_rss_items(xml: str, source: NewsSource, fallback_day_
     return items
 
 
-def parse_vgf_frankfurt_items(html: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_vgf_frankfurt_items(
+    html: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     items: list[NewsItem] = []
     seen_urls: set[str] = set()
-    for raw_item in re.findall(r'<article class="news-simple-list__item.*?</article>', html, re.S):
+    for raw_item in re.findall(
+        r'<article class="news-simple-list__item.*?</article>', html, re.S
+    ):
         datetime_value = _first_match(raw_item, r'<time datetime="([^"]+)"')
         href = _first_match(raw_item, r'<h2><a class="more"[^>]+href="([^"]+)"')
-        title = _clean_text(_first_match(raw_item, r'<h2><a class="more"[^>]*>(.*?)</a></h2>'))
-        teaser_text = _clean_text(_first_match(raw_item, r'<div class="teaser-text news-simple-list__teaser">.*?<p>(.*?)</p>'))
+        title = _clean_text(
+            _first_match(raw_item, r'<h2><a class="more"[^>]*>(.*?)</a></h2>')
+        )
+        teaser_text = _clean_text(
+            _first_match(
+                raw_item,
+                r'<div class="teaser-text news-simple-list__teaser">.*?<p>(.*?)</p>',
+            )
+        )
         if not href or not title:
             continue
         item_url = urljoin(source.url, unescape(href))
@@ -281,15 +323,33 @@ def parse_vgf_frankfurt_items(html: str, source: NewsSource, fallback_day_iso: s
     return items
 
 
-def parse_mainova_frankfurt_items(html: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_mainova_frankfurt_items(
+    html: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     items: list[NewsItem] = []
     seen_urls: set[str] = set()
-    for raw_item in re.findall(r'<div class="news-events-article"[^>]*>\s*<a href="([^"]+)">(.*?)</a>\s*</div>', html, re.S):
+    for raw_item in re.findall(
+        r'<div class="news-events-article"[^>]*>\s*<a href="([^"]+)">(.*?)</a>\s*</div>',
+        html,
+        re.S,
+    ):
         href, body = raw_item
-        title = _clean_text(_first_match(body, r'<h3 class="module-article__item-headline">(.*?)</h3>'))
-        date_text = _clean_text(_first_match(body, r'<div class="module-article__date">\s*<p>(.*?)</p>'))
-        summary = _clean_text(_first_match(body, r'<div class="module-article__item-text text-box">\s*<p>(.*?)</p>'))
-        category_text = " ".join(re.findall(r'<div class="news-events-article__categories">(.*?)</div>', body, re.S))
+        title = _clean_text(
+            _first_match(body, r'<h3 class="module-article__item-headline">(.*?)</h3>')
+        )
+        date_text = _clean_text(
+            _first_match(body, r'<div class="module-article__date">\s*<p>(.*?)</p>')
+        )
+        summary = _clean_text(
+            _first_match(
+                body, r'<div class="module-article__item-text text-box">\s*<p>(.*?)</p>'
+            )
+        )
+        category_text = " ".join(
+            re.findall(
+                r'<div class="news-events-article__categories">(.*?)</div>', body, re.S
+            )
+        )
         categories = _clean_text(category_text)
         if not href or not title:
             continue
@@ -313,14 +373,26 @@ def parse_mainova_frankfurt_items(html: str, source: NewsSource, fallback_day_is
     return items
 
 
-def parse_darmstadt_presse_items(html: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_darmstadt_presse_items(
+    html: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     items: list[NewsItem] = []
     seen_urls: set[str] = set()
-    for raw_item in re.findall(r'<div class="article articletype-0 topnews".*?</div></a></div>', html, re.S):
+    for raw_item in re.findall(
+        r'<div class="article articletype-0 topnews".*?</div></a></div>', html, re.S
+    ):
         href = _first_match(raw_item, r'<a title="[^"]*" href="([^"]+)"')
         title = _clean_text(_first_match(raw_item, r'<a title="([^"]*)" href="[^"]+"'))
-        date_text = _clean_text(_first_match(raw_item, r'<time[^>]*>.*?<span>(\d{2}\.\d{2}\.\d{4})</span>.*?</time>'))
-        description = _clean_text(_first_match(raw_item, r'<div class="content" itemprop="description">\s*<p>(.*?)</p>'))
+        date_text = _clean_text(
+            _first_match(
+                raw_item, r"<time[^>]*>.*?<span>(\d{2}\.\d{2}\.\d{4})</span>.*?</time>"
+            )
+        )
+        description = _clean_text(
+            _first_match(
+                raw_item, r'<div class="content" itemprop="description">\s*<p>(.*?)</p>'
+            )
+        )
         if not href or not title:
             continue
         item_url = urljoin(source.url, unescape(href))
@@ -343,15 +415,37 @@ def parse_darmstadt_presse_items(html: str, source: NewsSource, fallback_day_iso
     return items
 
 
-def parse_hessen_press_items(html: str, source: NewsSource, fallback_day_iso: str) -> list[NewsItem]:
+def parse_hessen_press_items(
+    html: str, source: NewsSource, fallback_day_iso: str
+) -> list[NewsItem]:
     items: list[NewsItem] = []
     seen_urls: set[str] = set()
-    for raw_item in re.findall(r'<article about="[^"]+" class="node hw-article.*?</article>', html, re.S):
-        href = _first_match(raw_item, r'<a class="teaser--area-link[^"]*"[^>]+href="([^"]+)"')
-        title = _clean_text(_first_match(raw_item, r'<h2 class="teaser-generic__field-pt-headline[^"]*">(.*?)</h2>'))
-        date_text = _clean_text(_first_match(raw_item, r'<p class="date my-0">(.*?)</p>'))
-        dateline = _clean_text(_first_match(raw_item, r'<p class="teaser-generic__field-pt-dateline[^"]*">(.*?)</p>'))
-        teaser_text = _clean_text(_first_match(raw_item, r'<div class="teaser-generic__field-pt-teasertext[^"]*">\s*<p>(.*?)</p>'))
+    for raw_item in re.findall(
+        r'<article about="[^"]+" class="node hw-article.*?</article>', html, re.S
+    ):
+        href = _first_match(
+            raw_item, r'<a class="teaser--area-link[^"]*"[^>]+href="([^"]+)"'
+        )
+        title = _clean_text(
+            _first_match(
+                raw_item,
+                r'<h2 class="teaser-generic__field-pt-headline[^"]*">(.*?)</h2>',
+            )
+        )
+        date_text = _clean_text(
+            _first_match(raw_item, r'<p class="date my-0">(.*?)</p>')
+        )
+        dateline = _clean_text(
+            _first_match(
+                raw_item, r'<p class="teaser-generic__field-pt-dateline[^"]*">(.*?)</p>'
+            )
+        )
+        teaser_text = _clean_text(
+            _first_match(
+                raw_item,
+                r'<div class="teaser-generic__field-pt-teasertext[^"]*">\s*<p>(.*?)</p>',
+            )
+        )
 
         if not href or not title:
             continue
@@ -395,20 +489,36 @@ def _extract_landkreis_search_result_section(html: str) -> str:
 
 
 def _extract_polizei_list_section(html: str) -> str:
-    match = re.search(r'<div id="hw_core_list"[^>]*>(.*?)<nav[^>]+aria-label="Seitennavigation"', html, re.S)
+    match = re.search(
+        r'<div id="hw_core_list"[^>]*>(.*?)<nav[^>]+aria-label="Seitennavigation"',
+        html,
+        re.S,
+    )
     if match:
         return match.group(1)
-    fallback = re.search(r'<div id="hw_core_list"[^>]*>(.*?)(?:<footer|</main>)', html, re.S)
+    fallback = re.search(
+        r'<div id="hw_core_list"[^>]*>(.*?)(?:<footer|</main>)', html, re.S
+    )
     return fallback.group(1) if fallback else ""
 
 
-def _parse_stadt_kassel_teaser(raw_item: str, source: NewsSource, fallback_day_iso: str) -> NewsItem | None:
+def _parse_stadt_kassel_teaser(
+    raw_item: str, source: NewsSource, fallback_day_iso: str
+) -> NewsItem | None:
     datetime_value = _first_match(raw_item, r'<time[^>]+datetime="([^"]+)"')
-    date_text = _first_match(raw_item, r'<span class="SP-Scheduling__date">(.*?)</span>')
-    category = _clean_text(_first_match(raw_item, r'<span class="SP-Kicker__category">(.*?)</span>'))
+    date_text = _first_match(
+        raw_item, r'<span class="SP-Scheduling__date">(.*?)</span>'
+    )
+    category = _clean_text(
+        _first_match(raw_item, r'<span class="SP-Kicker__category">(.*?)</span>')
+    )
     href = _first_match(raw_item, r'<a class="SP-Teaser__link"[^>]+href="([^"]+)"')
-    title = _clean_text(_first_match(raw_item, r'<span class="SP-Teaser__headline__text">(.*?)</span>'))
-    teaser_text = _clean_text(_first_match(raw_item, r'<div class="SP-Teaser__abstract">(.*?)</div>'))
+    title = _clean_text(
+        _first_match(raw_item, r'<span class="SP-Teaser__headline__text">(.*?)</span>')
+    )
+    teaser_text = _clean_text(
+        _first_match(raw_item, r'<div class="SP-Teaser__abstract">(.*?)</div>')
+    )
 
     if not href or not title:
         return None
@@ -416,40 +526,87 @@ def _parse_stadt_kassel_teaser(raw_item: str, source: NewsSource, fallback_day_i
     published_day = _normalize_day(datetime_value, date_text, fallback_day_iso)
     item_topic = _map_kassel_category(category, title, source.topic)
     item_url = urljoin(source.url, unescape(href))
-    return _build_item(source, published_day, item_url, title, _preview_text(teaser_text), item_topic, "html_adapter_minimal")
+    return _build_item(
+        source,
+        published_day,
+        item_url,
+        title,
+        _preview_text(teaser_text),
+        item_topic,
+        "html_adapter_minimal",
+    )
 
 
-def _parse_landkreis_kassel_teaser(raw_item: str, source: NewsSource, fallback_day_iso: str) -> NewsItem | None:
-    category = _clean_text(_first_match(raw_item, r'<span class="SP-Kicker__category">(.*?)</span>'))
+def _parse_landkreis_kassel_teaser(
+    raw_item: str, source: NewsSource, fallback_day_iso: str
+) -> NewsItem | None:
+    category = _clean_text(
+        _first_match(raw_item, r'<span class="SP-Kicker__category">(.*?)</span>')
+    )
     if category.lower() != "pressemitteilung":
         return None
 
     href = _first_match(raw_item, r'<a class="SP-Teaser__link"[^>]+href="([^"]+)"')
-    title = _clean_text(_first_match(raw_item, r'<span class="SP-Teaser__headline__text">(.*?)</span>'))
-    teaser_text = _clean_text(_first_match(raw_item, r'<div class="SP-Teaser__abstract">(.*?)</div>'))
+    title = _clean_text(
+        _first_match(raw_item, r'<span class="SP-Teaser__headline__text">(.*?)</span>')
+    )
+    teaser_text = _clean_text(
+        _first_match(raw_item, r'<div class="SP-Teaser__abstract">(.*?)</div>')
+    )
     if not href or not title or ".media/" in href:
         return None
 
     datetime_value = _first_match(raw_item, r'<time[^>]+datetime="([^"]+)"')
-    date_text = _first_match(raw_item, r'<span class="SP-Scheduling__date">(.*?)</span>')
+    date_text = _first_match(
+        raw_item, r'<span class="SP-Scheduling__date">(.*?)</span>'
+    )
     published_day = _normalize_day(datetime_value, date_text, fallback_day_iso)
     item_topic = _map_landkreis_topic(title, source.topic)
     item_url = urljoin(source.url, unescape(href))
-    return _build_item(source, published_day, item_url, title, _preview_text(teaser_text), item_topic, "html_adapter_minimal")
+    return _build_item(
+        source,
+        published_day,
+        item_url,
+        title,
+        _preview_text(teaser_text),
+        item_topic,
+        "html_adapter_minimal",
+    )
 
 
-def _parse_polizei_nordhessen_teaser(raw_item: str, source: NewsSource, fallback_day_iso: str) -> NewsItem | None:
-    href = _first_match(raw_item, r'<a class="teaser--area-link[^"]*"[^>]+href="([^"]+)"')
-    title = _clean_text(_first_match(raw_item, r'<h2 class="teaser-generic__field-pt-headline[^"]*">(.*?)</h2>'))
+def _parse_polizei_nordhessen_teaser(
+    raw_item: str, source: NewsSource, fallback_day_iso: str
+) -> NewsItem | None:
+    href = _first_match(
+        raw_item, r'<a class="teaser--area-link[^"]*"[^>]+href="([^"]+)"'
+    )
+    title = _clean_text(
+        _first_match(
+            raw_item, r'<h2 class="teaser-generic__field-pt-headline[^"]*">(.*?)</h2>'
+        )
+    )
     date_text = _first_match(raw_item, r'<p class="date my-0">(.*?)</p>')
-    teaser_text = _clean_text(_first_match(raw_item, r'<div class="teaser-generic__field-pt-teasertext[^"]*">\s*<p>(.*?)</p>'))
+    teaser_text = _clean_text(
+        _first_match(
+            raw_item,
+            r'<div class="teaser-generic__field-pt-teasertext[^"]*">\s*<p>(.*?)</p>',
+        )
+    )
 
     if not href or not title:
         return None
 
     published_day = _normalize_day("", date_text, fallback_day_iso)
     item_url = urljoin(source.url, unescape(href))
-    return _build_item(source, published_day, item_url, title, _preview_text(teaser_text), source.topic, "html_adapter_minimal")
+    return _build_item(
+        source,
+        published_day,
+        item_url,
+        title,
+        _preview_text(teaser_text),
+        source.topic,
+        "html_adapter_minimal",
+    )
 
 
 def _build_item(
@@ -551,15 +708,56 @@ _SAFETY_TOKENS = (
 
 def _map_kassel_category(category: str, title: str, fallback_topic: str) -> str:
     normalized = f"{category} {title}".lower()
-    if any(token in normalized for token in ("polizei", "feuerwehr", "einsatz", "einbrech", "diebstahl")):
+    if any(
+        token in normalized
+        for token in ("polizei", "feuerwehr", "einsatz", "einbrech", "diebstahl")
+    ):
         return "Police"
     if any(token in normalized for token in _HEALTH_TOKENS):
         return "Health"
-    if any(token in normalized for token in ("verwaltung", "rathaus", "erreichbar", "öffnungszeiten", "stavo", "ortsbeirat", "beirat", "stadtpolitik", "gremien")):
+    if any(
+        token in normalized
+        for token in (
+            "verwaltung",
+            "rathaus",
+            "erreichbar",
+            "öffnungszeiten",
+            "stavo",
+            "ortsbeirat",
+            "beirat",
+            "stadtpolitik",
+            "gremien",
+        )
+    ):
         return "Politics"
-    if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "konzert", "ausstellung", "museum", "festival", "theater", "freizeit", "veranstaltung", "kultur")):
+    if any(
+        token in normalized
+        for token in (
+            "eisdisco",
+            "kunsteisbahn",
+            "weihnachtsmarkt",
+            "konzert",
+            "ausstellung",
+            "museum",
+            "festival",
+            "theater",
+            "freizeit",
+            "veranstaltung",
+            "kultur",
+        )
+    ):
         return "Events"
-    if any(token in normalized for token in ("wirtschaft", "unternehmen", "rechenzentrum", "investition", "arbeitsplätze", "e-auto")):
+    if any(
+        token in normalized
+        for token in (
+            "wirtschaft",
+            "unternehmen",
+            "rechenzentrum",
+            "investition",
+            "arbeitsplätze",
+            "e-auto",
+        )
+    ):
         return "Economy"
     if any(token in normalized for token in _ENVIRONMENT_TOKENS):
         return "Environment"
@@ -574,15 +772,51 @@ def _map_kassel_category(category: str, title: str, fallback_topic: str) -> str:
 
 def _map_landkreis_topic(title: str, fallback_topic: str) -> str:
     normalized = title.lower()
-    if any(token in normalized for token in ("polizei", "einbrech", "diebstahl", "feuerwehr")):
+    if any(
+        token in normalized
+        for token in ("polizei", "einbrech", "diebstahl", "feuerwehr")
+    ):
         return "Police"
     if any(token in normalized for token in _HEALTH_TOKENS):
         return "Health"
-    if any(token in normalized for token in ("kreistag", "landrat", "verwaltung", "erreichbar", "öffnungszeiten", "arbeitsbedingungen")):
+    if any(
+        token in normalized
+        for token in (
+            "kreistag",
+            "landrat",
+            "verwaltung",
+            "erreichbar",
+            "öffnungszeiten",
+            "arbeitsbedingungen",
+        )
+    ):
         return "Politics"
-    if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "konzert", "ausstellung", "museum", "veranstaltung", "programm", "kultur", "ferien")):
+    if any(
+        token in normalized
+        for token in (
+            "eisdisco",
+            "kunsteisbahn",
+            "weihnachtsmarkt",
+            "konzert",
+            "ausstellung",
+            "museum",
+            "veranstaltung",
+            "programm",
+            "kultur",
+            "ferien",
+        )
+    ):
         return "Events"
-    if any(token in normalized for token in ("wirtschaft", "investition", "unternehmen", "rechenzentrum", "arbeitsplätze")):
+    if any(
+        token in normalized
+        for token in (
+            "wirtschaft",
+            "investition",
+            "unternehmen",
+            "rechenzentrum",
+            "arbeitsplätze",
+        )
+    ):
         return "Economy"
     if any(token in normalized for token in _ENVIRONMENT_TOKENS):
         return "Environment"
@@ -614,15 +848,53 @@ def _map_general_topic(text: str, fallback_topic: str) -> str:
         return "Police"
     if any(token in normalized for token in _HEALTH_TOKENS):
         return "Health"
-    if any(token in normalized for token in ("eisdisco", "kunsteisbahn", "weihnachtsmarkt", "freizeitkarte", "konzert", "ausstellung", "museum", "theater", "veranstaltung", "kultur", "vortrag")):
+    if any(
+        token in normalized
+        for token in (
+            "eisdisco",
+            "kunsteisbahn",
+            "weihnachtsmarkt",
+            "freizeitkarte",
+            "konzert",
+            "ausstellung",
+            "museum",
+            "theater",
+            "veranstaltung",
+            "kultur",
+            "vortrag",
+        )
+    ):
         return "Events"
     if any(token in normalized for token in _SAFETY_TOKENS):
         return "Safety"
     if any(token in normalized for token in _ENVIRONMENT_TOKENS):
         return "Environment"
-    if any(token in normalized for token in ("verwaltung", "erreichbar", "öffnungszeiten", "wahl", "stadtverordnet", "kommunal", "haushalt", "finanz")):
+    if any(
+        token in normalized
+        for token in (
+            "verwaltung",
+            "erreichbar",
+            "öffnungszeiten",
+            "wahl",
+            "stadtverordnet",
+            "kommunal",
+            "haushalt",
+            "finanz",
+        )
+    ):
         return "Politics"
-    if any(token in normalized for token in ("wirtschaft", "rechenzentrum", "wettbewerbsfähigkeit", "arbeitsplätze", "e-auto-förderung", "investition", "unternehmen")):
+    if any(
+        token in normalized
+        for token in (
+            "wirtschaft",
+            "rechenzentrum",
+            "wettbewerbsfähigkeit",
+            "arbeitsplätze",
+            "e-auto-förderung",
+            "investition",
+            "unternehmen",
+        )
+    ):
         return "Economy"
     if _TRANSPORT_RE.search(normalized):
         return "Transport"
@@ -637,11 +909,26 @@ def _map_mainova_topic(text: str, fallback_topic: str) -> str:
         return "Safety"
     if any(token in normalized for token in _ENVIRONMENT_TOKENS):
         return "Environment"
-    if any(token in normalized for token in ("baustelle", "leitung", "straße", "strasse", "netze")):
+    if any(
+        token in normalized
+        for token in ("baustelle", "leitung", "straße", "strasse", "netze")
+    ):
         return "Transport"
-    if any(token in normalized for token in ("mainova", "aufsichtsrat", "vorstand", "unternehmen", "geschäft", "geschaeft")):
+    if any(
+        token in normalized
+        for token in (
+            "mainova",
+            "aufsichtsrat",
+            "vorstand",
+            "unternehmen",
+            "geschäft",
+            "geschaeft",
+        )
+    ):
         return "Economy"
-    if any(token in normalized for token in ("aktion", "verein", "engagement", "sport")):
+    if any(
+        token in normalized for token in ("aktion", "verein", "engagement", "sport")
+    ):
         return "Events"
     return fallback_topic
 
@@ -651,7 +938,9 @@ def _preview_text(value: str, max_chars: int = 320) -> str:
     if not cleaned:
         return ""
     cleaned = re.sub(r"^\([a-z]{2,4}\)\s+", "", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s/]{1,35}\s*\(ots\)\s*[-–—:]\s*", "", cleaned)
+    cleaned = re.sub(
+        r"^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s/]{1,35}\s*\(ots\)\s*[-–—:]\s*", "", cleaned
+    )
     cleaned = re.sub(r"^\d+\.\s+", "", cleaned)
     cleaned = re.sub(r"\(([a-z]{1,4})\)([A-ZÄÖÜ])", r" \2", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
@@ -664,7 +953,11 @@ def _preview_text(value: str, max_chars: int = 320) -> str:
 def _normalize_day(datetime_value: str, date_text: str, fallback_day_iso: str) -> str:
     if datetime_value:
         try:
-            return datetime.fromisoformat(datetime_value.replace("Z", "+00:00")).date().isoformat()
+            return (
+                datetime.fromisoformat(datetime_value.replace("Z", "+00:00"))
+                .date()
+                .isoformat()
+            )
         except ValueError:
             pass
     if date_text:
