@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-21 08:35:45 UTC",
-  "generated_at_local": "2026-12-21 09:35:44 Europe/Berlin",
+  "generated_at_utc": "2026-12-21 16:44:34 UTC",
+  "generated_at_local": "2026-12-21 17:44:33 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 173,
+  "count": 179,
   "source_counts": {
     "stadt-kassel-jobs": 10,
     "hessen-mobil-jobs": 1,
-    "stadt-frankfurt-jobs": 93,
+    "stadt-frankfurt-jobs": 98,
     "stadt-wiesbaden-jobs": 18,
-    "stadt-darmstadt-jobs": 31,
+    "stadt-darmstadt-jobs": 32,
     "stadt-offenbach-jobs": 13,
     "stadt-giessen-jobs": 7
   },
@@ -764,6 +764,22 @@
       "source_url": "https://karriere.darmstadt.de/Verwaltungsmitarbeiterin-wmd-im-Vorzimmer-der-Leitung-der--de-j3136.html",
       "source_id": "stadt-darmstadt-jobs",
       "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-b31c19967192f0",
+      "title": "Personalsachbearbeiter :in (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Stadtentwässerung Frankfurt am Main",
+      "deadline": "06.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Personalsachbearbeiter-in-wmd-de-j11110.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-21"
     },
     {
       "item_id": "stadt-frankfurt-jobs-eb11cc467894f3",
@@ -1566,6 +1582,38 @@
       "first_seen": "2026-12-17"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-3d0820802759bf",
+      "title": "Ingenieur :innen Fachprojektleitung Elektrotechnik und Nachrichtentechnik (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Bau und Immobilien",
+      "deadline": "15.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Ingenieur-innen-Fachprojektleitung-Elektrotechnik-und-Nach-de-j11580.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-31f60a0f18e76e",
+      "title": "Leiter :in der Abteilung Schulhausverwaltungen (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r, Führungskraft",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Bau und Immobilien",
+      "deadline": "15.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Leiter-in-der-Abteilung-Schulhausverwaltungen-wmd-de-j11638.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-21"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-befa7c3adb7588",
       "title": "Fachgruppenleiter: innen Haushalt und Finanzcontrolling (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1726,6 +1774,22 @@
       "first_seen": "2026-12-18"
     },
     {
+      "item_id": "stadt-darmstadt-jobs-d2f8060b08f9c8",
+      "title": "Sachbearbeiter/in (w/m/d) im Vorzimmer beim Kulturamt",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Kulturamt",
+      "deadline": "18.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Sachbearbeiterin-wmd-im-Vorzimmer-beim-Kulturamt-de-j3159.html",
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-21"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-979da7eb3e6c8b",
       "title": "Leiter:in des Referats technische Prüfungen (Hochbau)",
       "employer": "Stadt Frankfurt am Main",
@@ -1790,6 +1854,22 @@
       "first_seen": "2026-12-17"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-8405c661e00879",
+      "title": "Baumkontrolleur: in (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Grünflächenamt",
+      "deadline": "24.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Baumkontrolleur-in-wmd-de-j11709.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-21"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-08cdd9695274d8",
       "title": "Landschaftsarchitekt :in Projektsteuerung Kinderspielanlagen (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1836,6 +1916,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Leiterin-der-Sachrate-Ausschreibungen-wmd-de-j11677.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-18"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-553e00fa45ef71",
+      "title": "Sachbearbeiter:in (w/m/d) Wohnungsmarkt und innovative Wohnprojekte, 64.S1",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Wohnungswesen",
+      "deadline": "24.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiterin-wmd-Wohnungsmarkt-und-innovative-Wohnproj-de-j11502.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-21"
     },
     {
       "item_id": "stadt-frankfurt-jobs-82a6437048c47c",
