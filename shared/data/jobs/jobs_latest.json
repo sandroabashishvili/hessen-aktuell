@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-22 08:34:22 UTC",
-  "generated_at_local": "2026-12-22 09:34:20 Europe/Berlin",
+  "generated_at_utc": "2026-12-22 16:41:33 UTC",
+  "generated_at_local": "2026-12-22 17:41:32 Europe/Berlin",
   "mode": "official_source_adapters",
   "count": 179,
   "source_counts": {
@@ -794,6 +794,22 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Mitarbeiter-in-Fachkraeftegewinnung-in-Kindertageseinricht-de-j11700.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-22"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-d1bdc8fe496101",
+      "title": "Sachbearbeiter :innen Schülerbeförderung (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Stadtschulamt",
+      "deadline": "08.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-innen-Schuelerbefoerderung-wmd-de-j11412.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-22"
     },
@@ -1694,6 +1710,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-f3896cb76c0995",
+      "title": "Sachbearbeiter :in Personal (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Stadtvermessungsamt",
+      "deadline": "17.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Personal-wmd-de-j11365.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-22"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-0ec1b5f7db7953",
       "title": "Teamleiter :in (w/m/d) Einnahmenmanagement",
       "employer": "Stadt Frankfurt am Main",
@@ -1836,6 +1868,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Personalsachbearbeiter-in-wmd-de-j11432.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-17"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-6740433506c840",
+      "title": "Koordinator:in für Willkommens- und Orientierungsangebote (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufseinsteiger:in",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für multikulturelle Angelegenheiten",
+      "deadline": "20.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Koordinatorin-fuer-Willkommens-und-Orientierungsangebote-w-de-j11711.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-22"
     },
     {
       "item_id": "stadt-frankfurt-jobs-b73440da552f58",
@@ -2142,6 +2190,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-2e69226caf1777",
+      "title": "Duales Studium - B. Eng. Elektroingenieurwesen (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Studienplatz",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Stadtentwässerung Frankfurt am Main",
+      "deadline": "07.02.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Duales-Studium-B-Eng-Elektroingenieurwesen-wmd-de-j11719.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-22"
+    },
+    {
       "item_id": "stadt-darmstadt-jobs-56947adc81c5f6",
       "title": "Fachoberschulpraktikum (Form A) Informationstechnik (w/m/d)",
       "employer": "Wissenschaftsstadt Darmstadt",
@@ -2302,22 +2366,6 @@
       "first_seen": "2026-12-15"
     },
     {
-      "item_id": "stadt-frankfurt-jobs-4a7c6b4d89c460",
-      "title": "Bauingenieur:innen (w/m/d) Straßenentwurf Bauingenieur:innen (w/m/d) Straßenbau",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Berufserfahrene:r",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Amt für Straßenbau und Erschließung",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Bauingenieurinnen-wmd-Strassenentwurf-Bauingenieurinnen-wm-de-j8003.html",
-      "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
       "item_id": "stadt-frankfurt-jobs-88366d2f8eba4c",
       "title": "Bauingenieur:innen (w/m/d) Straßenentwurf bzw. Straßenbau für das Programm/ Projekt „Energiewendeviertel FFM“",
       "employer": "Stadt Frankfurt am Main",
@@ -2330,22 +2378,6 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Bauingenieurinnen-wmd-Strassenentwurf-bzw-Strassenbau-fuer-de-j10022.html",
-      "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
-      "item_id": "stadt-frankfurt-jobs-6c5d9226b2346a",
-      "title": "Brandmeister:in (w/m/d) im mittleren feuerwehrtechnischen Dienst",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Ausbildungsplatz, Berufseinsteiger:in, Berufserfahrene:r",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Feuerwehr (Branddirektion)",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Brandmeisterin-wmd-im-mittleren-feuerwehrtechnischen-Diens-de-j436.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-15"
     },
@@ -2426,22 +2458,6 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Einsatzbearbeiterin-wmd-Zentrale-Leitstelle-Hauptbrandmeis-de-j9635.html",
-      "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
-      "item_id": "stadt-frankfurt-jobs-6ef649d3fcbaa1",
-      "title": "Forstwirt:innen (w/m/d)",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Grünflächenamt",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Forstwirtinnen-wmd-de-j4976.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-15"
     },
@@ -2666,22 +2682,6 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Studierende-wmd-der-Sozialen-ArbeitSozialpaedagogik-im-Pra-de-j9607.html",
-      "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
-      "item_id": "stadt-frankfurt-jobs-ad2213f3635de8",
-      "title": "Studierende der Sozialen Arbeit oder Sozialpädagogik im studienintegrierten Praktikum und 400-Stunden-Praktikum/Praxisphase",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Praktikant:in (Studium)",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Kommunale Kinder-, Jugend- und Familienhilfe",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Studierende-der-Sozialen-Arbeit-oder-Sozialpaedagogik-im-s-de-j5791.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-15"
     },
