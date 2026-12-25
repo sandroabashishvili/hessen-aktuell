@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const measurementId = "G-BMKYWEPNHB";
+  const measurementId = "G-YZ9YY78E0Z";
   const consentKey = "sandroAnalyticsConsentV1";
   const productionHosts = new Set(["hessen-meldungen.de", "www.hessen-meldungen.de", "sandro-abashishvili.de"]);
   document.documentElement.dataset.analyticsConsentMode = "basic";
