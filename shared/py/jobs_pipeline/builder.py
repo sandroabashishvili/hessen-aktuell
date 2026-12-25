@@ -332,11 +332,11 @@ def _render_page(
 </head>
 <body data-page="jobs">
   <header class="site-header">
+{brand_mark("../")}
     <p class="eyebrow">Offizielle Quellen · Direkte Bewerbung</p>
     <h1><a class="hero-link" href="../jobs/">Jobs in Hessen</a></h1>
     <p class="lede">Öffentliche Stellenangebote in Hessen nach Ort und Bereich filtern — direkte Bewerbung beim Arbeitgeber.</p>
 {page_nav("../")}
-{brand_mark("../")}
   </header>
   <main class="page-shell jobs-page" aria-label="Jobs in Hessen">
     <section class="page-hero-banner" aria-label="Öffentlicher Dienst in Hessen">
@@ -499,11 +499,11 @@ def _render_city_page(
 </head>
 <body data-page="jobs-city">
   <header class="site-header">
+{brand_mark("../../")}
     <p class="eyebrow">Offizielle Quellen · Direkte Bewerbung</p>
     <h1><a class="hero-link" href="./">Jobs in {escape(city)}</a></h1>
     <p class="lede">Aktuelle kommunale und öffentliche Stellenangebote für {escape(city)} kompakt an einem Ort.</p>
 {page_nav("../../")}
-{brand_mark("../../")}
   </header>
   <main class="page-shell jobs-page" aria-label="Jobs in {escape(city)}">
     <section class="page-hero-banner" aria-label="Jobs in {escape(city)}">

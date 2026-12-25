@@ -56,6 +56,23 @@ def run_jobs_diagnostics() -> dict[str, object]:
     if invalid_links:
         warnings.append(f"invalid source links: {invalid_links}")
 
+    corrupted_fields = [
+        str(item.get("item_id", "unknown"))
+        for item in items
+        if isinstance(item, dict)
+        and (
+            len(str(item.get("location", ""))) > 120
+            or len(str(item.get("deadline", ""))) > 60
+            or len(str(item.get("reference", ""))) > 80
+            or "öffnet sich in einem neuen fenster"
+            in f"{item.get('location', '')} {item.get('reference', '')}".lower()
+        )
+    ]
+    if corrupted_fields:
+        warnings.append(
+            f"corrupted job metadata fields ({len(corrupted_fields)}): {', '.join(corrupted_fields[:5])}"
+        )
+
     report = {
         "generated_at": now.strftime("%Y-%m-%d %H:%M:%S Europe/Berlin"),
         "jobs_count": len(items),

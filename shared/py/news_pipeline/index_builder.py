@@ -175,6 +175,7 @@ def _render_home(day_iso: str, all_items: list[NewsItem], items: list[NewsItem])
           <a class="hero-btn hero-btn--primary" href="#aktuell">Aktuelle Meldungen</a>
           <a class="hero-btn" href="./jobs/">Jobs in Hessen</a>
           <a class="hero-btn" href="./cities/">Alle Städte</a>
+          <a class="hero-btn" href="./archive/">Archiv</a>
         </div>
       </div>
     </section>

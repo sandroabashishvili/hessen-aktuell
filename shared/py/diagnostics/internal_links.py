@@ -59,7 +59,7 @@ def run_internal_link_diagnostics() -> dict[str, object]:
         "ok": sum(1 for check in checks if check.status == "ok"),
         "skipped": sum(1 for check in checks if check.status == "skipped"),
         "broken": sum(1 for check in checks if check.status == "broken"),
-        "checks": [asdict(check) for check in checks],
+        "checks": [asdict(check) for check in checks if check.status == "broken"],
     }
     output_path = _report_path(project_root, now)
     output_path.parent.mkdir(parents=True, exist_ok=True)

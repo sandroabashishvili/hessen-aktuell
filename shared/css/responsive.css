@@ -42,33 +42,63 @@
     gap: 10px;
   }
 
-  /* Clean mobile header: brand + Menü button sit cleanly on top row, NEVER floating over scrolled text! */
+  /* Fixed mobile top bar: brand + Menü stay cleanly pinned while scrolling, never overlapping content. */
+  body {
+    padding-top: 62px;
+  }
+
   .site-header {
     padding: 14px 0 16px;
   }
 
+  .site-header::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    z-index: 90;
+    background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-strong);
+    box-shadow: 0 6px 20px var(--shadow-hover);
+  }
+
   .site-brand-mark {
-    position: static;
-    width: 158px;
-    margin: 0 112px 14px 0;
+    position: fixed;
+    top: 10px;
+    left: 12px;
+    z-index: 95;
+    width: 152px;
+    margin: 0;
   }
 
   .nav-toggle {
-    position: absolute;
-    top: 14px;
-    right: 0;
-    z-index: 50;
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    z-index: 95;
     display: inline-flex;
   }
 
   .site-nav {
     display: none;
-    margin-top: 14px;
+    position: fixed;
+    top: 66px;
+    left: 12px;
+    right: 12px;
+    z-index: 94;
+    width: auto;
+    max-height: calc(100vh - 78px);
+    overflow-y: auto;
+    margin-top: 0;
     padding: 12px;
     border: 1px solid var(--line-strong);
     border-radius: 12px;
     background: var(--panel);
-    box-shadow: 0 16px 36px var(--shadow-hover);
+    box-shadow: 0 18px 42px var(--shadow-hover);
   }
 
   .site-header.nav-open .site-nav {
@@ -114,6 +144,41 @@
     padding: 18px;
   }
 
+  .page-hero-banner__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .page-hero-banner__actions .hero-btn {
+    justify-content: center;
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.84rem;
+  }
+
+  .jobs-pagination {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .jobs-pagination span {
+    grid-column: 1 / -1;
+    order: -1;
+    min-width: 0;
+    margin-bottom: 4px;
+    font-size: 0.84rem;
+  }
+
+  .jobs-pagination button {
+    min-height: 36px;
+    padding: 7px 6px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
   .jobs-spotlight-banner__content {
     padding: 20px 18px;
   }
@@ -134,6 +199,23 @@
 
   .jobs-filter-bar {
     grid-template-columns: 1fr;
+  }
+
+  .jobs-city-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .jobs-city-links strong {
+    grid-column: 1 / -1;
+  }
+
+  .jobs-city-links a,
+  .jobs-city-links span {
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 0.8rem;
   }
 
   .jobs-overview,

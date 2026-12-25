@@ -17,7 +17,7 @@ TOPIC_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "topics"
 ITEM_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "news" / "items"
 CITY_IMAGE_DIR = PROJECT_ROOT / "shared" / "assets" / "cities"
 DEFAULT_SOCIAL_IMAGE = "/shared/assets/brand/social-card.png"
-CSS_VERSION = "20261219a"
+CSS_VERSION = "20261225b"
 
 
 def ai_item_image_filename(source_url: str, item_id: str = "", title: str = "") -> str:
@@ -207,6 +207,7 @@ def story_card(
           <div class="meta-row">
             {date_html}
             <span>{escape(item.source_name)}</span>
+            <a class="story-source-cta" href="{escape(item.source_url)}" rel="nofollow noopener" target="_blank">Quelle ↗</a>
           </div>
         </article>"""
 

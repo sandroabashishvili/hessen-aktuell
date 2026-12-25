@@ -130,20 +130,45 @@ def parse_stadt_kassel_jobs(html: str, source: JobSource) -> list[JobItem]:
 def parse_hessen_mobil_jobs(html: str, source: JobSource) -> list[JobItem]:
     jobs: list[JobItem] = []
     seen: set[str] = set()
-    pattern = re.compile(
-        r'<button[^>]+aria-label="(?P<title>[^"]+)"'
-        r".{0,9000}?<p><strong>Standort:</strong>\s*(?P<location>.*?)"
-        r"<br><strong>Bewerbungsfrist:</strong>\s*(?P<deadline>.*?)"
-        r"<br><strong>Kennziffer:</strong>\s*(?P<reference>.*?)</p>"
-        r'.{0,5000}?<a[^>]+href="(?P<href>[^"]+)"',
-        flags=re.S,
+    button_matches = list(
+        re.finditer(r'<button[^>]+aria-label="(?P<title>[^"]+)"', html, flags=re.S)
     )
-    for match in pattern.finditer(html):
-        title = _clean_text(match.group("title"))
+    for index, btn in enumerate(button_matches):
+        title = _clean_text(btn.group("title"))
         if not title or "pdf" in title.lower():
             continue
-        url = urljoin(source.url, unescape(match.group("href")))
-        stable_key = f"{title}|{_clean_text(match.group('reference'))}"
+        seg_start = btn.end()
+        seg_end = (
+            button_matches[index + 1].start()
+            if index + 1 < len(button_matches)
+            else len(html)
+        )
+        segment = html[seg_start : min(seg_end, seg_start + 12000)]
+
+        loc_m = re.search(
+            r"<strong>Standort:</strong>\s*(.*?)(?:<br\s*/?>|</p>|<strong>)",
+            segment,
+            flags=re.S | re.I,
+        )
+        deadline_m = re.search(
+            r"<strong>Bewerbungsfrist:</strong>\s*(.*?)(?:<br\s*/?>|</p>|<strong>)",
+            segment,
+            flags=re.S | re.I,
+        )
+        ref_m = re.search(
+            r"<strong>Kennziffer:</strong>\s*(.*?)(?:<br\s*/?>|</p>|<strong>|<a\b)",
+            segment,
+            flags=re.S | re.I,
+        )
+        href_m = re.search(r'<a[^>]+href="([^"]+)"', segment, flags=re.S | re.I)
+        if not (loc_m and ref_m and href_m):
+            continue
+
+        location = _clean_text(loc_m.group(1))[:100] or source.default_location
+        deadline = _clean_text(deadline_m.group(1))[:50] if deadline_m else ""
+        reference = _clean_text(ref_m.group(1))[:60]
+        url = urljoin(source.url, unescape(href_m.group(1)))
+        stable_key = f"{title}|{reference}"
         if stable_key in seen:
             continue
         seen.add(stable_key)
@@ -152,14 +177,13 @@ def parse_hessen_mobil_jobs(html: str, source: JobSource) -> list[JobItem]:
                 item_id=_job_id(source.source_id, stable_key),
                 title=title,
                 employer=source.employer,
-                location=_clean_text(match.group("location"))
-                or source.default_location,
+                location=location,
                 employment_type="",
                 contract_type="",
                 pay_grade="",
                 department="",
-                deadline=_clean_text(match.group("deadline")),
-                reference=_clean_text(match.group("reference")),
+                deadline=deadline,
+                reference=reference,
                 source_name=source.name,
                 source_url=url,
                 source_id=source.source_id,
