@@ -9,11 +9,11 @@ das Nachrichten und öffentliche Stellenangebote aus freigegebenen offiziellen
 Quellen zweimal täglich automatisiert erfasst, strukturiert, prüft und als
 statische Website ohne Paywall veröffentlicht.
 
-**Live:** [sandro-abashishvili.de/hessen-aktuell](https://hessen-meldungen.de/)
+**Live:** [hessen-meldungen.de](https://hessen-meldungen.de/)
 
 - automatische Hell-/Dunkeldarstellung nach Systemeinstellung
 - gültiges PWA-Manifest mit projektspezifischen Installations-Icons
-- 100 % statische Auslieferung über GitHub Pages ohne eigenes Produktions-Backend
+- 100 % statische Auslieferung über eigenen Linux-VPS (Caddy HTTPS) ohne Anwendungs-Backend
 
 ## Architektur
 
@@ -24,7 +24,7 @@ flowchart LR
     B --> D["Static Site Generator<br/>Start · Städte · 8 Themen<br/>Jobs (Pagination) · 10-Tage-Archiv"]
     C --> D
     D --> E["Quality Gate & CI<br/>Unit-Tests · Site-Quality<br/>Links · SEO · Chromium-Layout-Audit"]
-    E --> F["GitHub Pages<br/>sandro-abashishvili.de/hessen-aktuell"]
+    E --> F["Hetzner VPS (Caddy HTTPS)<br/>hessen-meldungen.de"]
 ```
 
 ## Vom Quellensystem zur Website
@@ -76,7 +76,7 @@ offizielle Originalquelle.
 - Statisches HTML5, modulares CSS (`tokens`, `layout`, `navigation`, `components`, `responsive`) und Vanilla JavaScript
 - JSON-Datenhaltung mit automatischer Retention-Bereinigung
 - Playwright / Headless Chromium für automatisierte Layout-Audits
-- GitHub Actions CI & GitHub Pages
+- GitHub Actions CI & Linux-VPS (Caddy HTTPS, `systemd`)
 
 ## Lokal erzeugen & prüfen
 
@@ -127,7 +127,8 @@ python3 -m http.server 8094
 ## Status
 
 Hessen Aktuell läuft produktiv im zweimal täglichen automatisierten Betrieb
-(morgens und abends) mit direkter Veröffentlichung auf GitHub Pages, grünem
+(morgens und abends) auf einem eigenen Linux-VPS (Caddy HTTPS) unter
+[hessen-meldungen.de](https://hessen-meldungen.de/), mit grünem
 GitHub-Actions-CI-Gate und angebundener täglicher Video-Erstellung für
 [YouTube Shorts (@HessenAktuellDE)](https://www.youtube.com/@HessenAktuellDE)
 und [Instagram Reels (@hessenaktuellde)](https://www.instagram.com/hessenaktuellde/).
