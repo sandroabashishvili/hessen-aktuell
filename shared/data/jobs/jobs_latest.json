@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-24 17:30:11 UTC",
-  "generated_at_local": "2026-12-24 18:30:10 Europe/Berlin",
+  "generated_at_utc": "2026-12-25 08:30:46 UTC",
+  "generated_at_local": "2026-12-25 09:30:37 Europe/Berlin",
   "mode": "official_source_adapters",
   "count": 178,
   "source_counts": {
@@ -1582,6 +1582,22 @@
       "first_seen": "2026-12-21"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-56ee149ffd8d47",
+      "title": "Bauingenieur :in Schwerpunkt Betoninstandsetzung (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Stadtentwässerung Frankfurt am Main",
+      "deadline": "17.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Bauingenieur-in-Schwerpunkt-Betoninstandsetzung-wmd-de-j11684.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-25"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-befa7c3adb7588",
       "title": "Fachgruppenleiter: innen Haushalt und Finanzcontrolling (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1694,6 +1710,22 @@
       "first_seen": "2026-12-23"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-577c17d6436f09",
+      "title": "Sachbearbeiter :in Strategischer Einkauf (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Stadtentwässerung Frankfurt am Main",
+      "deadline": "17.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-in-Strategischer-Einkauf-wmd-de-j11676.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-25"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-0ec1b5f7db7953",
       "title": "Teamleiter :in (w/m/d) Einnahmenmanagement",
       "employer": "Stadt Frankfurt am Main",
@@ -1724,6 +1756,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Technischer-Angesteller-Stabsstelle-Bauen-und-Gesundheit-w-de-j11670.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-16"
+    },
+    {
+      "item_id": "stadt-frankfurt-jobs-4b6d01864446eb",
+      "title": "Vergabemanager :in im technischen Einkauf (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Stadtentwässerung Frankfurt am Main",
+      "deadline": "17.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Vergabemanager-in-im-technischen-Einkauf-wmd-de-j11585.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-25"
     },
     {
       "item_id": "stadt-kassel-jobs-c2031602ecece4",
@@ -2350,22 +2398,6 @@
       "first_seen": "2026-12-15"
     },
     {
-      "item_id": "stadt-frankfurt-jobs-6c5d9226b2346a",
-      "title": "Brandmeister:in (w/m/d) im mittleren feuerwehrtechnischen Dienst",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Ausbildungsplatz, Berufseinsteiger:in, Berufserfahrene:r",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Feuerwehr (Branddirektion)",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Brandmeisterin-wmd-im-mittleren-feuerwehrtechnischen-Diens-de-j436.html",
-      "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
       "item_id": "stadt-frankfurt-jobs-9958dd2692889a",
       "title": "Brandoberinspektoranwärter:innen (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -2558,22 +2590,6 @@
       "first_seen": "2026-12-15"
     },
     {
-      "item_id": "stadt-frankfurt-jobs-6a550e48a4c25a",
-      "title": "Oberbrandmeister:in (w/m/d)",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Berufseinsteiger:in",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Feuerwehr (Branddirektion)",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Oberbrandmeisterin-wmd-de-j8832.html",
-      "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
       "item_id": "stadt-frankfurt-jobs-b73be7b877acb9",
       "title": "Pflasterbauer:innen / Straßenbauer:innen (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -2714,22 +2730,6 @@
       "reference": "",
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Technische-Objektmanagerinnen-wmd-de-j10440.html",
-      "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
-      "item_id": "stadt-frankfurt-jobs-e1b6d19314b84d",
-      "title": "Werkfeuerwehrfrau:Werkfeuerwehrmann (w/m/d)",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Ausbildungsplatz",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Feuerwehr (Branddirektion)",
-      "deadline": "",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/WerkfeuerwehrfrauWerkfeuerwehrmann-wmd-de-j435.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-15"
     },
