@@ -9,7 +9,7 @@ jobs:
   site-integrity:
     runs-on: ubuntu-latest
     env:
-      HESSEN_AKTUELL_BASE_URL: https://sandro-abashishvili.de/hessen-aktuell
+      HESSEN_AKTUELL_BASE_URL: https://hessen-meldungen.de
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

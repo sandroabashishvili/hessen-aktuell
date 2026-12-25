@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sandro-abashishvili.de/hessen-aktuell/sitemap.xml
+Sitemap: https://hessen-meldungen.de/sitemap.xml

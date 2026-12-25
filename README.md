@@ -9,7 +9,7 @@ das Nachrichten und öffentliche Stellenangebote aus freigegebenen offiziellen
 Quellen zweimal täglich automatisiert erfasst, strukturiert, prüft und als
 statische Website ohne Paywall veröffentlicht.
 
-**Live:** [sandro-abashishvili.de/hessen-aktuell](https://sandro-abashishvili.de/hessen-aktuell/)
+**Live:** [sandro-abashishvili.de/hessen-aktuell](https://hessen-meldungen.de/)
 
 - automatische Hell-/Dunkeldarstellung nach Systemeinstellung
 - gültiges PWA-Manifest mit projektspezifischen Installations-Icons
@@ -88,7 +88,7 @@ cd hessen-aktuell
 python3 -m unittest discover -s tests -v
 
 # Website generieren und vollständige Diagnosen ausführen
-HESSEN_AKTUELL_BASE_URL="https://sandro-abashishvili.de/hessen-aktuell" \
+HESSEN_AKTUELL_BASE_URL="https://hessen-meldungen.de" \
   bash scripts/build_publish.sh
 
 # Optional: Headless-Chromium-Layout-Audit (36 Renders: 1440px, 980px, 390px)

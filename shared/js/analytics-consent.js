@@ -3,7 +3,7 @@
 
   const measurementId = "G-BMKYWEPNHB";
   const consentKey = "sandroAnalyticsConsentV1";
-  const productionHost = "sandro-abashishvili.de";
+  const productionHosts = new Set(["hessen-meldungen.de", "www.hessen-meldungen.de", "sandro-abashishvili.de"]);
   document.documentElement.dataset.analyticsConsentMode = "basic";
   const scriptUrl = new URL(document.currentScript?.src || "shared/js/analytics-consent.js", location.href);
   const siteRoot = new URL("../../", scriptUrl);
@@ -22,7 +22,7 @@
   }
 
   function loadAnalytics() {
-    if (analyticsLoaded || location.hostname !== productionHost) return;
+    if (analyticsLoaded || !productionHosts.has(location.hostname)) return;
     analyticsLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
