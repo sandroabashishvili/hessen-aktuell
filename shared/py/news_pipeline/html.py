@@ -58,6 +58,8 @@ def head_meta(*, title: str, description: str, prefix: str, canonical_path: str)
   <meta property="og:description" content="{escape(description, quote=True)}">
   <meta property="og:url" content="{escape(canonical_url, quote=True)}">
   <meta property="og:image" content="{escape(social_image_url, quote=True)}">
+  <meta property="og:image:secure_url" content="{escape(social_image_url, quote=True)}">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
