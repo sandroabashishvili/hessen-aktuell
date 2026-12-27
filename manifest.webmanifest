@@ -1,8 +1,8 @@
 {
   "name": "Hessen Aktuell",
   "short_name": "Hessen Aktuell",
-  "start_url": "/hessen-aktuell/",
-  "scope": "/hessen-aktuell/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f4efe7",
   "theme_color": "#9b4d1f",
