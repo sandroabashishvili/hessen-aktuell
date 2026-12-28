@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-27 16:38:12 UTC",
-  "generated_at_local": "2026-12-27 17:38:10 Europe/Berlin",
+  "generated_at_utc": "2026-12-28 16:38:12 UTC",
+  "generated_at_local": "2026-12-28 17:38:11 Europe/Berlin",
   "mode": "official_source_adapters",
   "count": 190,
   "source_counts": {
@@ -8,43 +8,11 @@
     "hessen-mobil-jobs": 13,
     "stadt-frankfurt-jobs": 98,
     "stadt-wiesbaden-jobs": 17,
-    "stadt-darmstadt-jobs": 32,
+    "stadt-darmstadt-jobs": 33,
     "stadt-offenbach-jobs": 13,
-    "stadt-giessen-jobs": 7
+    "stadt-giessen-jobs": 6
   },
   "items": [
-    {
-      "item_id": "stadt-frankfurt-jobs-dc402aff93882c",
-      "title": "Mitarbeiter :in Literatur und Wissenschaft (w/m/d)",
-      "employer": "Stadt Frankfurt am Main",
-      "location": "Frankfurt",
-      "employment_type": "Berufseinsteiger:in, Berufserfahrene:r",
-      "contract_type": "",
-      "pay_grade": "",
-      "department": "Kulturamt Frankfurt am Main",
-      "deadline": "27.12.2026",
-      "reference": "",
-      "source_name": "Stadt Frankfurt",
-      "source_url": "https://stadtfrankfurtjobs.de/Mitarbeiter-in-Literatur-und-Wissenschaft-wmd-de-j11645.html",
-      "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-15"
-    },
-    {
-      "item_id": "stadt-giessen-jobs-092ef91145d6d8",
-      "title": "Sachbearbeiter*in für die Abteilung Verwaltung; Sachgebiet Beistandschaften/Vormundschaften",
-      "employer": "Universitätsstadt Gießen",
-      "location": "Gießen",
-      "employment_type": "Vollzeit",
-      "contract_type": "Befristet",
-      "pay_grade": "Besoldungsgruppe A 11 HBesG / Entgeltgruppe 10 TVöD",
-      "department": "Jugendamt",
-      "deadline": "27. Dezember 2026",
-      "reference": "",
-      "source_name": "Stadt Gießen",
-      "source_url": "https://karriere.giessen.de/jobposting/a5008e2fcbca6d6711cdef83b6bca9ca68aa44c60?ref=Homepage",
-      "source_id": "stadt-giessen-jobs",
-      "first_seen": "2026-12-15"
-    },
     {
       "item_id": "stadt-frankfurt-jobs-3d0ceb910fab21",
       "title": "Ausbildung Forstwirt :in (w/m/d)",
@@ -1038,6 +1006,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-frankfurt-jobs-f038ada1c05f12",
+      "title": "Sachbearbeiter :innen Soziale Hilfen Wirtschaftsdienst Sozialrathaus Gallus (Oberinspektor:in) (w/m/d)",
+      "employer": "Stadt Frankfurt am Main",
+      "location": "Frankfurt",
+      "employment_type": "Berufserfahrene:r",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Jugend- und Sozialamt",
+      "deadline": "10.01.2027",
+      "reference": "",
+      "source_name": "Stadt Frankfurt",
+      "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-innen-Soziale-Hilfen-Wirtschaftsdienst-Sozi-de-j11600.html",
+      "source_id": "stadt-frankfurt-jobs",
+      "first_seen": "2026-12-28"
+    },
+    {
       "item_id": "stadt-frankfurt-jobs-1ba11aa1684bf2",
       "title": "Sozialarbeiter :in oder Sozialpädagogin:Sozialpädagoge im Anerkennungsjahr im Besonderen Dienst 3 - Hilfen bei Wohnungslosigkeit und Sucht (w/m/d)",
       "employer": "Stadt Frankfurt am Main",
@@ -1884,6 +1868,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Personalsachbearbeiter-in-wmd-de-j11432.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-17"
+    },
+    {
+      "item_id": "stadt-darmstadt-jobs-81cb27c69a6578",
+      "title": "Sachgebietsleitung Grundsicherungsleistungen (w/m/d) beim Amt für Soziales und Prävention",
+      "employer": "Wissenschaftsstadt Darmstadt",
+      "location": "Darmstadt",
+      "employment_type": "",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "Amt für Soziales und Prävention",
+      "deadline": "20.01.2027",
+      "reference": "",
+      "source_name": "Stadt Darmstadt",
+      "source_url": "https://karriere.darmstadt.de/Sachgebietsleitung-Grundsicherungsleistungen-wmd-beim-Amt--de-j3162.html",
+      "source_id": "stadt-darmstadt-jobs",
+      "first_seen": "2026-12-28"
     },
     {
       "item_id": "stadt-frankfurt-jobs-6740433506c840",
