@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-28 16:38:12 UTC",
-  "generated_at_local": "2026-12-28 17:38:11 Europe/Berlin",
+  "generated_at_utc": "2026-12-29 16:38:12 UTC",
+  "generated_at_local": "2026-12-29 17:38:10 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 190,
+  "count": 191,
   "source_counts": {
-    "stadt-kassel-jobs": 10,
+    "stadt-kassel-jobs": 11,
     "hessen-mobil-jobs": 13,
     "stadt-frankfurt-jobs": 98,
     "stadt-wiesbaden-jobs": 17,
@@ -1019,7 +1019,7 @@
       "source_name": "Stadt Frankfurt",
       "source_url": "https://stadtfrankfurtjobs.de/Sachbearbeiter-innen-Soziale-Hilfen-Wirtschaftsdienst-Sozi-de-j11600.html",
       "source_id": "stadt-frankfurt-jobs",
-      "first_seen": "2026-12-28"
+      "first_seen": "2026-12-29"
     },
     {
       "item_id": "stadt-frankfurt-jobs-1ba11aa1684bf2",
@@ -1883,7 +1883,7 @@
       "source_name": "Stadt Darmstadt",
       "source_url": "https://karriere.darmstadt.de/Sachgebietsleitung-Grundsicherungsleistungen-wmd-beim-Amt--de-j3162.html",
       "source_id": "stadt-darmstadt-jobs",
-      "first_seen": "2026-12-28"
+      "first_seen": "2026-12-29"
     },
     {
       "item_id": "stadt-frankfurt-jobs-6740433506c840",
@@ -2108,6 +2108,22 @@
       "source_url": "https://stadtfrankfurtjobs.de/Stellenbewerterin-wmd-de-j11541.html",
       "source_id": "stadt-frankfurt-jobs",
       "first_seen": "2026-12-17"
+    },
+    {
+      "item_id": "stadt-kassel-jobs-832b578a279694",
+      "title": "Einsatzbearbeiter/innen für die Leitstelle (w/m/d)",
+      "employer": "Stadt Kassel",
+      "location": "Kassel",
+      "employment_type": "Vollzeit/Teilzeit",
+      "contract_type": "unbefristet",
+      "pay_grade": "",
+      "department": "Feuerwehr",
+      "deadline": "31. Januar 2027",
+      "reference": "",
+      "source_name": "Stadt Kassel",
+      "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Einsatzbearbeiterinnen-Einsatzbearbeiter-fuer-die-Leitstelle-w-m-d-37-.php",
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-29"
     },
     {
       "item_id": "stadt-offenbach-jobs-9cadce05f4aa36",
