@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-29 16:38:12 UTC",
-  "generated_at_local": "2026-12-29 17:38:10 Europe/Berlin",
+  "generated_at_utc": "2026-12-30 16:38:12 UTC",
+  "generated_at_local": "2026-12-30 17:38:11 Europe/Berlin",
   "mode": "official_source_adapters",
-  "count": 191,
+  "count": 193,
   "source_counts": {
-    "stadt-kassel-jobs": 11,
+    "stadt-kassel-jobs": 12,
     "hessen-mobil-jobs": 13,
     "stadt-frankfurt-jobs": 98,
-    "stadt-wiesbaden-jobs": 17,
+    "stadt-wiesbaden-jobs": 18,
     "stadt-darmstadt-jobs": 33,
     "stadt-offenbach-jobs": 13,
     "stadt-giessen-jobs": 6
@@ -2014,6 +2014,22 @@
       "first_seen": "2026-12-15"
     },
     {
+      "item_id": "stadt-kassel-jobs-2c39ea0c4eed60",
+      "title": "Fachanleiter/in für Handwerk und Recycling (w/m/d)",
+      "employer": "Stadt Kassel",
+      "location": "Kassel",
+      "employment_type": "Teilzeit",
+      "contract_type": "befristet",
+      "pay_grade": "",
+      "department": "Sozialamt",
+      "deadline": "24. Januar 2027",
+      "reference": "",
+      "source_name": "Stadt Kassel",
+      "source_url": "https://www.kassel.de/buerger/rathaus_und_politik/arbeit-und-ausbildung-bei-der-stadt/stellenangebote/stellenangebote/Fachanleiterin-Fachanleiter-fuer-Handwerk-und-Recycling-w-m-d-50-.php",
+      "source_id": "stadt-kassel-jobs",
+      "first_seen": "2026-12-30"
+    },
+    {
       "item_id": "stadt-offenbach-jobs-53d83265a923e1",
       "title": "Sachgebietsleitung Kund*innenberatung Bürgerbüro (m/w/d)",
       "employer": "Stadt Offenbach am Main",
@@ -3020,6 +3036,22 @@
       "source_url": "https://karriere.wiesbaden.de/Leistungssachbearbeiter-innen-fuer-die-Leistungsgewaehrung-de-j209.html",
       "source_id": "stadt-wiesbaden-jobs",
       "first_seen": "2026-12-15"
+    },
+    {
+      "item_id": "stadt-wiesbaden-jobs-af4ec5e6c66c36",
+      "title": "Mitarbeiter/-in im technischen Gebäudemanagement und -betreuung (w/m/d)",
+      "employer": "Landeshauptstadt Wiesbaden",
+      "location": "Wiesbaden",
+      "employment_type": "abgeschlossene Berufsausbildung",
+      "contract_type": "",
+      "pay_grade": "",
+      "department": "",
+      "deadline": "",
+      "reference": "",
+      "source_name": "Stadt Wiesbaden",
+      "source_url": "https://karriere.wiesbaden.de/Mitarbeiter-in-im-technischen-Gebaeudemanagement-und-betre-de-j7526.html",
+      "source_id": "stadt-wiesbaden-jobs",
+      "first_seen": "2026-12-30"
     },
     {
       "item_id": "stadt-wiesbaden-jobs-c42c385e70a5b8",
