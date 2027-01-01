@@ -94,10 +94,12 @@ def brand_mark(prefix: str) -> str:
 
 
 def site_footer(prefix: str) -> str:
+    from datetime import datetime
+    year = datetime.now().year
     return f"""
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__note">© 2026 Hessen Aktuell</p>
+      <p class="site-footer__note">© {year} Hessen Aktuell</p>
       <div class="site-footer__creator">
         <div>
           <a href="https://sandro-abashishvili.de/" target="_blank" rel="noopener noreferrer">Portfolio</a>
